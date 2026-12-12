@@ -42,6 +42,7 @@ import { ContactPage } from './pages/ContactPage';
 
 import { LegalPage } from './pages/LegalPage';
 
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 
 
@@ -104,7 +105,7 @@ const pillars = [
 
     link: 'Tech & Engineering',
 
-    image: '/images/capability-engineering.jpg',
+    image: publicAsset('/images/capability-engineering.jpg'),
 
     summary:
 
@@ -152,7 +153,7 @@ const pillars = [
 
     link: 'AI & Intelligent Solutions',
 
-    image: '/images/capability-ai.jpg',
+    image: publicAsset('/images/capability-ai.jpg'),
 
     summary:
 
@@ -198,7 +199,7 @@ const pillars = [
 
     link: 'Digital Growth & Experience',
 
-    image: '/images/capability-growth.jpg',
+    image: publicAsset('/images/capability-growth.jpg'),
 
     summary:
 
@@ -244,7 +245,7 @@ const pillars = [
 
     link: 'Business & Growth Consulting',
 
-    image: '/images/capability-strategy.jpg',
+    image: publicAsset('/images/capability-strategy.jpg'),
 
     summary:
 
@@ -387,7 +388,7 @@ const lowerWorkCards = [
     title: 'AI, learning, and the next chapter',
     description:
       'Explore thoughtful perspectives on how intelligent tools can support learning, research, and everyday work.',
-    image: '/images/blog-ai-book.png',
+    image: publicAsset('/images/blog-ai-book.png'),
     imageAlt: 'Robot hands holding an open book',
     pageId: 'blog' as const,
   },
@@ -395,7 +396,7 @@ const lowerWorkCards = [
     title: 'AI partnership in practice',
     description:
       'See how robotics and human expertise can work together to solve complex operational challenges.',
-    image: '/images/case-study-ai-partnership.jpg',
+    image: publicAsset('/images/case-study-ai-partnership.jpg'),
     imageAlt: 'Business professional collaborating with a humanoid robot',
     pageId: 'case-studies' as const,
   },
@@ -415,7 +416,7 @@ const stories = [
 
     heading: 'Engineering built around our business',
 
-    image: '/images/client-daniel-brooks.png',
+    image: publicAsset('/images/client-daniel-brooks.png'),
 
     imageAlt: 'Daniel Brooks, a client in a dark business suit',
 
@@ -435,7 +436,7 @@ const stories = [
 
     heading: 'Growth with a clearer direction',
 
-    image: '/images/capability-strategy.jpg',
+    image: publicAsset('/images/capability-strategy.jpg'),
 
     imageAlt: 'A team collaborating around a project plan',
 
@@ -682,13 +683,13 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
     const images: Record<string, string> = {
 
-      engineering: '/images/priority-section-card1.jpeg',
+      engineering: publicAsset('/images/priority-section-card1.jpeg'),
 
-      ai: '/images/priority-section-card2.jpeg',
+      ai: publicAsset('/images/priority-section-card2.jpeg'),
 
-      growth: '/images/priority-section-card3.jpeg',
+      growth: publicAsset('/images/priority-section-card3.jpeg'),
 
-      strategy: '/images/priority-section-card4.jpeg',
+      strategy: publicAsset('/images/priority-section-card4.jpeg'),
 
     };
 
@@ -2101,7 +2102,7 @@ export function App() {
                       }}
                     />
                     <img
-                      src="/images/capability-strategy.jpg"
+                      src={publicAsset('/images/capability-strategy.jpg')}
                       alt="A team collaborating around a project plan"
                       loading="lazy"
                       className="relative z-10 h-full w-full object-cover"
@@ -2173,7 +2174,7 @@ export function App() {
                     className={`group relative isolate flex min-h-[390px] cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#1e302d] md:col-span-2 lg:col-span-4 ${focus}`}
                   >
                     <img
-                      src="/images/capability-strategy.jpg"
+                      src={publicAsset('/images/capability-strategy.jpg')}
                       alt="Project team reviewing plans together in a modern office"
                       loading="lazy"
                       className="absolute inset-0 z-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
@@ -2206,7 +2207,7 @@ export function App() {
                     className={`group relative isolate flex min-h-[390px] cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#1e302d] md:col-span-2 lg:col-span-2 ${focus}`}
                   >
                     <img
-                      src="/images/case-study-mobile-commerce.png"
+                      src={publicAsset('/images/case-study-mobile-commerce.png')}
                       alt="Hand holding a smartphone while browsing an online shop"
                       loading="lazy"
                       className="absolute inset-0 z-0 h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
@@ -2363,10 +2364,10 @@ export function App() {
                 <div className="mt-14 grid gap-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-[1.35fr_0.8fr_0.8fr]">
                   {blogPosts.slice(0, 3).map((post, index) => {
                     const imageByCategory = {
-                      'AI & Automation': '/images/capability-ai.jpg',
-                      'Tech & Engineering': '/images/capability-engineering.jpg',
-                      'Digital Growth': '/images/capability-growth.jpg',
-                      'Strategy & Consulting': '/images/capability-strategy.jpg',
+                      'AI & Automation': publicAsset('/images/capability-ai.jpg'),
+                      'Tech & Engineering': publicAsset('/images/capability-engineering.jpg'),
+                      'Digital Growth': publicAsset('/images/capability-growth.jpg'),
+                      'Strategy & Consulting': publicAsset('/images/capability-strategy.jpg'),
                     };
 
                     return (
@@ -2442,7 +2443,7 @@ export function App() {
                     </defs>
                   </svg>
                   <img
-                    src="/images/priority-section-card2.jpeg"
+                    src={publicAsset('/images/priority-section-card2.jpeg')}
                     alt="Colleagues collaborating around a table"
                     loading="lazy"
                     style={{ clipPath: 'url(#career-photo-clip)' }}

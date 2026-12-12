@@ -1,5 +1,9 @@
 {
+  "title": "Nexora | Digital Services",
   "description": "Connects B2B leaders with software engineering, AI automation, digital growth, and strategic consulting to accelerate execution and scale.",
+  "icons": {
+    "icon": "/service/favicon.svg"
+  },
   "robots": {
     "index": false
   },

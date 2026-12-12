@@ -1,0 +1,157 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;550;600;650;700;750;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+  --color-ink: #173b38;
+  --color-accent: #008080;
+  --color-muted: #5c6a61;
+  --color-line: #dcded0;
+  --color-canvas: #f8f5ed;
+  --color-sand: #f4e1c1;
+  --color-ivory: #fffdf7;
+  --color-sage: #e7eee4;
+  --color-clay: #a45e40;
+  --breakpoint-md: 50rem;
+}
+
+.fi.fi-sc-sparkles {
+  display: inline-flex;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  color: currentColor;
+}
+
+.fi.fi-sc-sparkles svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+@keyframes panel-in {
+  from { transform: translateY(5px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes heroFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@keyframes coreFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes coreImgIn {
+  from { opacity: 0; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes coreProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  button, a, input, select { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@keyframes engRingPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 0.45; }
+}
+@keyframes engOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes engPinFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes engGlobeSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes engNeedleSweep {
+  from { transform: rotate(-35deg); }
+  to { transform: rotate(18deg); }
+}
+@keyframes engPanelIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes engCardUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSlideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroPathFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes heroStageFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: heroFadeUp 700ms ease-out forwards;
+  }
+
+  .hero-visual {
+    opacity: 0;
+    transform: translateX(40px);
+    animation: heroSlideIn 900ms ease-out 180ms forwards;
+  }
+
+  .hero-flow-line {
+    stroke-dasharray: 6 14;
+    animation: heroPathFlow 5s linear infinite;
+  }
+
+  .hero-stage-float {
+    animation: heroStageFloat 5s ease-in-out infinite;
+  }
+
+  .hero-stage-float-delayed {
+    animation-delay: 700ms;
+  }
+
+  .hero-stage-float-later {
+    animation-delay: 1400ms;
+  }
+
+}

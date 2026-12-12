@@ -1,0 +1,166 @@
+﻿.hs-scene {
+  --hs-leaf: rgba(72, 92, 74, 0.24);
+  --hs-stem: rgba(72, 92, 74, 0.3);
+  --hs-bar: rgba(105, 88, 60, 0.2);
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 30%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(115deg, rgba(222, 208, 182, 0) 0%, rgba(222, 208, 182, 0.9) 40%, #d8c9ad 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+}
+
+.hs-sun {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 100% 0%, #fffdf3 0%, rgba(255, 250, 232, 0.95) 18%, rgba(255, 244, 214, 0.7) 40%, rgba(255, 244, 214, 0) 70%),
+    radial-gradient(ellipse 48% 38% at 52% 52%, rgba(255, 251, 236, 0.95) 0%, rgba(255, 247, 222, 0.7) 50%, rgba(255, 247, 222, 0) 100%);
+  filter: blur(6px);
+  animation: hs-breathe 9s ease-in-out infinite;
+}
+
+.hs-rays {
+  position: absolute;
+  top: -30%;
+  right: -30%;
+  width: 160%;
+  height: 160%;
+  background: conic-gradient(
+    from 188deg at 100% 0%,
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(255, 253, 240, 0.85) 6deg,
+    rgba(255, 253, 240, 0) 15deg,
+    rgba(255, 253, 240, 0.65) 23deg,
+    rgba(255, 253, 240, 0) 33deg,
+    rgba(255, 253, 240, 0.8) 42deg,
+    rgba(255, 253, 240, 0) 53deg,
+    rgba(255, 255, 255, 0) 90deg
+  );
+  filter: blur(18px);
+  transform-origin: 100% 0;
+  animation: hs-sweep 12s ease-in-out infinite;
+}
+
+.hs-window {
+  position: absolute;
+  right: 2%;
+  top: 6%;
+  width: 60%;
+  height: 60%;
+  transform: skew(-18deg, 8deg) rotate(-8deg);
+  filter: blur(9px);
+  animation: hs-breathe 9s ease-in-out infinite reverse;
+}
+
+.hs-window::before,
+.hs-window::after {
+  content: '';
+  position: absolute;
+  background: var(--hs-bar);
+}
+
+.hs-window::before {
+  left: -40%;
+  right: -20%;
+  top: 48%;
+  height: 7%;
+}
+
+.hs-window::after {
+  top: -30%;
+  bottom: -30%;
+  left: 54%;
+  width: 6%;
+}
+
+.hs-branches {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(0.8px);
+}
+
+.hs-stem {
+  stroke: var(--hs-stem);
+  fill: none;
+  stroke-linecap: round;
+}
+
+.hs-leaf {
+  fill: var(--hs-leaf);
+  transform-origin: 0 0;
+  animation: hs-flutter var(--d, 5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.hs-branch {
+  animation: hs-wind var(--bd, 8s) ease-in-out var(--bdelay, 0s) infinite;
+}
+
+@keyframes hs-flutter {
+  0%,
+  100% {
+    transform: rotate(calc(var(--r, 0deg) - var(--amp, 5deg)));
+  }
+  50% {
+    transform: rotate(calc(var(--r, 0deg) + var(--amp, 5deg)));
+  }
+}
+
+@keyframes hs-wind {
+  0%,
+  100% {
+    transform: rotate(-1.2deg) translateX(0);
+  }
+  50% {
+    transform: rotate(1.4deg) translateX(-5px);
+  }
+}
+
+@keyframes hs-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes hs-sweep {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: rotate(3deg);
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 900px) {
+  .hs-scene {
+    left: 0;
+    opacity: 0.55;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-leaf,
+  .hs-branch,
+  .hs-sun,
+  .hs-window,
+  .hs-rays {
+    animation: none;
+  }
+}

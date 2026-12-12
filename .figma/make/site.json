@@ -1,0 +1,10 @@
+{
+  "description": "Connects B2B leaders with software engineering, AI automation, digital growth, and strategic consulting to accelerate execution and scale.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

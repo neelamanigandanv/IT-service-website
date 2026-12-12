@@ -1731,7 +1731,7 @@ export function App() {
                                                 {/* HERO */}
             <section className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden border-b border-[#ecdcb8] bg-[linear-gradient(112deg,#fdf3e4_0%,#fbefdd_100%)] pb-6 pt-[92px] lg:pb-8 lg:pt-[100px]">
               <div className="mx-auto flex w-full max-w-[1720px] items-center px-6 lg:px-[5.7vw]">
-                <div className="relative z-10 w-full max-w-[1040px] xl:max-w-[1120px]">
+                <div className="relative z-10 w-full max-w-[1040px] origin-left lg:scale-[0.92] xl:max-w-[1120px]">
                   <p className="hero-reveal mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F8277] sm:text-xs" style={{ animationDelay: '0ms' }}>
                     <span aria-hidden="true">✦</span>
                     <span>STRATEGY · ENGINEERING · AUTOMATION · GROWTH</span>

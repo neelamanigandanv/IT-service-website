@@ -1,9 +1,9 @@
 .hs-arrow-visual {
   position: absolute;
-  top: 60px;
+  top: 80px;
   right: 0;
   z-index: 0;
-  width: min(50vw, 720px);
+  width: min(46vw, 660px);
   height: auto;
   aspect-ratio: 820 / 745;
   pointer-events: none;

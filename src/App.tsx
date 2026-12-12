@@ -4,6 +4,8 @@ import { PageId, CookiePreferences } from './types';
 
 import { Icon } from './components/icons';
 
+import HeroArrowVisual from './HeroArrowVisual';
+
 import { Navbar } from './components/Navbar';
 
 import { Footer } from './components/Footer';
@@ -817,13 +819,34 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
                 onClick={() => onNavigate(p.pageId)}
 
+                onPointerMove={(event) => {
+                  if (event.pointerType === 'touch') return;
+                  const card = event.currentTarget;
+                  const rect = card.getBoundingClientRect();
+                  const x = (event.clientX - rect.left) / rect.width;
+                  const y = (event.clientY - rect.top) / rect.height;
+
+                  card.style.setProperty('--card-tilt-x', `${(0.5 - y) * 10}deg`);
+                  card.style.setProperty('--card-tilt-y', `${(x - 0.5) * 12}deg`);
+                  card.style.setProperty('--card-pointer-x', `${x * 100}%`);
+                  card.style.setProperty('--card-pointer-y', `${y * 100}%`);
+                }}
+
+                onPointerLeave={(event) => {
+                  const card = event.currentTarget;
+                  card.style.setProperty('--card-tilt-x', '0deg');
+                  card.style.setProperty('--card-tilt-y', '0deg');
+                  card.style.setProperty('--card-pointer-x', '50%');
+                  card.style.setProperty('--card-pointer-y', '50%');
+                }}
+
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate(p.pageId); } }}
 
                 role="link"
 
                 tabIndex={0}
 
-                className={`group flex h-full min-h-[480px] cursor-pointer flex-col rounded-[8px] border border-[#DCE7DE] bg-[#F1F5EF] p-[18px] motion-safe:transition-[transform,border-color,background-color] motion-safe:duration-[250ms] motion-safe:ease-[ease] motion-safe:hover:-translate-y-1 motion-safe:hover:border-accent motion-safe:hover:bg-accent ${focus}`}
+                className={`priority-tilt-card group flex h-full min-h-[480px] cursor-pointer flex-col rounded-[8px] border border-[#DCE7DE] bg-[#F1F5EF] p-[18px] motion-safe:transition-[transform,border-color,background-color] motion-safe:duration-[250ms] motion-safe:ease-[ease] motion-safe:hover:-translate-y-1 motion-safe:hover:border-accent motion-safe:hover:bg-accent ${focus}`}
 
               >
 
@@ -1706,20 +1729,20 @@ export function App() {
           <>
 
                                                 {/* HERO */}
-            <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden border-b border-[#ecdcb8] bg-[#f0fff0] pb-6 pt-[92px] lg:pb-8 lg:pt-[100px]">
-              <div className="mx-auto flex w-full max-w-[1440px] items-center px-6 lg:px-14">
+            <section className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden border-b border-[#ecdcb8] bg-[linear-gradient(112deg,#fdf3e4_0%,#fbefdd_100%)] pb-6 pt-[92px] lg:pb-8 lg:pt-[100px]">
+              <div className="mx-auto flex w-full max-w-[1720px] items-center px-6 lg:px-[5.7vw]">
                 <div className="relative z-10 w-full max-w-[1040px] xl:max-w-[1120px]">
                   <p className="hero-reveal mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F8277] sm:text-xs" style={{ animationDelay: '0ms' }}>
                     <span aria-hidden="true">✦</span>
                     <span>STRATEGY · ENGINEERING · AUTOMATION · GROWTH</span>
                     <span aria-hidden="true">✦</span>
                   </p>
-                  <h1 className="max-w-[1180px] font-heading text-[clamp(30px,3.2vw,46px)] font-bold leading-[1.18] tracking-[-0.03em] text-[#173B38] [font-style:normal]">
+                  <h1 className="max-w-[1180px] font-heading text-[clamp(36px,4vw,64px)] font-bold leading-[1.14] tracking-[-0.035em] text-[#173B38] [font-style:normal]">
                     <span className="hero-reveal block xl:whitespace-nowrap" style={{ animationDelay: '120ms' }}>Integrated Growth Systems for</span>
                     <span className="hero-reveal block xl:whitespace-nowrap" style={{ animationDelay: '240ms' }}>Forward-Looking Companies</span>
                     <span className="hero-reveal block text-[#007C74] xl:whitespace-nowrap" style={{ animationDelay: '360ms' }}>To Accelerate Execution.</span>
                   </h1>
-                  <p className="hero-reveal mt-6 max-w-[760px] text-[16px] font-normal leading-[1.85] text-[#5F6B68] lg:text-[18px]" style={{ animationDelay: '480ms' }}>
+                  <p className="hero-reveal mt-6 max-w-[660px] text-[16px] font-normal leading-[1.75] text-[#5F6B68] lg:text-[18px]" style={{ animationDelay: '480ms' }}>
                     <span className="block">Bridge strategic direction with hands-on build execution,</span>
                     <span className="block">stronger demand capture, and dependable systems engineered to grow</span>
                     <span className="block">alongside your business.</span>
@@ -1764,44 +1787,7 @@ export function App() {
                 </div>
               </div>
 
-              <div className="hero-visual pointer-events-none absolute right-0 top-[14%] z-0 hidden h-[68%] w-[46%] max-w-[680px] lg:block" aria-hidden="true">
-                <svg viewBox="0 0 640 600" className="h-full w-full overflow-visible" fill="none">
-                  <defs>
-                    <linearGradient id="heroFlowGradient" x1="84" y1="440" x2="568" y2="145" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#A6D8C0" />
-                      <stop offset="1" stopColor="#0F8277" />
-                    </linearGradient>
-                    <radialGradient id="heroGlowGradient">
-                      <stop stopColor="#D8EFE2" stopOpacity=".8" />
-                      <stop offset="1" stopColor="#D8EFE2" stopOpacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <circle cx="390" cy="292" r="248" fill="url(#heroGlowGradient)" />
-                  <circle cx="390" cy="292" r="190" stroke="#CFE5D9" strokeOpacity=".7" />
-                  <circle cx="390" cy="292" r="132" stroke="#CFE5D9" strokeOpacity=".58" />
-                  <path d="M66 438H586M100 365H586M100 292H586M100 219H586M100 146H586" stroke="#A8C6B8" strokeOpacity=".22" strokeDasharray="3 9" />
-                  <path d="M80 438C160 438 166 374 228 366C290 358 300 311 356 306C414 300 430 247 486 238C533 230 548 185 580 148" stroke="#A9C6B8" strokeOpacity=".42" strokeWidth="2" />
-                  <path className="hero-flow-line" d="M80 438C160 438 166 374 228 366C290 358 300 311 356 306C414 300 430 247 486 238C533 230 548 185 580 148" stroke="url(#heroFlowGradient)" strokeWidth="3" strokeLinecap="round" />
-                  <g className="hero-stage-float">
-                    <circle cx="228" cy="366" r="9" fill="#F0FFF0" stroke="#0F8277" strokeWidth="3" />
-                    <rect x="119" y="391" width="116" height="38" rx="8" fill="#FFFFFF" fillOpacity=".9" />
-                    <text x="135" y="415" fill="#315B51" fontFamily="Arial, sans-serif" fontSize="13" fontWeight="600">Strategy</text>
-                  </g>
-                  <g className="hero-stage-float hero-stage-float-delayed">
-                    <circle cx="356" cy="306" r="9" fill="#F0FFF0" stroke="#0F8277" strokeWidth="3" />
-                    <rect x="290" y="331" width="132" height="38" rx="8" fill="#FFFFFF" fillOpacity=".9" />
-                    <text x="306" y="355" fill="#315B51" fontFamily="Arial, sans-serif" fontSize="13" fontWeight="600">Engineering</text>
-                  </g>
-                  <g className="hero-stage-float hero-stage-float-later">
-                    <circle cx="486" cy="238" r="9" fill="#F0FFF0" stroke="#0F8277" strokeWidth="3" />
-                    <rect x="440" y="263" width="105" height="38" rx="8" fill="#FFFFFF" fillOpacity=".9" />
-                    <text x="456" y="287" fill="#315B51" fontFamily="Arial, sans-serif" fontSize="13" fontWeight="600">Growth</text>
-                  </g>
-                  <circle cx="580" cy="148" r="6" fill="#0F8277" />
-                  <circle cx="580" cy="148" r="14" stroke="#0F8277" strokeOpacity=".2" />
-                  <text x="398" y="97" fill="#0F8277" fillOpacity=".8" fontFamily="Arial, sans-serif" fontSize="11" fontWeight="700" letterSpacing="2">CONNECTED GROWTH</text>
-                </svg>
-              </div>
+              <HeroArrowVisual />
             </section>
 
 <SolutionsByPrioritySection onNavigate={handleNavigate} />

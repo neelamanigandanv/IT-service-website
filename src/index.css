@@ -102,56 +102,50 @@
   }
 }
 
-@keyframes heroSlideIn {
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes heroPathFlow {
-  to {
-    stroke-dashoffset: -40;
-  }
-}
-
-@keyframes heroStageFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .hero-reveal {
     opacity: 0;
     transform: translateY(24px);
     animation: heroFadeUp 700ms ease-out forwards;
   }
+}
 
-  .hero-visual {
-    opacity: 0;
-    transform: translateX(40px);
-    animation: heroSlideIn 900ms ease-out 180ms forwards;
+.priority-tilt-card {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--card-tilt-x, 0deg)) rotateY(var(--card-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 250ms ease,
+    border-color 250ms ease,
+    background-color 250ms ease;
+}
+
+.priority-tilt-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 50%),
+    rgb(255 255 255 / 22%),
+    transparent 72%
+  );
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.priority-tilt-card:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .priority-tilt-card {
+    transform: none !important;
   }
 
-  .hero-flow-line {
-    stroke-dasharray: 6 14;
-    animation: heroPathFlow 5s linear infinite;
+  .priority-tilt-card::after {
+    display: none;
   }
-
-  .hero-stage-float {
-    animation: heroStageFloat 5s ease-in-out infinite;
-  }
-
-  .hero-stage-float-delayed {
-    animation-delay: 700ms;
-  }
-
-  .hero-stage-float-later {
-    animation-delay: 1400ms;
-  }
-
 }

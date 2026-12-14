@@ -1,446 +1,560 @@
+﻿import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
+
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+import {
+  betterTogether,
+  dividerA,
+  dividerB,
+  dividerC,
+  howToStart,
+  solutionTracks,
+  solutionsCta,
+  solutionsFaq,
+  solutionsHero,
+  solutionsOutcomes,
+  type OutcomeItem,
+  type SolutionTrack,
+} from '../data/solutions';
 
 interface PageProps {
   onNavigate: (page: PageId) => void;
   onBookCall: () => void;
 }
 
-export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
-  const guarantees = [
-    {
-      icon: 'shield' as const,
-      title: 'Guaranteed Scope & SLAs',
-      description:
-        'Clear milestones and sprint objectives backed by priority enterprise service level agreements.',
-    },
-    {
-      icon: 'check-circle' as const,
-      title: 'Full Intellectual Property Ownership',
-      description:
-        'All source code, models, and custom workflows belong 100% to your organization from day one.',
-    },
-    {
-      icon: 'compass' as const,
-      title: 'Senior Embedded Specialists',
-      description:
-        'No junior staffing or bait-and-switch. You collaborate directly with principal architects and consultants.',
-    },
-  ];
+const scrollToId = (id: string) => {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
-  const tracks: Array<{
-    number: string;
-    icon: 'code' | 'spark' | 'chart' | 'compass';
-    tag: string;
-    title: string;
-    description: string;
-    pageId: PageId;
-    cta: string;
-  }> = [
-    {
-      number: '01',
-      icon: 'code',
-      tag: 'ENGINEERING & PLATFORMS',
-      title: 'Tech & Custom Software Engineering',
-      description:
-        'Custom web apps, corporate platforms, eCommerce, CRM systems, AI-led products, API/legacy modernization, and cloud/DevOps/SLA support.',
-      pageId: 'tech-engineering',
-      cta: 'Explore Tech & Engineering',
-    },
-    {
-      number: '02',
-      icon: 'spark',
-      tag: 'AUTOMATION & AI AGENTS',
-      title: 'AI Automation & Intelligent Solutions',
-      description:
-        'Process automation, web/WhatsApp AI agents, intelligent document processing, knowledge search/copilots, smart reporting/alerts, and safe AI rollout.',
-      pageId: 'ai-automation',
-      cta: 'Explore AI Automation',
-    },
-    {
-      number: '03',
-      icon: 'chart',
-      tag: 'DEMAND & CONVERSION',
-      title: 'Digital Growth & Experience',
-      description:
-        'Technical SEO, performance marketing (Google, LinkedIn, Meta), conversion rate optimization (CRO), and GA4/HubSpot analytics & automation.',
-      pageId: 'digital-growth',
-      cta: 'Explore Digital Growth',
-    },
-    {
-      number: '04',
-      icon: 'compass',
-      tag: 'STRATEGY & ROADMAPS',
-      title: 'Business & Growth Consulting',
-      description:
-        '90-day to annual growth roadmaps, operational/bottleneck audits, and GTM & pricing strategy.',
-      pageId: 'business-growth-consulting',
-      cta: 'Explore Business Consulting',
-    },
-  ];
+function Eyebrow({ children, light = false }: { children: string; light?: boolean }) {
+  return (
+    <p
+      className={`flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.12em] ${
+        light ? 'text-[#7FD6CB]' : 'text-[#0F7B73]'
+      }`}
+      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+    >
+      <span className={`inline-block h-[3px] w-6 rounded-full ${light ? 'bg-[#7FD6CB]' : 'bg-[#0F7B73]'}`} />
+      {children}
+    </p>
+  );
+}
 
-  const scenarios: Array<{
-    number: string;
-    problem: string;
-    solution: string;
-    pageId: PageId;
-    icon: 'code' | 'spark' | 'chart' | 'compass';
-  }> = [
-    {
-      number: '01',
-      problem: 'Legacy systems, slow releases, or custom build needs',
-      solution: 'Tech & Custom Software Engineering',
-      pageId: 'tech-engineering',
-      icon: 'code',
-    },
-    {
-      number: '02',
-      problem: 'Manual data entry, document handling, or repetitive support',
-      solution: 'AI Automation & Intelligent Solutions',
-      pageId: 'ai-automation',
-      icon: 'spark',
-    },
-    {
-      number: '03',
-      problem: 'Low lead quality, weak conversion rates, or unclear ROI',
-      solution: 'Digital Growth & Experience',
-      pageId: 'digital-growth',
-      icon: 'chart',
-    },
-    {
-      number: '04',
-      problem: 'Unclear priorities, pricing, or scaling plan',
-      solution: 'Business & Growth Consulting',
-      pageId: 'business-growth-consulting',
-      icon: 'compass',
-    },
-  ];
 
-  const startingOptions = [
-    {
-      number: '01',
-      badge: 'FAST CLARITY',
-      title: '14-Day Audits & Scoping',
-      description: 'Clarify tech, funnels, or MVPs before committing full budget.',
-    },
-    {
-      number: '02',
-      badge: 'MILESTONE DELIVERY',
-      title: 'Fixed-Scope Builds',
-      description:
-        'Milestone-driven delivery with clear timelines and dedicated project management.',
-    },
-    {
-      number: '03',
-      badge: 'ONGOING EXECUTION',
-      title: 'Dedicated Teams & Retainers',
-      description:
-        'Ongoing engineering, AI, or growth execution aligned with your team.',
-    },
-  ];
 
-  const scrollToAreas = () => {
-    const el = document.getElementById('solution-areas');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+function OutcomeCard({ item, index, visible }: { item: OutcomeItem; index: number; visible: boolean }) {
+  const stagger: Record<number, string> = { 0: 'md:mt-0', 1: 'md:mt-8', 2: 'md:mt-8', 3: 'md:mt-0' };
+  return (
+    <article
+      className={[
+        'group flex min-h-[240px] flex-col overflow-hidden rounded-[20px] border border-[#DCEAE6] bg-white p-7 shadow-[0_10px_28px_rgba(18,51,47,0.06)]',
+        'transition-[transform,box-shadow,border-color,opacity] duration-200 hover:-translate-y-1 hover:border-[#BFD8D2] hover:shadow-[0_16px_36px_rgba(18,51,47,0.10)]',
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
+        'motion-reduce:transform-none motion-reduce:transition-none',
+        stagger[index] ?? '',
+      ].join(' ')}
+      style={{ transitionDelay: visible ? `${index * 80}ms` : '0ms' }}
+    >
+      <div className="flex h-full flex-col gap-5 min-[768px]:flex-row min-[768px]:items-stretch">
+        <div className="order-2 flex min-w-0 flex-1 flex-col min-[768px]:order-1 min-[768px]:max-w-[58%]">
+          <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-[#0F7B73]">{item.track}</p>
+          <h3 className="mt-3 text-[24px] font-bold leading-[1.25] text-[#12332F]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            {item.headline}
+          </h3>
+          <p className="mt-3 text-[15px] leading-[1.6] text-[#5F6F6C]" style={{ fontFamily: 'Inter, sans-serif' }}>
+            {item.description}
+          </p>
+          <span className="mt-auto inline-flex w-fit rounded-full bg-[#EAF6F3] px-3 py-1.5 text-[13px] font-semibold text-[#0F7B73]" style={{ fontFamily: 'Inter, sans-serif' }}>
+            {item.pill}
+          </span>
+        </div>
+        <div className="order-1 min-[768px]:order-2 min-[768px]:w-[42%]">
+          <div className="relative h-[170px] overflow-hidden rounded-[14px] bg-[#EAF2EF] min-[768px]:h-full min-[768px]:min-h-[190px]">
+            <img
+              src={item.image}
+              alt={item.imageAlt}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#12332F]/18 via-transparent to-transparent" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function OutcomesSection() {
+  const ref = useRef<HTMLElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      setVisible(true);
+      return;
     }
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const items = solutionsOutcomes.items;
+  const desktopPlacements = [
+    'lg:col-start-1 lg:col-span-5 lg:row-start-1',
+    'lg:col-start-2 lg:col-span-5 lg:row-start-2',
+    'lg:col-start-7 lg:col-span-5 lg:row-start-2',
+    'lg:col-start-8 lg:col-span-5 lg:row-start-3',
+  ];
+
+  return (
+    <section ref={ref} className="bg-[#F5FAF8] py-16 lg:py-24">
+      <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+          <div className="md:col-span-2 lg:col-start-6 lg:col-span-7 lg:row-start-1 lg:flex lg:min-h-[240px] lg:items-center">
+            <div className="max-w-[680px]">
+              <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0F7B73]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                <span className="inline-block h-[3px] w-6 rounded-full bg-[#0F7B73]" />
+                {solutionsOutcomes.eyebrow}
+              </p>
+              <h2 className="mt-5 text-[34px] font-bold leading-[1.1] tracking-[-0.025em] text-[#12332F] md:text-[42px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                {solutionsOutcomes.title}
+              </h2>
+              <p className="mt-4 max-w-[620px] text-[18px] leading-[1.65] text-[#5F6F6C]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                {solutionsOutcomes.subtext}
+              </p>
+            </div>
+          </div>
+
+          {items.map((item, index) => (
+            <div key={item.track} className={desktopPlacements[index]}>
+              <OutcomeCard item={item} index={index} visible={visible} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TrackDeepDive({
+  track,
+  index,
+  onBookCall,
+}: {
+  track: SolutionTrack;
+  index: number;
+  onBookCall: () => void;
+}) {
+  const photoLeft = index % 2 === 0;
+  const imageSrc = track.image.src.startsWith('/') ? publicAsset(track.image.src) : track.image.src;
+  const hasImage = imageSrc && !imageSrc.includes('TODO');
+
+  return (
+    <section
+      id={track.id}
+      className={`scroll-mt-28 border-b border-[#E3E8E4] py-12 md:py-[72px] ${index % 2 === 0 ? 'bg-[#FBF8F1]' : 'bg-white'}`}
+    >
+      <div className="mx-auto max-w-[1120px] px-8">
+        <article className="group grid min-h-0 overflow-hidden rounded-[24px] min-[900px]:min-h-[460px] min-[900px]:grid-cols-2">
+          <div className={`relative h-[240px] overflow-hidden bg-[#D3E6E1] min-[900px]:h-full ${photoLeft ? '' : 'min-[900px]:order-2'}`}>
+            {hasImage ? (
+              <img
+                src={imageSrc}
+                alt={track.image.alt}
+                loading="lazy"
+                width={1200}
+                height={900}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[600ms] ease-out motion-reduce:transition-none min-[900px]:group-hover:scale-[1.03]"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center text-[14px] font-medium text-[#4F625E]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                Add photo
+              </div>
+            )}
+          </div>
+
+          <div className={`flex flex-col justify-center bg-[#F1F4F2] p-7 min-[900px]:p-10 lg:p-14 ${photoLeft ? '' : 'min-[900px]:order-1'}`}>
+            <p className="text-[14px] font-medium text-[#12332F]" style={{ fontFamily: 'Inter, sans-serif' }}>
+              {track.number} - {track.label}
+            </p>
+            <h2
+              className="mt-4 max-w-[460px] text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-[#12332F] min-[900px]:text-[30px] lg:text-[36px]"
+              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+            >
+              {track.title}
+            </h2>
+            <p className="mt-4 max-w-[460px] text-[16px] leading-[1.65] text-[#4F625E]" style={{ fontFamily: 'Inter, sans-serif' }}>
+              {track.description}
+            </p>
+
+            <p className="mt-7 text-[14px] font-semibold text-[#12332F]" style={{ fontFamily: 'Inter, sans-serif' }}>
+              What you get
+            </p>
+            <ul className="mt-3 grid grid-cols-1 gap-y-2.5 gap-x-8 min-[900px]:grid-cols-2">
+              {track.gets.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-[15px] leading-[1.6] text-[#12332F]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F7B73]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] leading-[1.7] text-[#4F625E]" style={{ fontFamily: 'Inter, sans-serif' }}>
+              <span className="font-semibold text-[#12332F]">How it runs:</span>
+              {track.steps.map((step, i) => (
+                <span key={step} className="inline-flex items-center gap-2">
+                  <span>{i + 1} {step}</span>
+                  {i < track.steps.length - 1 && <span aria-hidden="true" className="text-[#0F7B73]">→</span>}
+                </span>
+              ))}
+            </p>
+
+            <p className="mt-4 text-[14px] text-[#0B4F49]" style={{ fontFamily: 'Inter, sans-serif' }}>
+              <span className="font-semibold">Typical result:</span> {track.result}
+            </p>
+
+            <button
+              onClick={onBookCall}
+              className="mt-7 inline-flex w-fit items-center justify-center rounded-[10px] bg-[#12332F] px-6 py-[14px] text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-[#0F7B73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F1F4F2] motion-reduce:transition-none"
+              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+            >
+              Scope this track
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activeTrack, setActiveTrack] = useState(solutionsHero.tracks[0]?.id ?? 'track-01');
+  const trackMeta: Record<string, { icon: 'code' | 'spark' | 'chart' | 'compass'; desc: string }> = {
+    'track-01': { icon: 'code', desc: 'Platforms, products, and systems' },
+    'track-02': { icon: 'spark', desc: 'Agents, workflows, and copilots' },
+    'track-03': { icon: 'chart', desc: 'Demand, funnels, and analytics' },
+    'track-04': { icon: 'compass', desc: 'Roadmaps, pricing, and focus' },
   };
 
   return (
-    <div className="bg-ivory text-ink">
-      {/* =========================================================
-          01 — HERO
-          ========================================================= */}
-      <section className="relative overflow-hidden border-b border-line bg-[linear-gradient(125deg,#fffdf7_0%,#f4e1c1_58%,#e7eee4_100%)] py-16 lg:py-24">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#173b38_0.75px,transparent_0.75px)] [background-size:28px_28px] opacity-[0.08]" />
-
-        <div className="relative mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-                <span className="h-1.5 w-5 rounded-full bg-accent" />
-                SOLUTIONS
+    <div className="bg-[#FBF8F1] text-[#12332F]">
+      {/* 2. Hero */}
+      <section className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden border-b border-[#ecdcb8] bg-[linear-gradient(112deg,#fdf3e4_0%,#fbefdd_100%)] py-16 lg:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(18,64,58,0.05)_1px,transparent_1px)] [background-size:26px_26px]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-[#d7ece7]/70 blur-3xl" aria-hidden="true" />
+        <div className="relative z-10 mx-auto flex w-full max-w-[1720px] items-center px-6 lg:px-[5.7vw]">
+          <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+            <div className="relative z-10 lg:col-span-7">
+              <p className="hero-reveal mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B8577] sm:text-xs" style={{ animationDelay: '0ms' }}>
+                <span aria-hidden="true">?</span>
+                <span>SOLUTIONS ? ENGINEERING ? AUTOMATION ? GROWTH</span>
+                <span aria-hidden="true">?</span>
               </p>
-
-              <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-ink md:text-5xl lg:text-[52px] leading-[1.08]">
-                Practical Solutions for Software, Automation, and Growth
+              <h1 className="max-w-[1180px] font-heading text-[clamp(36px,4vw,64px)] font-bold leading-[1.14] tracking-[-0.035em] text-[#12403A] [font-style:normal]">
+                <span className="hero-reveal block xl:whitespace-nowrap" style={{ animationDelay: '120ms' }}>Four Solution Tracks, Built</span>
+                <span className="hero-reveal block xl:whitespace-nowrap" style={{ animationDelay: '240ms' }}>To Remove What Holds</span>
+                <span className="hero-reveal block text-[#0B8577] xl:whitespace-nowrap" style={{ animationDelay: '360ms' }}>Your Business Back.</span>
               </h1>
-
-              <p className="mt-6 text-base leading-relaxed text-muted md:text-lg max-w-2xl">
-                Choose the solution area that matches your business bottleneck—from custom engineering and AI workflows to demand capture and roadmaps.
+              <p className="hero-reveal mt-6 max-w-[660px] text-[16px] font-normal leading-[1.75] text-[#5F6B68] lg:text-[18px]" style={{ animationDelay: '480ms' }}>
+                <span className="block">Custom engineering, AI automation, digital growth, and strategy.</span>
+                <span className="block">Each track has clear deliverables, a practical starting point,</span>
+                <span className="block">and a straightforward way to scope the work.</span>
               </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button
                   onClick={onBookCall}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:bg-[#006969]"
+                  className="hero-reveal group inline-flex w-full items-center justify-center gap-3 rounded-[12px] bg-[#0B8577] px-6 py-3.5 text-[16px] font-semibold text-white shadow-[0_8px_24px_rgba(11,133,119,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#086B60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B8577] focus-visible:ring-offset-2 sm:w-auto"
+                  style={{ animationDelay: '620ms' }}
                 >
-                  Start a Conversation
-                  <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+                  <span>{solutionsHero.primaryCta}</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-[3px] group-hover:translate-x-[3px]" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
                 </button>
                 <button
-                  onClick={scrollToAreas}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-ivory/90 px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-accent hover:bg-sage"
+                  onClick={() => scrollToId('track-01')}
+                  className="hero-reveal hero-reveal--right group inline-flex w-full items-center justify-center gap-3 rounded-[12px] border border-[#E5DCCB] bg-[rgba(255,255,255,0.6)] px-6 py-3.5 text-[16px] font-medium text-[#12403A] transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B8577] focus-visible:ring-offset-2 sm:w-auto"
+                  style={{ animationDelay: '760ms' }}
                 >
-                  See Solution Areas
-                  <Icon name="arrow-down" className="h-4 w-4" />
+                  <span>{solutionsHero.secondaryCta}</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-[3px]" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
                 </button>
               </div>
-            </div>
-
-            {/* Right: Dark Problem-to-Track Routing Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#23433e] bg-[#102421] p-6 text-white shadow-2xl">
-                <p className="text-[11px] font-mono uppercase tracking-widest text-emerald-300 mb-4">
-                  SOLUTIONS ROUTER · 4 CORE TRACKS
-                </p>
-                <div className="space-y-3">
-                  {tracks.map((track) => (
-                    <button
-                      key={track.number}
-                      onClick={() => onNavigate(track.pageId)}
-                      className="group w-full text-left flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-emerald-400/50 hover:bg-white/10"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/25 text-emerald-300">
-                          <Icon name={track.icon} className="h-4 w-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-white truncate group-hover:text-emerald-300 transition-colors">
-                            {track.title}
-                          </p>
-                          <p className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">
-                            {track.tag}
-                          </p>
-                        </div>
-                      </div>
-                      <Icon
-                        name="chevron-right"
-                        className="h-4 w-4 shrink-0 text-zinc-400 group-hover:translate-x-0.5 group-hover:text-emerald-300 transition-all"
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          3-POINT ENTERPRISE ASSURANCE STRIP (One Row Below Hero)
-          ========================================================= */}
-      <section className="border-b border-line bg-[#f0f2e9] py-10">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {guarantees.map((item, idx) => (
-              <div
-                key={item.title}
-                className={`flex items-start gap-4 ${
-                  idx < guarantees.length - 1 ? 'md:border-r md:border-line md:pr-6' : ''
-                }`}
-              >
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
-                  <Icon name={item.icon} className="h-5 w-5" />
-                </span>
-                <div>
-                  <h2 className="font-heading text-base font-bold text-ink">{item.title}</h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          02 — SOLUTION AREAS (4 Core Tracks)
-          ========================================================= */}
-      <section id="solution-areas" className="border-b border-line bg-canvas py-16 lg:py-24 scroll-mt-20">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="max-w-2xl mb-12">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-              <span className="h-1.5 w-5 rounded-full bg-accent" />
-              WHAT WE SOLVE
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px] leading-tight">
-              Core Solution Areas
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              Four focused tracks designed to address distinct operational and growth goals.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {tracks.map((track) => (
-              <article
-                key={track.number}
-                className="group rounded-2xl border border-line bg-ivory p-8 shadow-sm transition-all hover:border-accent hover:shadow-xl flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent group-hover:bg-accent group-hover:text-white transition-colors">
-                      <Icon name={track.icon} className="h-5 w-5" />
+              <div className="mt-9 flex max-w-[760px] flex-wrap gap-x-6 gap-y-4 lg:gap-x-8">
+                {[
+                  { icon: 'compass' as const, title: 'Four Focused Tracks', sub: 'Engineering, AI, growth, and strategy' },
+                  { icon: 'check-circle' as const, title: 'Clear Deliverables', sub: 'Defined scope, milestones, and outcomes' },
+                  { icon: 'zap' as const, title: 'Flexible Start Options', sub: 'Audit, fixed scope, or dedicated team' },
+                ].map((item, index) => (
+                  <div
+                    key={item.title}
+                    className={`hero-value-enter flex items-start gap-3 min-w-0 ${index % 2 ? 'hero-value-enter--right' : ''}`}
+                    style={{ animationDelay: `${900 + index * 140}ms` }}
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#D5EBE6] text-[#0B8577]">
+                      <Icon name={item.icon} className="h-5 w-5" />
                     </span>
-                    <span className="rounded-full border border-line bg-canvas px-3 py-1 font-mono text-[11px] font-bold text-muted">
-                      TRACK {track.number}
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-medium leading-[1.25] text-[#12403A] sm:whitespace-nowrap">{item.title}</span>
+                      <span className="mt-0.5 block text-[12.5px] font-normal leading-[1.45] text-[#5F6B68] sm:whitespace-nowrap">{item.sub}</span>
                     </span>
                   </div>
+                ))}
+              </div>
+            </div>
 
-                  <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                    {track.tag}
-                  </p>
-                  <h3 className="mt-1.5 font-heading text-2xl font-bold text-ink group-hover:text-accent transition-colors">
-                    {track.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{track.description}</p>
-                </div>
-
-                <div className="mt-8 pt-5 border-t border-line flex items-center justify-between">
-                  <button
-                    onClick={() => onNavigate(track.pageId)}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
-                  >
-                    <span>{track.cta}</span>
-                    <Icon name="arrow" className="h-4 w-4 -rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </button>
-                  <button
-                    onClick={onBookCall}
-                    className="text-xs font-medium text-muted hover:text-ink"
-                  >
-                    Scope this track
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          03 — COMMON BUSINESS SCENARIOS (Problem-to-Solution Match)
-          ========================================================= */}
-      <section className="border-b border-line bg-ivory py-16 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="max-w-2xl mb-12">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-              <span className="h-1.5 w-5 rounded-full bg-accent" />
-              BY SCENARIO
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px] leading-tight">
-              Start With the Problem You Need Solved
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              Match what is slowing your team down today to the right solution track.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {scenarios.map((item) => (
-              <button
-                key={item.number}
-                onClick={() => onNavigate(item.pageId)}
-                className="group w-full text-left rounded-2xl border border-line bg-canvas/60 p-6 transition-all hover:border-accent hover:bg-ivory hover:shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4"
-              >
-                <div className="flex items-start md:items-center gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent group-hover:bg-accent group-hover:text-white transition-colors">
-                    <Icon name={item.icon} className="h-5 w-5" />
-                  </span>
+            <div className="lg:col-span-5">
+              <div className="rounded-[24px] border border-[#D8E7E2] bg-white/75 p-6 shadow-[0_18px_45px_rgba(18,51,47,0.10)] backdrop-blur-sm sm:p-7">
+                <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted">
-                      SCENARIO {item.number}
-                    </span>
-                    <p className="mt-0.5 font-heading text-base font-bold text-ink md:text-lg">
-                      {item.problem}
+                    <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#0F7B73]">
+                      {solutionsHero.routerLabel}
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-[#5F6F6C]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                      Pick a track to jump to the right solution.
                     </p>
                   </div>
-                </div>
-
-                <div className="flex items-center gap-3 md:shrink-0 pl-14 md:pl-0">
-                  <span className="inline-flex items-center gap-2 rounded-xl border border-accent/25 bg-accent/10 px-4 py-2 text-xs font-bold text-accent group-hover:bg-accent group-hover:text-white transition-colors">
-                    <span>→ {item.solution}</span>
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF6F3] text-[#0F7B73]">
+                    <Icon name="compass" className="h-5 w-5" />
                   </span>
                 </div>
+
+                <div className="mt-6 grid gap-3">
+                  {solutionsHero.tracks.map((t) => {
+                    const meta = trackMeta[t.id] ?? { icon: 'compass' as const, desc: '' };
+                    const active = activeTrack === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        onClick={() => scrollToId(t.id)}
+                        onMouseEnter={() => setActiveTrack(t.id)}
+                        onFocus={() => setActiveTrack(t.id)}
+                        className={[
+                          'group flex w-full items-center gap-4 rounded-[16px] border px-4 py-4 text-left transition duration-200',
+                          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2',
+                          active
+                            ? 'border-[#9FD1C8] bg-[#F1FAF8] shadow-[0_8px_20px_rgba(15,123,115,0.08)]'
+                            : 'border-[#E2ECE9] bg-white hover:-translate-y-0.5 hover:border-[#BFD8D2] hover:bg-[#F8FCFB]',
+                        ].join(' ')}
+                        aria-label={`Jump to ${t.label}`}
+                      >
+                        <span className={[
+                          'flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] transition-colors',
+                          active ? 'bg-[#0F7B73] text-white' : 'bg-[#EDF7F5] text-[#0F7B73] group-hover:bg-[#DFF0EC]',
+                        ].join(' ')}>
+                          <Icon name={meta.icon} className="h-5 w-5" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[15px] font-semibold text-[#12332F]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                            {t.label}
+                          </span>
+                          <span className="mt-0.5 block text-[13px] leading-5 text-[#5F6F6C]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                            {meta.desc}
+                          </span>
+                        </span>
+                        <span className="flex items-center gap-3">
+                          <span className="font-mono text-[12px] tracking-[0.08em] text-[#0F7B73]">{t.number}</span>
+                          <Icon name="arrow" className={`h-4 w-4 transition-transform ${active ? 'translate-x-0.5 text-[#0F7B73]' : 'text-[#7A8D89] group-hover:translate-x-0.5 group-hover:text-[#0F7B73]'}`} />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Outcomes */}
+      <OutcomesSection />
+
+      {/* 4. Track 01 */}
+      <TrackDeepDive track={solutionTracks[0]} index={0} onBookCall={onBookCall} />
+
+      {/* 5. Divider A: Featured project */}
+      <section className="border-b border-[#1f4a45] bg-[#12332F] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1120px] px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-4">
+              <Eyebrow light>{dividerA.eyebrow}</Eyebrow>
+              <p className="mt-6 text-[72px] font-extrabold leading-none tracking-[-0.03em] text-[#7FD6CB] md:text-[84px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                {dividerA.metric}
+              </p>
+              <p className="mt-4 max-w-[280px] text-[15px] leading-[1.7] text-[#CFE1DD]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                {dividerA.metricCaption}
+              </p>
+            </div>
+            <div className="lg:col-span-8 lg:border-l lg:border-white/15 lg:pl-12">
+              <h3 className="text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-white md:text-[34px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                {dividerA.title}
+              </h3>
+              <p className="mt-4 max-w-[680px] text-[17px] leading-[1.75] text-[#D7E7E3]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                {dividerA.story}
+              </p>
+              <button
+                onClick={() => onNavigate('case-studies')}
+                className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-[#7FD6CB] transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD6CB]"
+                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+              >
+                {dividerA.linkLabel}
               </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Track 02 */}
+      <TrackDeepDive track={solutionTracks[1]} index={1} onBookCall={onBookCall} />
+
+      {/* 7. Divider B: Platforms strip */}
+      <section className="border-y border-[#DCE6DA] bg-[#EEF2EC] py-14 lg:py-16">
+        <div className="mx-auto max-w-[1120px] px-8 text-center">
+          <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#5E726D]">{dividerB.label}</p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            {dividerB.items.map((item) => (
+              <span
+                key={item}
+                className="inline-flex items-center rounded-full border border-[#D8E3DD] bg-white px-5 py-2.5 text-[14px] font-medium text-[#12332F] shadow-[0_2px_8px_rgba(18,51,47,0.04)]"
+                style={{ fontFamily: 'Inter, sans-serif' }}
+              >
+                {item}
+              </span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* =========================================================
-          04 — HOW ENGAGEMENTS TYPICALLY START
-          ========================================================= */}
-      <section className="bg-ink py-16 lg:py-24 text-ivory">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="max-w-2xl mb-12">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-sand">
-              <span className="h-1.5 w-5 rounded-full bg-sand" />
-              STARTING OPTIONS
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-white md:text-4xl lg:text-[42px] leading-tight">
-              Flexible Ways to Move Forward
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#c0d4c8]">
-              Begin with a focused assessment or step straight into structured delivery.
-            </p>
-          </div>
+      {/* 8. Track 03 */}
+      <TrackDeepDive track={solutionTracks[2]} index={2} onBookCall={onBookCall} />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {startingOptions.map((opt) => (
-              <div
-                key={opt.number}
-                className="rounded-2xl border border-[#2c534c] bg-[#132e2a] p-7 flex flex-col justify-between transition-all hover:border-sand/70"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-sand/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-sand">
-                      {opt.badge}
-                    </span>
-                    <span className="font-mono text-xs font-bold text-[#89a99d]">
-                      {opt.number}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-heading text-xl font-bold text-white">
-                    {opt.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#c0d4c8]">
-                    {opt.description}
-                  </p>
+      {/* 9. Divider C: Client feedback */}
+      <section className="border-b border-[#ECDDC6] bg-[#F6E9D3] py-20 lg:py-[88px]">
+        <div className="mx-auto max-w-[860px] px-8 text-center">
+          <div className="font-serif text-[72px] leading-none text-[#0F7B73]" aria-hidden="true">“</div>
+          <blockquote className="-mt-4 text-[26px] font-semibold leading-[1.45] tracking-[-0.01em] text-[#12332F] md:text-[28px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            {dividerC.quote}
+          </blockquote>
+          <p className="mt-8 text-[14px] font-medium text-[#4F625E]" style={{ fontFamily: 'Inter, sans-serif' }}>
+            {dividerC.attribution}
+          </p>
+        </div>
+      </section>
+
+      {/* 10. Track 04 */}
+      <TrackDeepDive track={solutionTracks[3]} index={3} onBookCall={onBookCall} />
+
+      {/* 11. Better together */}
+      <section className="border-b border-[#DCE6DA] bg-[#EEF2EC] py-16 lg:py-24">
+        <div className="mx-auto max-w-[1120px] px-8">
+          <Eyebrow>{betterTogether.eyebrow}</Eyebrow>
+          <h2 className="mt-5 text-[34px] font-bold leading-[1.1] tracking-[-0.025em] text-[#12332F] md:text-[42px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            {betterTogether.title}
+          </h2>
+          <p className="mt-4 max-w-[640px] text-[18px] leading-[1.65] text-[#4F625E]" style={{ fontFamily: 'Inter, sans-serif' }}>
+            {betterTogether.subtext}
+          </p>
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {betterTogether.items.map((item, i) => (
+              <div key={item.track} className="relative rounded-[20px] border border-[#D8E4DE] bg-white p-7 shadow-[0_6px_18px_rgba(18,51,47,0.04)]">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#0F7B73]">{item.track}</p>
+                  {i < betterTogether.items.length - 1 && <Icon name="arrow" className="hidden h-4 w-4 text-[#8AA7A1] xl:block" />}
                 </div>
+                <h3 className="mt-4 text-[24px] font-bold text-[#12332F]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{item.name}</h3>
+                <p className="mt-2 text-[15px] leading-[1.7] text-[#4F625E]" style={{ fontFamily: 'Inter, sans-serif' }}>{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* =========================================================
-          05 — FOOTER CTA
-          ========================================================= */}
-      <section className="relative overflow-hidden bg-[#112c29] py-16 text-white lg:py-20 border-t border-white/10">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
-        <div className="pointer-events-none absolute -left-32 -bottom-32 h-96 w-96 rounded-full bg-[#18534f]/30 blur-3xl" />
-
-        <div className="relative mx-auto max-w-[1320px] px-6 lg:px-12 text-center">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-400">
-              NEXT STEP
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold text-white md:text-4xl leading-tight">
-              Need Help Picking the Right Solution?
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-zinc-300">
-              Share your current goals and challenges in a short call with our team.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <button
-                onClick={onBookCall}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-[#006969] hover:shadow-xl"
-              >
-                Book a Discovery Call
-                <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-              </button>
-            </div>
+      {/* 12. How to start */}
+      <section className="border-b border-[#1f4a45] bg-[#12332F] py-16 lg:py-24 text-white">
+        <div className="mx-auto max-w-[1120px] px-8">
+          <Eyebrow light>{howToStart.eyebrow}</Eyebrow>
+          <h2 className="mt-5 text-[34px] font-bold leading-[1.1] tracking-[-0.025em] text-white md:text-[42px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            {howToStart.title}
+          </h2>
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {howToStart.items.map((opt) => (
+              <div key={opt.number} className="rounded-[20px] border border-[#2E5B56] bg-[#1B4741] p-8">
+                <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#7FD6CB]">{opt.number}</p>
+                <h3 className="mt-5 text-[24px] font-bold leading-[1.2] text-white" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{opt.title}</h3>
+                <p className="mt-3 text-[15px] leading-[1.75] text-[#D3E4E0]" style={{ fontFamily: 'Inter, sans-serif' }}>{opt.description}</p>
+              </div>
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* 13. FAQ */}
+      <section className="border-b border-[#E3E8E4] bg-[#FBF8F1] py-16 lg:py-24">
+        <div className="mx-auto max-w-[860px] px-8">
+          <h2 className="text-[34px] font-bold leading-[1.1] tracking-[-0.025em] text-[#12332F] md:text-[42px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            {solutionsFaq.title}
+          </h2>
+          <div className="mt-10 divide-y divide-[#DCE7E3] rounded-[20px] border border-[#E3E8E4] bg-white px-6 shadow-[0_6px_20px_rgba(18,51,47,0.04)] sm:px-8">
+            {solutionsFaq.items.map((item, i) => {
+              const open = openFaq === i;
+              return (
+                <div key={item.question}>
+                  <button
+                    onClick={() => setOpenFaq(open ? null : i)}
+                    aria-expanded={open}
+                    aria-controls={`faq-panel-${i}`}
+                    id={`faq-btn-${i}`}
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:rounded-md"
+                  >
+                    <span className="text-[17px] font-semibold text-[#12332F]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{item.question}</span>
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D7E5E1] text-[#0F7B73] transition ${open ? 'bg-[#EAF5F3] rotate-45' : 'bg-white'}`} aria-hidden="true">
+                      <Icon name="close" className="h-4 w-4" />
+                    </span>
+                  </button>
+                  {open && (
+                    <div id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-btn-${i}`} className="pb-6 pr-10 text-[15px] leading-[1.75] text-[#4F625E]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                      {item.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 14. Final CTA */}
+      <section className="bg-[#0F7B73] py-16 lg:py-24">
+        <div className="mx-auto max-w-[820px] px-8 text-center">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#CFEDEA]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{solutionsCta.eyebrow}</p>
+          <h2 className="mt-5 text-[34px] font-bold leading-[1.1] tracking-[-0.025em] text-white md:text-[42px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            {solutionsCta.title}
+          </h2>
+          <p className="mx-auto mt-5 max-w-[620px] text-[18px] leading-[1.65] text-[#D8ECE9]" style={{ fontFamily: 'Inter, sans-serif' }}>
+            {solutionsCta.subtext}
+          </p>
+          <button
+            onClick={onBookCall}
+            className="mt-9 inline-flex items-center justify-center rounded-[12px] bg-white px-[28px] py-[15px] text-[15px] font-semibold text-[#0F7B73] shadow-[0_10px_24px_rgba(0,0,0,0.12)] transition hover:-translate-y-0.5 hover:bg-[#F4FBFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F7B73]"
+            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+          >
+            {solutionsCta.button}
+          </button>
         </div>
       </section>
     </div>

@@ -60,15 +60,28 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
   ].includes(currentPage);
 
   const isInsightsActive = ['blog', 'case-studies'].includes(currentPage);
+  const isVideoHeroPage = currentPage === 'ai-automation' || currentPage === 'about-us' || currentPage === 'contact';
+  const useLightHeaderContent = scrolled || isVideoHeroPage;
+  const headerBackground = scrolled
+    ? isVideoHeroPage
+      ? 'border-white/10 bg-[#081a1d]/95 shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md'
+      : 'border-white/10 bg-black/95 shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md'
+    : 'border-transparent bg-transparent';
+  const activeNavLink = useLightHeaderContent
+    ? 'text-[#7fd6cf] font-semibold'
+    : 'text-accent font-semibold';
+  const inactiveNavLink = useLightHeaderContent
+    ? 'text-white/90 hover:text-white'
+    : 'text-[#14403A] hover:text-accent';
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${scrolled ? 'border-white/10 bg-black/95 shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md' : 'border-transparent bg-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${headerBackground}`}>
       <div className="flex w-full items-center justify-between gap-5 px-6 py-4 lg:px-10">
         {/* Logo */}
         <button
           onClick={() => handleLinkClick('home')}
           aria-label="Nexora home"
-          className={`flex min-h-11 items-center gap-2.5 font-heading text-[27px] font-bold tracking-[-1.3px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${scrolled ? 'text-white' : 'text-[#14403A]'}`}
+          className={`flex min-h-11 items-center gap-2.5 font-heading text-[27px] font-bold tracking-[-1.3px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${useLightHeaderContent ? 'text-white' : 'text-[#14403A]'}`}
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-xl tracking-[-3px] text-white">
             n/
@@ -81,7 +94,7 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
           {/* Home link */}
           <button
             onClick={() => handleLinkClick('home')}
-            className={`flex min-h-11 items-center text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'home' ? (scrolled ? 'text-[#7fd6cf] font-semibold' : 'text-accent font-semibold') : (scrolled ? 'text-white/90 hover:text-white' : 'text-[#14403A] hover:text-accent')}`}
+            className={`flex min-h-11 items-center text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'home' ? activeNavLink : inactiveNavLink}`}
           >
             Home
           </button>
@@ -97,7 +110,7 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
               onClick={() => setWhatWeDoOpen(!whatWeDoOpen)}
               aria-expanded={whatWeDoOpen}
               aria-haspopup="true"
-              className={`flex min-h-11 items-center gap-1.5 text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${isWhatWeDoActive ? (scrolled ? 'text-[#7fd6cf] font-semibold' : 'text-accent font-semibold') : (scrolled ? 'text-white/90 hover:text-white' : 'text-[#14403A] hover:text-accent')}`}
+              className={`flex min-h-11 items-center gap-1.5 text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${isWhatWeDoActive ? activeNavLink : inactiveNavLink}`}
             >
               <span>What We Do</span>
               <Icon
@@ -234,7 +247,7 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
           {/* SOLUTIONS PAGE LINK */}
           <button
             onClick={() => handleLinkClick('solutions')}
-            className={`flex min-h-11 items-center text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'solutions' ? (scrolled ? 'text-[#7fd6cf] font-semibold' : 'text-accent font-semibold') : (scrolled ? 'text-white/90 hover:text-white' : 'text-[#14403A] hover:text-accent')}`}
+            className={`flex min-h-11 items-center text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'solutions' ? activeNavLink : inactiveNavLink}`}
           >
             Solutions
           </button>
@@ -250,7 +263,7 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
               onClick={() => setInsightsOpen(!insightsOpen)}
               aria-expanded={insightsOpen}
               aria-haspopup="true"
-              className={`flex min-h-11 items-center gap-1.5 text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${isInsightsActive ? (scrolled ? 'text-[#7fd6cf] font-semibold' : 'text-accent font-semibold') : (scrolled ? 'text-white/90 hover:text-white' : 'text-[#14403A] hover:text-accent')}`}
+              className={`flex min-h-11 items-center gap-1.5 text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${isInsightsActive ? activeNavLink : inactiveNavLink}`}
             >
               <span>Insights</span>
               <Icon
@@ -316,7 +329,7 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
           {/* ABOUT US LINK */}
           <button
             onClick={() => handleLinkClick('about-us')}
-            className={`flex min-h-11 items-center text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'about-us' ? (scrolled ? 'text-[#7fd6cf] font-semibold' : 'text-accent font-semibold') : (scrolled ? 'text-white/90 hover:text-white' : 'text-[#14403A] hover:text-accent')}`}
+            className={`flex min-h-11 items-center text-[17px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'about-us' ? activeNavLink : inactiveNavLink}`}
           >
             About Us
           </button>
@@ -338,7 +351,7 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${scrolled ? 'border-white/20 text-white' : 'border-[#d8cfbf] text-[#14403A]'}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${useLightHeaderContent ? 'border-white/20 text-white' : 'border-[#d8cfbf] text-[#14403A]'}`}
         >
           <Icon name={mobileOpen ? 'close' : 'menu'} />
         </button>

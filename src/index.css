@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;550;600;650;700;750;800&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;550;600;650;700;750;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -41,6 +41,21 @@
   to { transform: translateY(-10px); }
 }
 
+@keyframes hero-enter-left {
+  from { opacity: 0; transform: translateX(-44px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hero-enter-right {
+  from { opacity: 0; transform: translateX(44px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hero-value-enter {
+  from { opacity: 0; transform: translate3d(-24px, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
 @keyframes coreFadeUp {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
@@ -60,6 +75,17 @@
   html { scroll-behavior: smooth; }
   button, a, input, select { -webkit-tap-highlight-color: transparent; }
   button { cursor: pointer; }
+  select.contact-form-select { accent-color: #008080; }
+  select.contact-form-select option {
+    background-color: #fff;
+    color: #173b38;
+  }
+  select.contact-form-select option:hover,
+  select.contact-form-select option:focus,
+  select.contact-form-select option:checked {
+    background-color: #e7eee4;
+    color: #173b38;
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -95,24 +121,13 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes heroFadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    animation: heroFadeUp 700ms ease-out forwards;
-  }
-}
-
 .priority-tilt-card {
   position: relative;
-  transform: perspective(900px) rotateX(var(--card-tilt-x, 0deg)) rotateY(var(--card-tilt-y, 0deg));
+  transform:
+    perspective(900px)
+    rotateX(calc(var(--card-tilt-x, 0deg) + var(--card-scroll-x, 0deg)))
+    rotateY(calc(var(--card-tilt-y, 0deg) + var(--card-scroll-y, 0deg)))
+    translateZ(var(--card-scroll-z, 0px));
   transform-style: preserve-3d;
   transition:
     transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -146,6 +161,73 @@
   }
 
   .priority-tilt-card::after {
+    display: none;
+  }
+}
+
+.hero-background-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-background-video-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgb(253 243 228 / 82%) 0%,
+    rgb(253 243 228 / 46%) 40%,
+    rgb(253 243 228 / 14%) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.about-us-hero-gradient {
+  background:
+    radial-gradient(
+      ellipse 70% 78% at 8% 2%,
+      rgb(11 133 119 / 36%) 0%,
+      rgb(11 133 119 / 14%) 34%,
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 52% 66% at 98% 100%,
+      rgb(67 187 166 / 36%) 0%,
+      rgb(11 133 119 / 10%) 35%,
+      transparent 68%
+    ),
+    linear-gradient(135deg, #fbf6ec 0%, #eaf7f4 46%, #fffaf2 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reveal {
+    opacity: 0;
+    animation: hero-enter-left 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .hero-reveal--right {
+    animation-name: hero-enter-right;
+  }
+
+  .hero-value-enter {
+    opacity: 0;
+    animation: hero-value-enter 750ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .hero-value-enter--right {
+    animation-name: hero-enter-right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-background-video {
     display: none;
   }
 }

@@ -110,8 +110,8 @@ export function CaseStudiesPage({ onNavigate, onBookCall }: PageProps) {
                 </div>
 
                 {/* Quote block */}
-                <blockquote className="mt-6 border-l-2 border-accent pl-4 text-xs italic text-ink/80">
-                  “{study.quote.text}”
+                <blockquote className="mt-6 text-xs italic text-ink/80">
+                  "{study.quote.text}"
                   <footer className="mt-1 font-semibold not-italic text-ink">
                     — {study.quote.author}, <span className="font-normal text-muted">{study.quote.role}</span>
                   </footer>

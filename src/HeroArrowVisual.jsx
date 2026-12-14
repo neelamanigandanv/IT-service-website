@@ -12,18 +12,24 @@ function TwinkleStar({ className }) {
 
 export default function HeroArrowVisual() {
   return (
-    <div className="hs-arrow-visual" aria-hidden="true">
-      <div className="hs-arrow-visual__motion">
-        <img className="hs-arrow-visual__image" src={arrowImage} alt="" />
-        <span className="hs-arrow-visual__glint" />
-        <TwinkleStar className="hs-arrow-visual__star--glint" />
-        <TwinkleStar className="hs-arrow-visual__star--orb" />
-        <TwinkleStar className="hs-arrow-visual__star--tip" />
-        <span className="hs-arrow-visual__dot hs-arrow-visual__dot--one" />
-        <span className="hs-arrow-visual__dot hs-arrow-visual__dot--two" />
-        <span className="hs-arrow-visual__dot hs-arrow-visual__dot--three" />
-        <span className="hs-arrow-visual__dot hs-arrow-visual__dot--four" />
+    <>
+      <div className="hs-arrow-visual" aria-hidden="true">
+        <div className="hs-arrow-visual__motion">
+          <img className="hs-arrow-visual__image" src={arrowImage} alt="" />
+        </div>
       </div>
-    </div>
+      <div className="hs-arrow-effects" aria-hidden="true">
+        <div className="hs-arrow-effects__motion">
+          <span className="hs-arrow-visual__glint" />
+          <TwinkleStar className="hs-arrow-visual__star--glint" />
+          <TwinkleStar className="hs-arrow-visual__star--orb" />
+          <TwinkleStar className="hs-arrow-visual__star--tip" />
+          <span className="hs-arrow-visual__dot hs-arrow-visual__dot--one" />
+          <span className="hs-arrow-visual__dot hs-arrow-visual__dot--two" />
+          <span className="hs-arrow-visual__dot hs-arrow-visual__dot--three" />
+          <span className="hs-arrow-visual__dot hs-arrow-visual__dot--four" />
+        </div>
+      </div>
+    </>
   );
 }

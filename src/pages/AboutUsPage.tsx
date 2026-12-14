@@ -1,6 +1,7 @@
+﻿import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
-import HeroScene from '../HeroScene';
 import { PageId } from '../types';
+import aboutUsHeroVideo from '../../motionsites-background-064f9c3e.mp4';
 
 interface PageProps {
   onNavigate: (page: PageId) => void;
@@ -96,38 +97,62 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
     },
   ];
 
-  const principles = [
+  type PrincipleIcon = 'code' | 'spark' | 'chart' | 'shield';
+  type Principle = {
+    number: string;
+    label: string;
+    icon: PrincipleIcon;
+    title: string;
+    description: string;
+    tagLine: string;
+    illustration: 'engineering' | 'ai' | 'growth' | 'accountability';
+    image: string;
+  };
+
+  const principles: Principle[] = [
     {
       number: '01',
+      label: 'ENGINEERING',
+      icon: 'code',
       title: 'Zero Technical Debt by Default',
       description:
         'Clean, scalable code engineered for 99.9% uptime and sub-second speed rather than quick, fragile patches.',
-      image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
-      tag: 'Engineering',
+      tagLine: 'SCALABLE · FAST · MAINTAINABLE',
+      illustration: 'engineering',
+      image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80',
     },
     {
       number: '02',
+      label: 'APPLIED AI',
+      icon: 'spark',
       title: 'Practical AI Over Hype',
       description:
         'Focused automation, intelligent document processing, and internal copilots that cut manual work safely.',
-      image: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&w=800&q=80',
-      tag: 'Applied AI',
+      tagLine: 'AUTOMATION · DOCUMENTS · COPILOTS',
+      illustration: 'ai',
+      image: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&w=1400&q=80',
     },
     {
       number: '03',
+      label: 'GROWTH',
+      icon: 'chart',
       title: 'Measurable Growth & Attribution',
       description:
         'Conversion funnels, GA4/HubSpot tracking, and campaigns tied to real pipeline and ROAS.',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
-      tag: 'Growth',
+      tagLine: 'FUNNELS · GA4 · HUBSPOT',
+      illustration: 'growth',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80',
     },
     {
       number: '04',
+      label: 'ACCOUNTABILITY',
+      icon: 'shield',
       title: 'End-to-End Ownership',
       description:
         'Clear scoping and delivery from initial audit and roadmap to launch and ongoing support.',
-      image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
-      tag: 'Accountability',
+      tagLine: 'SCOPING · DELIVERY · SUPPORT',
+      illustration: 'accountability',
+      image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
     },
   ];
 
@@ -211,34 +236,251 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
   ];
 
 
+  function PrincipleIllustration({
+    kind,
+    className = '',
+  }: {
+    kind: Principle['illustration'];
+    className?: string;
+  }) {
+    const stroke = '#7FD6CB';
+    const common = {
+      fill: 'none',
+      stroke,
+      strokeWidth: 1,
+      strokeLinecap: 'round' as const,
+      strokeLinejoin: 'round' as const,
+    };
+    return (
+      <svg viewBox="0 0 220 180" className={className} aria-hidden="true">
+        {kind === 'engineering' && (
+          <g {...common}>
+            <rect x="26" y="34" width="118" height="78" rx="6" />
+            <path d="M26 52h118" />
+            <path d="M42 68h34M42 80h52M42 92h26M84 92h28" />
+            <rect x="78" y="72" width="118" height="78" rx="6" />
+            <path d="M78 90h118" />
+            <path d="M94 108h28M132 108h34M94 120h54M94 132h22M124 132h36" />
+            <circle cx="190" cy="58" r="4" fill={stroke} stroke="none" />
+          </g>
+        )}
+        {kind === 'ai' && (
+          <g {...common}>
+            <circle cx="52" cy="52" r="10" />
+            <circle cx="118" cy="36" r="10" />
+            <circle cx="168" cy="74" r="10" />
+            <circle cx="142" cy="132" r="10" />
+            <circle cx="68" cy="132" r="10" />
+            <circle cx="110" cy="88" r="14" />
+            <path d="M61 58l35 20M100 76 72 122M120 98l14 24M124 84l34-6M110 74l6-28M62 56l46-16M78 132h54M158 82l-10 40" />
+            <circle cx="110" cy="88" r="4" fill={stroke} stroke="none" />
+          </g>
+        )}
+        {kind === 'growth' && (
+          <g {...common}>
+            <path d="M30 146h168M30 146V28" />
+            <rect x="52" y="108" width="18" height="38" rx="2" />
+            <rect x="84" y="88" width="18" height="58" rx="2" />
+            <rect x="116" y="68" width="18" height="78" rx="2" />
+            <rect x="148" y="46" width="18" height="100" rx="2" />
+            <path d="M52 96l32-24 32-14 48-28" />
+            <path d="m152 30 12 0 0 12" />
+            <circle cx="164" cy="30" r="4" fill={stroke} stroke="none" />
+          </g>
+        )}
+        {kind === 'accountability' && (
+          <g {...common}>
+            <path d="M170 140a78 78 0 0 0 0-110" />
+            <path d="M150 126a58 58 0 0 0 0-82" />
+            <path d="M130 112a38 38 0 0 0 0-54" />
+            <path d="M110 98a18 18 0 0 0 0-26" />
+            <path d="M110 85h70" />
+            <path d="M110 85l42-42" />
+            <circle cx="152" cy="43" r="4" fill={stroke} stroke="none" />
+          </g>
+        )}
+      </svg>
+    );
+  }
+
+  function HowWeThinkPanels({ items }: { items: Principle[] }) {
+    const [active, setActive] = useState(items[0]?.number ?? '01');
+    const [reduceMotion, setReduceMotion] = useState(false);
+    const hoverTimer = useRef<number | null>(null);
+
+    useEffect(() => {
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const onChange = () => setReduceMotion(mq.matches);
+      onChange();
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }, []);
+
+    const activate = (id: string) => {
+      if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+      setActive(id);
+    };
+    const scheduleActivate = (id: string) => {
+      if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+      hoverTimer.current = window.setTimeout(() => setActive(id), reduceMotion ? 0 : 80);
+    };
+    const clearHover = () => {
+      if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+      hoverTimer.current = null;
+    };
+
+    return (
+      <div
+        className="flex flex-col gap-3 min-[768px]:h-[460px] min-[768px]:flex-row lg:h-[560px]"
+        onMouseLeave={clearHover}
+      >
+        {items.map((p) => {
+          const isActive = active === p.number;
+          const panelId = `principle-panel-${p.number}`;
+          const contentId = `principle-content-${p.number}`;
+          return (
+            <button
+              key={p.number}
+              id={panelId}
+              type="button"
+              aria-expanded={isActive}
+              aria-controls={contentId}
+              onClick={() => activate(p.number)}
+              onMouseEnter={() => scheduleActivate(p.number)}
+              onFocus={() => activate(p.number)}
+              className={[
+                'group relative flex overflow-hidden rounded-[8px] border border-white/15 text-left shadow-[0_10px_30px_rgba(0,0,0,0.12)]',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
+                reduceMotion ? '' : 'transition-[flex-grow,min-height] duration-500 ease-in-out',
+                isActive ? 'min-[768px]:flex-[5.5]' : 'min-[768px]:flex-[1.1]',
+                isActive ? 'min-h-[420px]' : 'min-h-[84px] min-[768px]:min-h-0',
+              ].join(' ')}
+            >
+              <img
+                src={p.image}
+                alt=""
+                aria-hidden="true"
+                className={[
+                  'absolute inset-0 h-full w-full object-cover',
+                  reduceMotion ? '' : 'transition-[transform,opacity] duration-700 ease-out',
+                  isActive ? 'scale-100 opacity-100' : 'scale-105 opacity-[0.72]',
+                ].join(' ')}
+              />
+              <div
+                className={[
+                  'absolute inset-0',
+                  isActive
+                    ? 'bg-[linear-gradient(180deg,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.22)_35%,rgba(0,0,0,0.78)_100%)]'
+                    : 'bg-[linear-gradient(180deg,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.55)_100%)]',
+                ].join(' ')}
+              />
+
+              <div className={`relative z-10 flex h-full w-full flex-col p-6 md:p-7 ${isActive ? '' : 'min-[768px]:justify-between'}`}>
+                {/* Top-left icon / collapsed meta */}
+                <div className={`flex ${isActive ? 'items-start' : 'items-center gap-3 min-[768px]:flex-col min-[768px]:items-start min-[768px]:gap-3'}`}>
+                  {!isActive && (
+                    <span className="font-mono text-[13px] font-medium tracking-[0.08em] text-white/90">
+                      {p.number}
+                    </span>
+                  )}
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-black/20 text-white backdrop-blur-[2px]">
+                    <Icon name={p.icon} className="h-4 w-4" />
+                  </span>
+                  {!isActive && (
+                    <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-white/75 min-[768px]:hidden">
+                      {p.label}
+                    </span>
+                  )}
+                </div>
+
+                {!isActive && (
+                  <div className="hidden min-[768px]:mt-auto min-[768px]:block">
+                    <span
+                      className="block font-mono text-[12px] uppercase tracking-[0.14em] text-white/75"
+                      style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+                    >
+                      {p.label}
+                    </span>
+                  </div>
+                )}
+
+                {/* Active content bottom-left */}
+                <div
+                  id={contentId}
+                  className={[
+                    isActive ? 'mt-auto block pt-10' : 'hidden min-[768px]:hidden',
+                  ].join(' ')}
+                >
+                  <div
+                    className={[
+                      'max-w-[560px]',
+                      isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none',
+                      reduceMotion ? '' : 'transition-all duration-300 ease-out delay-75',
+                    ].join(' ')}
+                  >
+                    <p className="mb-3 font-mono text-[12px] uppercase tracking-[0.14em] text-white/75">{p.label}</p>
+                    <h3
+                      className="max-w-[560px] font-heading text-[30px] font-bold leading-[1.08] tracking-[-0.02em] text-white md:text-[36px] lg:text-[42px]"
+                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                    >
+                      {p.title}
+                    </h3>
+                    <p className="mt-4 max-w-[480px] text-[16px] leading-[1.75] text-white/88">
+                      {p.description}
+                    </p>
+                    <p className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/75">
+                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-white/80" />
+                      {p.tagLine}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {!isActive && <span className="sr-only">{p.title}</span>}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
     <div className="bg-ivory text-ink">
       {/* =========================================================
-          01 â€” HERO (Headline Left + 2x2 Stat Cards & Dark Banner Right)
+          01 - HERO (Headline Left + 2x2 Stat Cards & Dark Banner Right)
           ========================================================= */}
-      <section className="relative isolate flex min-h-[calc(100dvh_-_5.25rem)] overflow-hidden border-b border-line bg-[linear-gradient(125deg,#fffdf7_0%,#f4e1c1_58%,#e7eee4_100%)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#173b38_0.75px,transparent_0.75px)] [background-size:28px_28px] opacity-[0.08]" />
-        <HeroScene />
+      <section className="about-us-hero-gradient relative isolate flex min-h-[100dvh] overflow-hidden border-b border-white/10">
+        <video
+          className="hero-background-video"
+          src={aboutUsHeroVideo}
+          autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(251,248,241,0.52)_0%,rgba(244,250,247,0.24)_42%,rgba(255,255,255,0.05)_72%,transparent_100%)]" aria-hidden="true" />
 
-        <div className="relative mx-auto flex w-full max-w-none items-center px-[66px] py-[66px] lg:px-[82px] lg:py-[82px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-none items-center px-[66px] pb-[66px] pt-[150px] lg:px-[82px] lg:pb-[82px] lg:pt-[166px]">
           <div className="grid w-full grid-cols-1 items-center gap-y-12 lg:grid-cols-12 lg:gap-x-16">
             <div className="relative z-3 lg:col-span-8">
-              <p className="mb-2 flex items-center gap-2.5 px-2 text-sm font-semibold tracking-[0.13em] text-[#006f6f]">
-                <span aria-hidden="true">✦</span>
+              <p className="mb-2 flex items-center gap-2.5 px-2 text-sm font-semibold tracking-[0.13em] text-white/85">
+                <span aria-hidden="true">---</span>
                 WHO WE ARE
-                <span aria-hidden="true">✦</span>
+                <span aria-hidden="true">---</span>
               </p>
 
-              <h1 className="mb-3 mt-1 max-w-[900px] px-2 py-1 font-heading text-[clamp(1rem,4.2vw,3.75rem)] [font-weight:900] leading-[1.2] tracking-[-1.6px]">
+              <h1 className="mb-3 mt-1 max-w-[900px] px-2 py-1 font-heading text-[clamp(1rem,4.2vw,3.75rem)] [font-weight:900] leading-[1.2] tracking-[-1.6px] text-white">
                 <span className="block whitespace-nowrap">A technology partner</span>
                 <span className="block whitespace-nowrap">that understands the business</span>
-                <span className="block whitespace-nowrap text-accent">behind the brief.</span>
+                <span className="block whitespace-nowrap text-[#8ee1d3]">behind the brief.</span>
               </h1>
 
-              <p className="mt-5 max-w-[600px] px-2 text-[17px] leading-7 text-muted">
+              <p className="mt-5 max-w-[600px] px-2 text-[17px] leading-7 text-white/80">
                 <span className="block">Nexora brings senior strategists, software engineers,</span>
                 <span className="block">AI specialists, and growth experts together as one accountable team</span>
-                <span className="block">— no siloed agencies, no junior hand-offs.</span>
+                <span className="block">--- no siloed agencies, no junior hand-offs.</span>
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3 px-2">
@@ -273,12 +515,12 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                       title === 'Predictable Lead Acquisition' ? '-translate-x-2' : ''
                     }`}
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent/12 text-accent">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#D5EBE6] text-[#0B8577]">
                       <Icon name={icon} className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="whitespace-nowrap text-sm font-semibold leading-snug text-ink">{title}</p>
-                      <p className="mt-0.5 whitespace-nowrap text-[11px] leading-snug text-muted">{desc}</p>
+                      <p className="whitespace-nowrap text-sm font-semibold leading-snug text-[#12403A]">{title}</p>
+                      <p className="mt-0.5 whitespace-nowrap text-[11px] leading-snug text-[#5F6B68]">{desc}</p>
                     </div>
                   </div>
                 ))}
@@ -320,7 +562,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                       "We measure success by the systems still running and scaling years after launch."
                     </p>
                     <p className="mt-3 text-xs font-medium text-emerald-300">
-                      Strategy · Engineering · AI Automation · Digital Growth
+                      Strategy -- Engineering -- AI Automation -- Digital Growth
                     </p>
                   </div>
                 </div>
@@ -331,27 +573,27 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          02 â€” ONE TEAM SECTION (Overlapping Collage Left + 2 Feature Boxes Right)
+          02 - ONE TEAM SECTION (Overlapping Collage Left + 2 Feature Boxes Right)
           ========================================================= */}
-      <section className="border-b border-line bg-canvas py-16 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="border-b border-line bg-canvas py-20 lg:py-32">
+        <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left: Overlapping Photo Collage + Top-left Badge */}
-            <div className="lg:col-span-5 relative pb-8 pr-4">
+            <div className="lg:col-span-5 relative pb-10 pr-6">
               <div className="relative rounded-2xl overflow-hidden shadow-xl border border-line bg-ivory">
                 <img
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
                   alt="Nexora pod collaborating"
-                  className="w-full h-[360px] object-cover"
+                  className="w-full h-[420px] lg:h-[520px] object-cover"
                 />
               </div>
 
               {/* Overlapping bottom-right photo */}
-              <div className="absolute bottom-0 right-0 w-48 sm:w-56 rounded-2xl overflow-hidden border-4 border-canvas shadow-2xl">
+              <div className="absolute bottom-0 right-0 w-52 sm:w-64 rounded-2xl overflow-hidden border-4 border-canvas shadow-2xl">
                 <img
                   src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=500&q=80"
                   alt="Senior engineering review"
-                  className="w-full h-32 object-cover"
+                  className="w-full h-40 sm:h-44 object-cover"
                 />
               </div>
 
@@ -371,10 +613,10 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                 ONE TEAM
               </p>
               <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px] leading-tight">
-                One team, turning business challenges into lasting solutions.
+                One team, turning business challenges into <span className="text-accent">lasting solutions.</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted">
-                Most agencies hand work between disconnected departments. We work in integrated pods â€” strategists, engineers, AI specialists, and growth leads operating from the same brief and sprint cadence.
+                Most agencies hand work between disconnected departments. We work in integrated pods - strategists, engineers, AI specialists, and growth leads operating from the same brief and sprint cadence.
               </p>
 
               {/* 2 Side-by-side Mini Feature Cards */}
@@ -387,7 +629,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                     <h3 className="font-heading text-sm font-bold text-ink">Senior-Led Pods</h3>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-muted">
-                    Direct access to the architects and strategists building your system â€” never passed to junior account layers.
+                    Direct access to the architects and strategists building your system - never passed to junior account layers.
                   </p>
                 </div>
 
@@ -417,10 +659,10 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          03 â€” WHAT WE DO (4 Integrated Practices)
+          03 - WHAT WE DO (4 Integrated Practices)
           ========================================================= */}
       <section className="border-b border-line bg-ivory py-16 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
+        <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
             {/* Left: What We Do Intro */}
             <div className="lg:col-span-5">
@@ -429,10 +671,10 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                 WHAT WE DO
               </p>
               <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px] leading-tight">
-                Four connected practices under one accountable team.
+                Four connected practices under one <span className="text-accent">accountable team.</span>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted">
-                We cover the full spectrum from business strategy and software engineering to AI automation and digital growth â€” so you work with one partner instead of four disconnected vendors.
+                We cover the full spectrum from business strategy and software engineering to AI automation and digital growth - so you work with one partner instead of four disconnected vendors.
               </p>
 
               <button
@@ -484,10 +726,10 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          04 â€” WHAT WE STAND FOR (CORE PRINCIPLES)
+          04 - WHAT WE STAND FOR (CORE PRINCIPLES)
           ========================================================= */}
       <section className="border-b border-line bg-canvas py-16 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
+        <div className="mx-auto max-w-[1480px] px-6 lg:px-10">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
@@ -495,64 +737,29 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
               HOW WE THINK
             </p>
             <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px]">
-              Principles Behind Every Build and Campaign
+              Principles Behind <span className="text-accent">Every Build</span> and Campaign
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
               Practical standards that keep systems maintainable and client partnerships transparent.
             </p>
           </div>
 
-          {/* 4 Principle Cards */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {principles.map((p) => (
-              <div
-                key={p.number}
-                className="group overflow-hidden rounded-2xl border border-line bg-ivory shadow-sm transition-all duration-200 hover:border-accent hover:shadow-xl hover:-translate-y-1"
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-                  <div className="absolute top-3 left-3">
-                    <span className="rounded-full bg-ivory/95 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">
-                      {p.tag}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-3 left-3">
-                    <span className="font-mono text-2xl font-bold text-white/90">{p.number}</span>
-                  </div>
-                </div>
-
-                <div className="p-5">
-                  <h3 className="font-heading text-base font-bold text-ink group-hover:text-accent transition-colors">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">
-                    {p.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <HowWeThinkPanels items={principles} />
         </div>
       </section>
 
       {/* =========================================================
-          05 — OUR LEADERSHIP
+          05 - OUR LEADERSHIP
           ========================================================= */}
       <section className="border-b border-line bg-ivory py-16 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
+        <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
           <div className="mb-12 text-center">
             <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
               <span className="h-1.5 w-5 rounded-full bg-accent" />
               OUR LEADERSHIP
             </p>
             <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl">
-              The people behind the platform
+              The <span className="text-accent">people behind</span> the platform
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-muted">
               Senior practitioners who stay hands-on through architecture, sprint reviews, and strategic roadmaps.
@@ -563,7 +770,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
             {teamMembers.map((member) => (
               <div
                 key={member.name}
-                className="group relative aspect-[3/4] overflow-hidden rounded-[22px] border border-white/10 transition-transform duration-300 hover:-translate-y-1"
+                className="group relative aspect-[3/4] overflow-hidden rounded-[8px] border border-white/10 transition-transform duration-300 hover:-translate-y-1"
               >
                 <img
                   src={member.image}
@@ -618,10 +825,10 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          07 â€” BEYOND TECHNOLOGY. INTO POSSIBILITIES.
+          07 - BEYOND TECHNOLOGY. INTO POSSIBILITIES.
           ========================================================= */}
       <section className="border-b border-line bg-ivory py-16 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
+        <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
           <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-12">
             {/* Left: Circuit Board Image + Looking Ahead Badge + Eyebrow & Copy */}
             <div className="flex flex-col justify-center lg:col-span-6">
@@ -630,14 +837,14 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                 LOOKING AHEAD
               </p>
               <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-[36px] leading-tight">
-                Beyond Technology. Into Possibilities.
+                Beyond Technology. <span className="text-accent">Into Possibilities.</span>
               </h2>
 
               <p className="mt-4 max-w-[560px] text-sm leading-relaxed text-muted">
                 We look beyond today's technology to explore what tomorrow can achieve. By embracing emerging technologies, intelligent systems, and new ways of thinking, we create solutions that help businesses stay ready for the future.
               </p>
 
-              <div className="relative mt-8 overflow-hidden rounded-2xl border border-line shadow-lg">
+              <div className="relative mt-8 overflow-hidden rounded-[8px] border border-line shadow-lg">
                 <img
                   src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
                   alt="Close-up of a circuit board representing emerging technology"
@@ -657,7 +864,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
               {beyondItems.map((item) => (
                 <div
                   key={item.title}
-                  className="group rounded-2xl p-5 transition-colors duration-200 hover:bg-sage/70"
+                  className="group rounded-[8px] p-5 transition-colors duration-200 hover:bg-sage/70"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -683,20 +890,20 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          08 â€” DISCOVER WHAT WE CAN BUILD TOGETHER
+          08 - DISCOVER WHAT WE CAN BUILD TOGETHER
           ========================================================= */}
       <section className="border-b border-line bg-canvas py-16 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
+        <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
           <div className="text-center mb-12">
             <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
               <span className="h-1.5 w-5 rounded-full bg-accent" />
               EXPLORE NEXORA
             </p>
             <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl">
-              Discover what we can build together
+              Discover what we can <span className="text-accent">build together</span>
             </h2>
             <p className="mt-3 text-sm text-muted max-w-xl mx-auto">
-              Whether you need a system built, a process automated, or a channel scaled â€” start here.
+              Whether you need a system built, a process automated, or a channel scaled - start here.
             </p>
           </div>
 
@@ -704,7 +911,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
             {discoverCards.map((card) => (
               <div
                 key={card.title}
-                className="group relative min-h-[380px] cursor-pointer overflow-hidden rounded-2xl border border-white/40 bg-ink shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl md:min-h-[400px]"
+                className="group relative min-h-[380px] cursor-pointer overflow-hidden rounded-[8px] bg-ink shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl md:min-h-[400px]"
                 onClick={() => onNavigate(card.action)}
               >
                 <img
@@ -722,16 +929,13 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                 </div>
 
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-white/75">
-                    {card.label}
-                  </p>
-                  <h3 className="mt-1 font-heading text-xl font-bold text-white">
+                  <h3 className="font-heading text-2xl font-bold text-white">
                     {card.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/85">
                     {card.description}
                   </p>
-                  <div className="mt-5 flex items-center justify-between border-t border-white/25 pt-4 text-sm font-semibold text-white">
+                  <div className="mt-5 flex items-center justify-between text-sm font-semibold text-white">
                     <span>{card.cta}</span>
                     <Icon name="arrow" className="h-4 w-4 -rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </div>
@@ -743,19 +947,19 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          09 â€” FINAL CTA
+          09 - FINAL CTA
           ========================================================= */}
       <section className="relative overflow-hidden bg-[#112c29] py-16 text-white lg:py-20">
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
         <div className="pointer-events-none absolute -left-32 -bottom-32 h-96 w-96 rounded-full bg-[#18534f]/30 blur-3xl" />
 
-        <div className="relative mx-auto max-w-[1320px] px-6 lg:px-12 text-center">
+        <div className="relative mx-auto max-w-[1720px] px-6 lg:px-[5.7vw] text-center">
           <div className="max-w-2xl mx-auto">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-400">
               READY TO START?
             </p>
             <h2 className="mt-4 font-heading text-3xl font-bold text-white md:text-4xl leading-tight">
-              Partner with an accountable team
+              Partner with an <span className="text-[#7FD6CB]">accountable team</span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-300">
               Reach out to discuss your technical challenges or operational ambitions directly with our senior team.
@@ -794,3 +998,9 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
     </div>
   );
 }
+
+
+
+
+
+

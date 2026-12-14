@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
+import aiAutomationHeroVideo from '../../AI-automation.mp4';
 
 interface PageProps {
   onNavigate: (page: PageId) => void;
@@ -8,9 +9,6 @@ interface PageProps {
 }
 
 export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
-  // Section 01 Hero Simulation Stage
-  const [activeHeroNode, setActiveHeroNode] = useState<number>(1);
-
   // Section 02 Friction Selection State
   const [activeFrictionIndex, setActiveFrictionIndex] = useState(0);
 
@@ -45,55 +43,6 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     });
   };
-
-  // Section 01: Hero Interactive Pipeline Nodes (Trigger → AI / Automation → Decision → Action → Completed)
-  const heroWorkflowNodes = [
-    {
-      id: 0,
-      phase: 'Trigger',
-      title: '01 · Event Trigger',
-      desc: 'Inbound lead, incoming invoice PDF, webhook alert, or WhatsApp query detected.',
-      tools: 'Gmail / HubSpot / Stripe / WhatsApp API',
-      latency: 'Captured in 38ms',
-      badge: 'Real-Time Ingestion',
-    },
-    {
-      id: 1,
-      phase: 'AI / Automation',
-      title: '02 · AI Extraction & Parse',
-      desc: 'Multimodal document parser extracts line items, tax IDs, entities, and customer intent.',
-      tools: 'Private Vision LLM + OCR + Schema Guard',
-      latency: '99.4% Confidence Score',
-      badge: 'Zero Data Leakage',
-    },
-    {
-      id: 2,
-      phase: 'Decision',
-      title: '03 · Decision & HITL Guard',
-      desc: 'Automated policy rule check. Exception routed to 1-click human review only if confidence <98%.',
-      tools: 'Deterministic Rules + Review Queue',
-      latency: 'Automated Pass (Audit Logged)',
-      badge: 'Safe Guardrails',
-    },
-    {
-      id: 3,
-      phase: 'Action',
-      title: '04 · Multi-System Action',
-      desc: 'Synchronous API write to ERP/CRM, calendar booking confirmation, and team alert dispatch.',
-      tools: 'SAP ERP + Salesforce + Slack Bot',
-      latency: 'Dispatched to 3 Platforms',
-      badge: 'Idempotent Sync',
-    },
-    {
-      id: 4,
-      phase: 'Completed',
-      title: '05 · Workflow Completed',
-      desc: 'End-to-end task finished without manual transcription or staff follow-up delays.',
-      tools: 'Immutable Audit Log & BI Telemetry',
-      latency: 'Total Duration: 1.2s',
-      badge: '100% Verified',
-    },
-  ];
 
   // Section 02: Where Manual Work Slows Teams Down Data (4 items verbatim)
   const frictionPoints = [
@@ -523,150 +472,63 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================================
           01 — HERO SECTION
           ========================================================================= */}
-      <section className="relative overflow-hidden border-b border-line bg-[linear-gradient(125deg,#fffdf7_0%,#f4e1c1_55%,#e7eee4_100%)] py-16 lg:py-24">
-        {/* Subtle grid backdrop */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#173b38_0.75px,transparent_0.75px)] [background-size:24px_24px] opacity-10" />
-
-        <div className="relative mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            {/* Left Column: Hero Positioning */}
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-                <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-                AI AUTOMATION & INTELLIGENT SOLUTIONS
-              </div>
-
-              <h1 className="mt-5 font-heading text-4xl font-bold tracking-tight text-ink md:text-5xl lg:text-6xl leading-[1.08]">
-                Automate Manual Operations Through Practical AI Engineering
-              </h1>
-
-              <p className="mt-5 text-lg leading-relaxed text-muted md:text-xl font-normal max-w-2xl">
-                Replace repetitive approvals and manual data entry with automated workflows that run smoothly across your existing tools.
-              </p>
-
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  onClick={onBookCall}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition-all hover:bg-[#006969] hover:shadow-xl active:scale-[0.99]"
-                >
-                  Start a Conversation
-                  <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                </button>
-                <button
-                  onClick={() => scrollToSection('manual-work-friction')}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-ivory/80 px-6 py-3.5 text-sm font-semibold text-ink backdrop-blur-sm transition-all hover:border-accent hover:bg-ivory hover:text-accent"
-                >
-                  See Where Manual Work Slows Teams Down
-                  <Icon name="arrow-down" className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* Telemetry Highlights */}
-              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-line/60 pt-6">
-                <div>
-                  <div className="font-heading text-2xl font-bold text-ink lg:text-3xl">99.2%</div>
-                  <div className="mt-1 text-xs text-muted font-medium">Data Extraction Accuracy</div>
-                </div>
-                <div>
-                  <div className="font-heading text-2xl font-bold text-accent lg:text-3xl">&lt;15s</div>
-                  <div className="mt-1 text-xs text-muted font-medium">Avg Lead Response Time</div>
-                </div>
-                <div>
-                  <div className="font-heading text-2xl font-bold text-ink lg:text-3xl">420+ hrs</div>
-                  <div className="mt-1 text-xs text-muted font-medium">Monthly Manual Labor Saved</div>
-                </div>
-              </div>
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#081a1d] px-0 pb-16 pt-[148px] lg:pb-24 lg:pt-[180px]">
+        <video
+          className="hero-background-video"
+          src={aiAutomationHeroVideo}
+          autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-[1320px] px-6 lg:px-12">
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#071b20]/45 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-teal-300" />
+              AI AUTOMATION & INTELLIGENT SOLUTIONS
             </div>
 
-            {/* Right Column: Premium Automation-System Workflow Console Visual */}
-            {/* Visual Direction: Trigger → AI / Automation → Decision → Action → Completed */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#23433e] bg-[#102421] p-5 text-white shadow-2xl relative overflow-hidden">
-                {/* Glow effects */}
-                <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-accent/20 blur-3xl" />
-                <div className="pointer-events-none absolute -left-20 -bottom-20 h-56 w-56 rounded-full bg-[#18534f]/30 blur-3xl" />
+            <h1 className="mt-5 font-heading text-4xl font-bold leading-[1.08] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] md:text-5xl lg:text-6xl">
+              Automate Manual Operations Through Practical AI Engineering
+            </h1>
 
-                {/* Console Header */}
-                <div className="flex items-center justify-between border-b border-[#21413c] pb-3.5">
-                  <div className="flex items-center gap-2">
-                    <div className="h-3 w-3 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-xs font-mono font-semibold tracking-wider text-emerald-300 uppercase">
-                      SYSTEM WORKFLOW ENGINE · ACTIVE
-                    </span>
-                  </div>
-                  <span className="rounded bg-[#1a3833] px-2 py-0.5 text-[11px] font-mono text-zinc-300">
-                    SLA: 99.98%
-                  </span>
-                </div>
+            <p className="mt-5 max-w-2xl text-lg font-normal leading-relaxed text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)] md:text-xl">
+              Replace repetitive approvals and manual data entry with automated workflows that run smoothly across your existing tools.
+            </p>
 
-                {/* Workflow Architecture Pipeline (Trigger → AI → Decision → Action → Completed) */}
-                <div className="mt-4 space-y-2">
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
-                    Interactive Automation Pipeline
-                  </p>
+            {/* Action Buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                onClick={onBookCall}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition-all hover:bg-[#006969] hover:shadow-xl active:scale-[0.99]"
+              >
+                Start a Conversation
+                <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+              </button>
+              <button
+                onClick={() => scrollToSection('manual-work-friction')}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/50 bg-black/35 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:border-white/80 hover:bg-black/50 hover:text-white"
+              >
+                See Where Manual Work Slows Teams Down
+                <Icon name="arrow-down" className="h-4 w-4" />
+              </button>
+            </div>
 
-                  <div className="space-y-2">
-                    {heroWorkflowNodes.map((node) => {
-                      const isSelected = activeHeroNode === node.id;
-                      return (
-                        <div
-                          key={node.id}
-                          onClick={() => setActiveHeroNode(node.id)}
-                          className={`cursor-pointer rounded-xl border p-2.5 transition-all ${
-                            isSelected
-                              ? 'border-accent bg-[#163832] shadow-md ring-1 ring-accent'
-                              : 'border-[#22443e] bg-[#122824] hover:border-accent/40 hover:bg-[#142e2a]'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <span
-                                className={`flex h-5 w-5 items-center justify-center rounded text-[10px] font-mono font-bold ${
-                                  isSelected
-                                    ? 'bg-accent text-white'
-                                    : 'bg-[#1e3f39] text-zinc-300'
-                                }`}
-                              >
-                                {node.id + 1}
-                              </span>
-                              <span className="text-xs font-semibold text-zinc-100">
-                                {node.title}
-                              </span>
-                            </div>
-                            <span className="rounded bg-[#1e413b] px-2 py-0.5 text-[10px] font-mono text-emerald-300">
-                              {node.latency}
-                            </span>
-                          </div>
-
-                          {/* Expanded detail for the active workflow step */}
-                          {isSelected && (
-                            <div className="mt-2.5 border-t border-[#234b43] pt-2 text-[11px]">
-                              <p className="text-zinc-300 leading-relaxed font-normal">
-                                {node.desc}
-                              </p>
-                              <div className="mt-2 flex flex-wrap items-center justify-between gap-1 text-[10px] text-zinc-400">
-                                <span>Connected: <strong className="text-zinc-200">{node.tools}</strong></span>
-                                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300 font-mono">
-                                  {node.badge}
-                                </span>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Console Telemetry Footer */}
-                <div className="mt-4 border-t border-[#21413c] pt-3 flex items-center justify-between text-[11px] text-zinc-300">
-                  <div className="flex items-center gap-1.5">
-                    <Icon name="check-circle" className="h-3.5 w-3.5 text-emerald-400" />
-                    <span>Human-in-the-Loop Guard: Enabled</span>
-                  </div>
-                  <span className="font-mono text-accent">Zero Data Retention</span>
-                </div>
+            {/* Telemetry Highlights */}
+            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/35 pt-6">
+              <div>
+                <div className="font-heading text-2xl font-bold text-white lg:text-3xl">99.2%</div>
+                <div className="mt-1 text-xs font-medium text-white/80">Data Extraction Accuracy</div>
+              </div>
+              <div>
+                <div className="font-heading text-2xl font-bold text-teal-200 lg:text-3xl">&lt;15s</div>
+                <div className="mt-1 text-xs font-medium text-white/80">Avg Lead Response Time</div>
+              </div>
+              <div>
+                <div className="font-heading text-2xl font-bold text-white lg:text-3xl">420+ hrs</div>
+                <div className="mt-1 text-xs font-medium text-white/80">Monthly Manual Labor Saved</div>
               </div>
             </div>
           </div>
@@ -1335,10 +1197,10 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
                       </div>
 
                       {/* Verified Result / Quote */}
-                      <blockquote className="mt-5 border-l-2 border-accent pl-4 text-xs italic text-muted">
+                      <blockquote className="mt-5 text-xs italic text-muted">
                         {cs.testimonial}
                         <footer className="mt-1 not-italic font-semibold text-ink">
-                          — {cs.author}
+                          - {cs.author}
                         </footer>
                       </blockquote>
                     </div>

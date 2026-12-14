@@ -4,13 +4,15 @@ import { PageId, CookiePreferences } from './types';
 
 import { Icon } from './components/icons';
 
-import HeroArrowVisual from './HeroArrowVisual';
+import heroBackgroundVideo from '../motionsites-background-df5b9d17.mp4';
 
 import { Navbar } from './components/Navbar';
 
 import { Footer } from './components/Footer';
 
 import { CookieBanner } from './components/CookieBanner';
+
+import { ClientLogos } from './components/ClientLogos';
 
 import { blogPosts } from './data/content';
 
@@ -69,7 +71,7 @@ const pillarIcons = [
 
   ({ serviceIndex, className }: { serviceIndex: number; className?: string }) => {
 
-    const icons = ['chart','globe','target'] as const;
+    const icons = ['chart','globe','compass'] as const;
 
     return <Icon name={icons[serviceIndex] || 'chart'} className={className} />;
 
@@ -406,6 +408,21 @@ const lowerWorkCards = [
 
 
 
+const storyImages = [
+  {
+    image: publicAsset('/images/model-wearing-beautiful-shade-clothing.jpg'),
+    imageAlt: 'Model wearing a stylish outfit',
+  },
+  {
+    image: publicAsset('/images/side-view-man-reading-book.jpg'),
+    imageAlt: 'Man reading a book',
+  },
+  {
+    image: publicAsset('/images/young-employee-enjoying-sunny-day.jpg'),
+    imageAlt: 'Young employee enjoying a sunny day',
+  },
+];
+
 const stories = [
 
   {
@@ -418,9 +435,7 @@ const stories = [
 
     heading: 'Engineering built around our business',
 
-    image: publicAsset('/images/client-daniel-brooks.png'),
-
-    imageAlt: 'Daniel Brooks, a client in a dark business suit',
+    ...storyImages[0],
 
     quote:
 
@@ -438,9 +453,7 @@ const stories = [
 
     heading: 'Growth with a clearer direction',
 
-    image: publicAsset('/images/capability-strategy.jpg'),
-
-    imageAlt: 'A team collaborating around a project plan',
+    ...storyImages[1],
 
     quote:
 
@@ -450,9 +463,16 @@ const stories = [
 
 ];
 
+const storySideCards = [
+  { id: 'left-outer', side: 'left', size: 'small', imageOffset: 1 },
+  { id: 'left-inner', side: 'left', size: 'large', imageOffset: 2 },
+  { id: 'right-inner', side: 'right', size: 'large', imageOffset: 1 },
+  { id: 'right-outer', side: 'right', size: 'small', imageOffset: 2 },
+] as const;
 
 
-const container = 'mx-auto w-full max-w-[1320px] px-6 lg:px-12';
+
+const container = 'mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]';
 
 const heroContainer = 'mx-auto w-full max-w-none px-[66px] py-[66px] lg:px-[82px] lg:py-[82px]';
 
@@ -470,9 +490,9 @@ const field =
 
   'mt-2 min-h-12 w-full rounded-xl border border-[#d4dace] bg-ivory px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/15';
 
-const heading =
+  const heading =
 
-  'font-heading text-[32px] font-semibold leading-[1.16] tracking-[-1.2px] md:text-[42px]';
+    'font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] md:text-[42px]';
 
 
 
@@ -687,11 +707,11 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
       engineering: publicAsset('/images/priority-section-card1.jpeg'),
 
-      ai: publicAsset('/images/priority-section-card2.jpeg'),
+      ai: publicAsset('/images/businesswoman-interacting-with-ai-hologram-office.jpg'),
 
-      growth: publicAsset('/images/priority-section-card3.jpeg'),
+      growth: publicAsset('/images/goals-target-aspiration-perforated-paper-graph.jpg'),
 
-      strategy: publicAsset('/images/priority-section-card4.jpeg'),
+      strategy: publicAsset('/images/business-strategy-corporation-enterprise-startup-concept.jpg'),
 
     };
 
@@ -701,8 +721,8 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
 
 
+  const sectionRef = useRef<HTMLElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-
   const [visible, setVisible] = useState<boolean[]>(() => items.map(() => false));
 
 
@@ -759,13 +779,47 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
   }, [items.length]);
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    let frame = 0;
+    const updateDepth = () => {
+      frame = 0;
+      const viewportHeight = window.innerHeight;
+      cardRefs.current.forEach((wrapper) => {
+        const card = wrapper?.querySelector<HTMLElement>('.priority-tilt-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > viewportHeight) return;
+
+        const vertical = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - viewportHeight * 0.52) / (viewportHeight * 0.62)));
+        const horizontal = (rect.left + rect.width / 2 - window.innerWidth / 2) / Math.max(1, window.innerWidth / 2);
+        const centered = 1 - Math.abs(vertical);
+        card.style.setProperty('--card-scroll-x', `${-vertical * 3.5}deg`);
+        card.style.setProperty('--card-scroll-y', `${horizontal * 2.5}deg`);
+        card.style.setProperty('--card-scroll-z', `${centered * 14}px`);
+      });
+    };
+    const scheduleDepthUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(updateDepth);
+    };
+
+    window.addEventListener('scroll', scheduleDepthUpdate, { passive: true });
+    window.addEventListener('resize', scheduleDepthUpdate);
+    updateDepth();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', scheduleDepthUpdate);
+      window.removeEventListener('resize', scheduleDepthUpdate);
+    };
+  }, [items.length]);
 
   return (
 
-    <section id="priorities" className="scroll-mt-24 bg-white py-20 lg:py-25">
+    <section ref={sectionRef} id="priorities" className="scroll-mt-24 bg-white py-20 lg:py-25">
 
-      <div className="mx-auto w-full max-w-[1280px] px-6">
+      <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
 
         <div className="max-w-[640px]" style={{ marginBottom: '40px' }}>
 
@@ -777,7 +831,7 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
           </p>
 
-          <h2 className="mt-4 font-heading text-[32px] font-semibold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+          <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
 
             Start With Your Most Pressing <span className="text-accent">Priority Today</span>
 
@@ -856,7 +910,11 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
                     src={p.image}
 
-                    alt={p.title}
+                    alt={
+                      p.id === 'ai'
+                        ? 'Businesswoman interacting with an AI hologram in an office'
+                        : p.title
+                    }
 
                     loading="lazy"
 
@@ -870,7 +928,9 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
                 <div className="flex flex-1 flex-col px-1">
 
-                  <h3 className="mt-6 font-heading text-[20px] font-medium leading-[1.3] tracking-[-0.01em] text-[#111111] transition-colors group-hover:text-white">
+                  <h3
+                    className={`${p.id === 'ai' ? 'mt-8' : 'mt-6'} font-heading text-[20px] font-medium leading-[1.3] tracking-[-0.01em] text-[#111111] transition-colors group-hover:text-white`}
+                  >
 
                     {p.title}
 
@@ -1678,8 +1738,6 @@ export function App() {
 
   const current = pillars[activePillar];
 
-
-
   return (
 
     <div className="min-h-screen overflow-x-hidden bg-ivory font-sans text-ink selection:bg-[#c6dfd2]">
@@ -1722,7 +1780,7 @@ export function App() {
 
       {/* Main View Router */}
 
-      <main className={currentPage === 'home' ? '' : 'pt-[84px]'}>
+      <main className={currentPage === 'home' || currentPage === 'ai-automation' || currentPage === 'about-us' || currentPage === 'contact' ? '' : 'pt-[84px]'}>
 
         {currentPage === 'home' && (
 
@@ -1730,27 +1788,39 @@ export function App() {
 
                                                 {/* HERO */}
             <section className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden border-b border-[#ecdcb8] bg-[linear-gradient(112deg,#fdf3e4_0%,#fbefdd_100%)] pb-6 pt-[92px] lg:pb-8 lg:pt-[100px]">
-              <div className="mx-auto flex w-full max-w-[1720px] items-center px-6 lg:px-[5.7vw]">
+              <video
+                className="hero-background-video"
+                src={heroBackgroundVideo}
+                autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+              />
+              <div className="hero-background-video-wash" aria-hidden="true" />
+              <div className="relative z-10 mx-auto flex w-full max-w-[1720px] items-center px-6 lg:px-[5.7vw]">
                 <div className="relative z-10 w-full max-w-[1040px] origin-left lg:scale-[0.92] xl:max-w-[1120px]">
-                  <p className="hero-reveal mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F8277] sm:text-xs" style={{ animationDelay: '0ms' }}>
+                  <p className="hero-reveal mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B8577] sm:text-xs" style={{ animationDelay: '0ms' }}>
                     <span aria-hidden="true">✦</span>
                     <span>STRATEGY · ENGINEERING · AUTOMATION · GROWTH</span>
                     <span aria-hidden="true">✦</span>
                   </p>
-                  <h1 className="max-w-[1180px] font-heading text-[clamp(36px,4vw,64px)] font-bold leading-[1.14] tracking-[-0.035em] text-[#173B38] [font-style:normal]">
+                  <h1 className="max-w-[1180px] font-heading text-[clamp(36px,4vw,64px)] font-bold leading-[1.14] tracking-[-0.035em] text-[#12403A] [font-style:normal]">
                     <span className="hero-reveal block xl:whitespace-nowrap" style={{ animationDelay: '120ms' }}>Integrated Growth Systems for</span>
                     <span className="hero-reveal block xl:whitespace-nowrap" style={{ animationDelay: '240ms' }}>Forward-Looking Companies</span>
-                    <span className="hero-reveal block text-[#007C74] xl:whitespace-nowrap" style={{ animationDelay: '360ms' }}>To Accelerate Execution.</span>
+                    <span className="hero-reveal block text-[#0B8577] xl:whitespace-nowrap" style={{ animationDelay: '360ms' }}>To Accelerate Execution.</span>
                   </h1>
                   <p className="hero-reveal mt-6 max-w-[660px] text-[16px] font-normal leading-[1.75] text-[#5F6B68] lg:text-[18px]" style={{ animationDelay: '480ms' }}>
                     <span className="block">Bridge strategic direction with hands-on build execution,</span>
                     <span className="block">stronger demand capture, and dependable systems engineered to grow</span>
                     <span className="block">alongside your business.</span>
                   </p>
-                  <div className="hero-reveal mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ animationDelay: '600ms' }}>
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <button
                       onClick={handleBookCall}
-                      className="group inline-flex w-full items-center justify-center gap-3 rounded-[12px] bg-[#0F7F78] px-6 py-3.5 text-[16px] font-semibold text-white shadow-[0_8px_24px_rgba(15,127,120,0.25)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#0b6f69] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7F78] focus-visible:ring-offset-2 sm:w-auto"
+                      className="hero-reveal group inline-flex w-full items-center justify-center gap-3 rounded-[12px] bg-[#0B8577] px-6 py-3.5 text-[16px] font-semibold text-white shadow-[0_8px_24px_rgba(11,133,119,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#086B60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B8577] focus-visible:ring-offset-2 sm:w-auto"
+                      style={{ animationDelay: '620ms' }}
                     >
                       <span>Book a Strategy Call</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-[3px] group-hover:translate-x-[3px]" aria-hidden="true">
@@ -1759,7 +1829,8 @@ export function App() {
                     </button>
                     <button
                       onClick={() => handleNavigate('what-we-do-overview')}
-                      className="group inline-flex w-full items-center justify-center gap-3 rounded-[12px] border border-[#E5DCCB] bg-[rgba(255,255,255,0.6)] px-6 py-3.5 text-[16px] font-medium text-[#14403A] transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7F78] focus-visible:ring-offset-2 sm:w-auto"
+                      className="hero-reveal hero-reveal--right group inline-flex w-full items-center justify-center gap-3 rounded-[12px] border border-[#E5DCCB] bg-[rgba(255,255,255,0.6)] px-6 py-3.5 text-[16px] font-medium text-[#12403A] transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B8577] focus-visible:ring-offset-2 sm:w-auto"
+                      style={{ animationDelay: '760ms' }}
                     >
                       <span>Explore What We Do</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-[3px]" aria-hidden="true">
@@ -1767,27 +1838,29 @@ export function App() {
                       </svg>
                     </button>
                   </div>
-                  <div className="hero-reveal mt-9 grid gap-4 sm:grid-cols-[max-content_max-content_max-content] sm:gap-x-6 lg:gap-x-8 sm:gap-y-4" style={{ animationDelay: '720ms' }}>
+                  <div className="mt-9 grid gap-4 sm:grid-cols-[max-content_max-content_max-content] sm:gap-x-6 lg:gap-x-8 sm:gap-y-4">
                     {[
                       { icon: 'code' as const, title: 'Zero Technical Debt', sub: '99.99% uptime, sub-second speed' },
                       { icon: 'spark' as const, title: 'AI-First Operations', sub: 'Custom agents & workflows' },
                       { icon: 'chart' as const, title: 'Predictable Lead Acquisition', sub: 'Funnels, GA4 & CRM attribution' },
-                    ].map((item) => (
-                      <div key={item.title} className="flex items-start gap-3 min-w-0">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[rgba(15,127,120,0.12)] text-[#0F8277]">
+                    ].map((item, index) => (
+                      <div
+                        key={item.title}
+                        className={`hero-value-enter flex items-start gap-3 min-w-0 ${index % 2 ? 'hero-value-enter--right' : ''}`}
+                        style={{ animationDelay: `${900 + index * 140}ms` }}
+                      >
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#D5EBE6] text-[#0B8577]">
                           <Icon name={item.icon} className="h-5 w-5" />
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-[15px] font-medium leading-[1.25] text-[#14403A] sm:whitespace-nowrap">{item.title}</span>
-                          <span className="mt-0.5 block text-[12.5px] font-normal leading-[1.45] text-[#6B7673] sm:whitespace-nowrap">{item.sub}</span>
+                          <span className="block text-[15px] font-medium leading-[1.25] text-[#12403A] sm:whitespace-nowrap">{item.title}</span>
+                          <span className="mt-0.5 block text-[12.5px] font-normal leading-[1.45] text-[#5F6B68] sm:whitespace-nowrap">{item.sub}</span>
                         </span>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
-
-              <HeroArrowVisual />
             </section>
 
 <SolutionsByPrioritySection onNavigate={handleNavigate} />
@@ -1804,7 +1877,7 @@ export function App() {
 
                   <Eyebrow>Core Capabilities</Eyebrow>
 
-                  <h2 className="mt-4 font-heading text-[32px] font-semibold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+                  <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
 
                     Practical capabilities across<br className="hidden md:block" /> <span className="text-accent">every stage</span> of growth
 
@@ -1992,6 +2065,16 @@ export function App() {
 
                               </p>
 
+                              <button
+                                type="button"
+                                onClick={() => handleNavigate(current.pageId)}
+                                className={`mt-5 inline-flex min-h-11 items-center gap-2 rounded-[8px] border-0 bg-transparent px-0 py-2.5 text-sm font-semibold text-white/90 transition-colors hover:bg-transparent hover:text-white ${focus}`}
+                                style={reduce ? undefined : { animation: 'coreFadeUp 450ms ease-out both', animationDelay: '240ms' }}
+                              >
+                                Explore {current.link}
+                                <Icon name="chevron-right" className="h-4 w-4" />
+                              </button>
+
 
 
                               <div className="mt-6 flex gap-3" aria-label="Service progress">
@@ -2071,10 +2154,10 @@ export function App() {
                   <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-accent">
                     {sectionCopy.process.eyebrow}
                   </p>
-                  <h2 className="mt-4 max-w-[460px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink sm:text-[40px]">
-                    A Clear Path From{' '}
-                    <span className="text-accent">Requirements to Launch</span>
-                  </h2>
+                <h2 className="mt-4 max-w-[460px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+                  A Clear Path From{' '}
+                  <span className="text-accent">Requirements to Launch</span>
+                </h2>
                   <p className="mt-4 max-w-[430px] text-sm leading-6 text-muted">
                     {sectionCopy.process.subtitle}
                   </p>
@@ -2257,200 +2340,174 @@ export function App() {
 
             {/* STORIES */}
 
-            <section id="stories" className="scroll-mt-24 bg-white px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-              <article className="relative isolate mx-auto grid max-w-[1240px] overflow-hidden rounded-[16px] bg-white shadow-[0_24px_70px_rgba(35,38,38,0.12)] lg:grid-cols-[40%_60%]">
-                <div className="relative z-10 min-h-[300px] bg-ink lg:min-h-[470px]">
-                  <span
+            <section
+              id="stories"
+              className="scroll-mt-24 overflow-hidden bg-[#eaf2ed] px-5 py-14 sm:px-8 lg:px-10 lg:py-20"
+            >
+              <div className="relative z-10 mx-auto mb-8 max-w-[960px] text-center sm:mb-10">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                  CLIENT STORIES
+                </p>
+                <h2 className="mt-3 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+                  Real outcomes, built together.
+                </h2>
+              </div>
+              <div className="relative mx-auto flex max-w-[1400px] items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="absolute left-[6%] right-[6%] top-1/2 z-0 hidden h-5 -translate-y-1/2 rounded-full bg-white shadow-sm min-[1440px]:block"
+                />
+                {storySideCards.map((card) => (
+                  <div
+                    key={card.id}
                     aria-hidden="true"
-                    className="absolute left-5 top-1 z-0 font-serif text-[108px] leading-none text-[#7ed9cb] sm:left-8 sm:text-[128px]"
+                    className={`absolute top-1/2 z-10 hidden -translate-y-1/2 overflow-hidden border-[9px] border-white bg-white shadow-[0_16px_38px_rgba(35,38,38,0.14)] min-[1440px]:block ${
+                      card.side === 'left'
+                        ? card.size === 'small'
+                          ? 'left-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                          : 'left-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+                        : card.size === 'small'
+                          ? 'right-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                          : 'right-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+                    }`}
                   >
-                    &ldquo;
-                  </span>
-                  <p
-                    aria-hidden="true"
-                    className="absolute bottom-5 left-5 z-0 font-heading text-[32px] font-semibold uppercase leading-[0.95] tracking-[0.06em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.55)] sm:left-8 sm:text-[40px]"
-                  >
-                    TESTIMO
-                    <br />
-                    NIAL
-                  </p>
-                  <img
-                    src={activeStory.image}
-                    alt={activeStory.imageAlt}
-                    loading="lazy"
-                    className="absolute left-1/2 top-1/2 z-20 h-[88%] w-[42%] -translate-x-1/2 -translate-y-1/2 rounded-[8px] bg-white object-cover object-top shadow-[0_14px_36px_rgba(0,0,0,0.2)] lg:left-[55%] lg:top-[6%] lg:h-[88%] lg:w-[72%] lg:translate-x-0 lg:translate-y-0"
-                  />
-                </div>
+                    <img
+                      src={storyImages[(activeStoryIndex + card.imageOffset) % storyImages.length].image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </div>
+                ))}
+                <article className="relative z-20 grid w-full max-w-[900px] overflow-hidden rounded-[8px] bg-white p-3 shadow-[0_24px_70px_rgba(35,38,38,0.14)] sm:p-4 lg:min-h-[440px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-2">
+                  <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-7 lg:py-5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-accent">
+                      {activeStory.category}
+                    </p>
+                    <h3 className={`mt-3 max-w-[380px] font-heading text-[27px] ${activeStory.heading === 'Engineering built around our business' ? 'font-medium' : 'font-semibold'} leading-[1.12] tracking-[-1.2px] text-[#12243a] sm:text-[32px] lg:text-[32px]`}>
+                      {activeStory.heading}
+                    </h3>
+                    <blockquote className="mt-5 max-w-[410px] font-sans text-[18px] leading-[1.6] text-[#172a42] sm:mt-6 sm:text-[19px] lg:text-[20px]">
+                      &ldquo;{activeStory.quote}&rdquo;
+                    </blockquote>
 
-                <div className="relative z-0 flex min-h-[360px] flex-col bg-white px-7 py-9 sm:px-10 lg:min-h-[470px] lg:pt-[72px] lg:pb-12 lg:pl-[28%] lg:pr-14">
-                  <p className="text-xs font-semibold tracking-[0.16em] text-accent">
-                    CLIENT STORY
-                  </p>
-                  <h2 className="mt-5 max-w-[440px] font-heading text-[25px] font-semibold leading-[1.2] tracking-[-0.8px] text-ink sm:text-[30px]">
-                    {activeStory.heading}
-                  </h2>
-                  <blockquote className="mt-4 max-w-[480px] text-sm leading-7 text-muted sm:text-[15px]">
-                    &ldquo;{activeStory.quote}&rdquo;
-                  </blockquote>
-
-                  <footer className="mt-auto flex items-center gap-4 pt-7">
-                    <span aria-hidden="true" className="h-px w-14 bg-[#b8beb9]" />
-                    <div>
-                      <p className="text-sm font-semibold text-ink">{activeStory.name}</p>
-                      <p className="mt-1 text-xs text-muted">{activeStory.role}</p>
-                    </div>
-                  </footer>
-
-                  <div className="mt-5 flex items-end justify-between">
-                    <span
-                      aria-hidden="true"
-                      className="font-serif text-[86px] leading-[0.65] text-accent"
-                    >
-                      &rdquo;
-                    </span>
-                    <div className="flex items-center gap-2" role="group" aria-label="Client story navigation">
-                      <span className="mr-2 font-mono text-xs font-medium text-muted" aria-live="polite">
-                        0{activeStoryIndex + 1} / 0{stories.length}
+                    <footer className="mt-5 flex flex-wrap gap-2 sm:mt-auto sm:pt-5">
+                      <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs font-semibold text-[#27384b]">
+                        {activeStory.name}
                       </span>
-                      <button
-                        type="button"
-                        aria-label="Previous client story"
-                        onClick={() => setActiveStoryIndex((index) => (index - 1 + stories.length) % stories.length)}
-                        className={`flex h-10 w-10 items-center justify-center rounded-[4px] bg-ink text-white transition-colors hover:bg-accent ${focus}`}
-                      >
-                        <Icon name="chevron-right" className="rotate-180" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Next client story"
-                        onClick={() => setActiveStoryIndex((index) => (index + 1) % stories.length)}
-                        className={`flex h-10 w-10 items-center justify-center rounded-[4px] bg-ink text-white transition-colors hover:bg-accent ${focus}`}
-                      >
-                        <Icon name="chevron-right" />
-                      </button>
+                      <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs text-[#52606d]">
+                        {activeStory.role}
+                      </span>
+                    </footer>
+                    <div className="mt-4 flex items-center justify-between border-t border-[#edf0f2] pt-3">
+                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                        Client story
+                      </span>
+                      <div className="flex items-center gap-2" role="group" aria-label="Client story navigation">
+                        <span className="mr-1 font-mono text-xs font-medium text-muted" aria-live="polite">
+                          0{activeStoryIndex + 1} / 0{stories.length}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label="Previous client story"
+                          onClick={() => setActiveStoryIndex((index) => (index - 1 + stories.length) % stories.length)}
+                          className={`flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent ${focus}`}
+                        >
+                          <Icon name="chevron-right" className="rotate-180" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Next client story"
+                          onClick={() => setActiveStoryIndex((index) => (index + 1) % stories.length)}
+                          className={`flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent ${focus}`}
+                        >
+                          <Icon name="chevron-right" />
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
+                  <div className="relative min-h-[300px] overflow-hidden rounded-[8px] bg-sage sm:min-h-[390px] lg:min-h-[408px]">
+                    <img
+                      src={activeStory.image}
+                      alt={activeStory.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover object-center"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-5 pt-16 sm:px-7 sm:pb-7">
+                      <p className="font-heading text-lg font-semibold text-white sm:text-xl">
+                        {activeStory.name}
+                      </p>
+                      <p className="mt-1 text-sm text-white/85">{activeStory.role}</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
             </section>
 
 
 
             {/* INSIGHTS */}
 
-            <section id="insights" className="scroll-mt-20 px-6 py-16 sm:px-8 lg:py-20">
+            <section id="insights" className="scroll-mt-20 bg-[#eeece7] py-16 lg:py-20">
               <div className={container}>
                 <div className="max-w-2xl">
                   <Eyebrow>INSIGHTS &amp; IDEAS</Eyebrow>
-                  <h2 className="mt-4 font-heading text-[32px] font-semibold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+                  <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
                     Ideas to help your business move forward.
                   </h2>
                 </div>
 
-                <div className="mt-14 grid gap-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-[1.35fr_0.8fr_0.8fr]">
-                  {blogPosts.slice(0, 3).map((post, index) => {
+                <div className="mt-10 rounded-[14px] bg-white p-3 shadow-[0_12px_36px_rgba(35,38,38,0.07)] sm:mt-12 sm:p-5 lg:mt-14">
+                  <div className="grid gap-9 md:grid-cols-2 md:gap-8 lg:gap-10">
+                    {blogPosts.slice(0, 2).map((post, index) => {
                     const imageByCategory = {
                       'AI & Automation': publicAsset('/images/capability-ai.jpg'),
                       'Tech & Engineering': publicAsset('/images/capability-engineering.jpg'),
                       'Digital Growth': publicAsset('/images/capability-growth.jpg'),
                       'Strategy & Consulting': publicAsset('/images/capability-strategy.jpg'),
                     };
+                    const image =
+                      index === 1
+                        ? publicAsset('/images/insight-server-operations.png')
+                        : imageByCategory[post.category];
 
                     return (
-                      <article key={post.id} className="group flex flex-col">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
-                          {post.category}
-                        </p>
-                        <p className="mt-3 min-h-[84px] line-clamp-3 text-[15px] font-light leading-7 text-muted">
-                          {post.excerpt}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => handleNavigate('blog')}
-                          className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-[#006969]"
-                        >
-                          Read more
-                          <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                        </button>
-                        <div className={`relative mt-5 overflow-hidden rounded-[8px] ${index === 0 ? 'h-[240px] sm:h-[270px]' : 'h-[200px]'}`}>
+                      <article key={post.id} className="group min-w-0">
+                        <div className="aspect-[2.15/1] overflow-hidden rounded-[8px] bg-[#e8e6e1]">
                           <img
-                            src={imageByCategory[post.category]}
-                            alt=""
+                            src={image}
+                            alt={
+                              index === 1
+                                ? 'Two IT professionals reviewing a laptop in a server room'
+                                : 'Abstract artificial intelligence network illustration'
+                            }
                             loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                            decoding="async"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
                           />
+                        </div>
+                        <div className="px-1 pb-3 pt-7 sm:px-2 sm:pt-8">
+                          <h3 className="font-heading text-[25px] font-semibold leading-[1.32] tracking-[-0.5px] text-[#39382f] sm:text-[28px]">
+                            {post.title}
+                          </h3>
+                          <p className="mt-3 line-clamp-2 max-w-[560px] text-[15px] leading-7 text-muted">
+                            {post.excerpt}
+                          </p>
+                          <p className="mt-2 text-sm text-[#9a9a94]">{post.date}</p>
+                          <button
+                            type="button"
+                            onClick={() => handleNavigate('blog')}
+                            className={`mt-3 inline-flex w-fit items-center gap-2 text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-[#006969] ${focus}`}
+                          >
+                            Read more
+                            <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+                          </button>
                         </div>
                       </article>
                     );
                   })}
-                </div>
-              </div>
-            </section>
-
-
-
-            {/* CAREERS */}
-
-            <section className="overflow-hidden border-y border-line bg-[#f7f5ef] px-6 py-14 sm:px-8 lg:py-20">
-              <div className={`${container} grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16`}>
-                <div className="max-w-xl">
-                  <h2 className="font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink sm:text-[40px]">
-                    Build your <span className="text-accent">career</span>. Make work that matters.
-                  </h2>
-                  <p className="mt-5 max-w-[480px] text-sm leading-7 text-muted sm:text-base">
-                    Work alongside thoughtful engineers, AI specialists, and growth strategists to
-                    solve meaningful challenges for ambitious businesses—with room to learn and
-                    take ownership.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => handleNavigate('careers')}
-                    className={`${primary} mt-7 rounded-[10px]`}
-                  >
-                    Explore open roles
-                    <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                  </button>
-                </div>
-
-                <div className="relative mx-auto w-full max-w-[620px] pb-5 pl-5">
-                  <div
-                    aria-hidden="true"
-                    className="absolute -right-3 top-2 h-[82%] w-[58%] rotate-6 rounded-full border border-dashed border-accent/25"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute right-0 top-0 h-40 w-40 rounded-full bg-sand/60 blur-3xl"
-                  />
-                  <svg aria-hidden="true" className="absolute h-0 w-0" viewBox="0 0 1 1">
-                    <defs>
-                      <clipPath id="career-photo-clip" clipPathUnits="objectBoundingBox">
-                        <path d="M .13 .02 C .29 -.01 .4 .07 .57 .04 C .76 0 .93 .07 .98 .2 C 1.03 .34 .94 .47 .97 .61 C 1.01 .8 .9 .94 .75 .96 C .57 1 .38 .93 .22 .98 C .07 1.01 .02 .9 .03 .74 C .03 .57 .09 .43 .02 .28 C -.01 .14 .04 .05 .13 .02 Z" />
-                      </clipPath>
-                    </defs>
-                  </svg>
-                  <img
-                    src={publicAsset('/images/priority-section-card2.jpeg')}
-                    alt="Colleagues collaborating around a table"
-                    loading="lazy"
-                    style={{ clipPath: 'url(#career-photo-clip)' }}
-                    className="relative h-[300px] w-full object-cover shadow-[0_24px_60px_rgba(23,59,56,0.16)] sm:h-[360px] lg:h-[410px]"
-                  />
-                  <div className="absolute left-0 top-8 flex items-center gap-3 rounded-xl border border-line bg-ivory px-4 py-3 shadow-[0_12px_30px_rgba(23,59,56,0.12)]">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-sage text-accent">
-                      <Icon name="globe" className="h-5 w-5" />
-                    </span>
-                    <span>
-                      <span className="block text-[10px] font-semibold tracking-[0.12em] text-accent">
-                        REMOTE-FIRST
-                      </span>
-                      <span className="mt-0.5 block text-xs font-medium text-ink">
-                        Work with a global team
-                      </span>
-                    </span>
-                  </div>
-                  <div className="absolute -bottom-1 right-4 rounded-xl border border-line bg-white/95 px-4 py-3 shadow-[0_12px_30px_rgba(23,59,56,0.12)] backdrop-blur-sm sm:right-8">
-                    <p className="text-xs font-semibold text-ink">Bring your perspective</p>
-                    <p className="mt-1 text-[11px] text-muted">Engineering · AI · Growth</p>
                   </div>
                 </div>
               </div>
@@ -2486,7 +2543,7 @@ export function App() {
 
                   <Eyebrow dark>BUILD YOUR ROADMAP</Eyebrow>
 
-                  <h2 className="mt-5 max-w-[600px] font-heading text-[43px] font-semibold leading-[1.1] tracking-[-1.8px] md:text-[56px]">
+                  <h2 className="mt-5 max-w-[600px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-white md:text-[42px]">
 
                     Turn Your Tech and Growth Plans Into{' '}
 
@@ -2729,6 +2786,70 @@ export function App() {
 
               </div>
 
+            </section>
+
+            {/* CAREERS */}
+            <section id="careers" className="overflow-hidden bg-[#eef2ec]">
+              <div
+                className="grid w-full grid-cols-2 items-center gap-y-8 py-20 sm:py-24 lg:grid-cols-[1fr_0.95fr_1fr] lg:gap-0 lg:py-32"
+              >
+                <div className="relative order-2 w-full lg:order-1">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-2 -left-4 -right-2 -top-4 rotate-[-1.2deg] border border-[#34332c]/25"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-4 -left-2 -right-4 -top-2 rotate-[0.8deg] border border-[#34332c]/20"
+                  />
+                  <img
+                    src={publicAsset('/images/look-studio-ywQGGrC4o2A-unsplash.jpg')}
+                    alt="Colleagues celebrating together at a team meetup"
+                    loading="lazy"
+                    decoding="async"
+                    className="relative z-10 h-[180px] w-full object-cover sm:h-[240px] lg:h-[340px]"
+                  />
+                </div>
+
+                <div className="col-span-2 order-1 mx-auto max-w-[560px] px-6 text-center lg:col-span-1 lg:order-2">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#585649]">
+                    JOIN OUR TEAM
+                  </p>
+                  <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-[#302f29] md:text-[42px]">
+                    Help us build the future of technology.
+                  </h2>
+                  <p className="mx-auto mt-5 max-w-[480px] text-sm leading-6 text-[#4c4a40] sm:text-base">
+                    We’re looking for thoughtful builders, curious minds, and ambitious storytellers
+                    ready to shape what comes next in AI, engineering, and digital growth.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('careers')}
+                    className={`${primary} mt-7 rounded-[8px] gap-3 pl-7 pr-6`}
+                  >
+                    Careers
+                    <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+                  </button>
+                </div>
+
+                <div className="relative order-3 w-full">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-2 -left-2 -right-4 -top-4 rotate-[1.2deg] border border-[#34332c]/25"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-4 -left-4 -right-2 -top-2 rotate-[-0.8deg] border border-[#34332c]/20"
+                  />
+                  <img
+                    src={publicAsset('/images/annie-spratt-QckxruozjRg-unsplash.jpg')}
+                    alt="Colleagues collaborating on laptops around a table"
+                    loading="lazy"
+                    decoding="async"
+                    className="relative z-10 h-[180px] w-full object-cover sm:h-[240px] lg:h-[340px]"
+                  />
+                </div>
+              </div>
             </section>
 
           </>

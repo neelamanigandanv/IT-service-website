@@ -1324,10 +1324,10 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
                       </div>
 
                       {/* Testimonial Quote */}
-                      <blockquote className="mt-5 border-l-2 border-accent pl-4 text-xs italic text-muted">
+                      <blockquote className="mt-5 text-xs italic text-muted">
                         {cs.testimonial}
                         <footer className="mt-1 not-italic font-semibold text-ink">
-                          — {cs.author}
+                          - {cs.author}
                         </footer>
                       </blockquote>
                     </div>

@@ -2035,9 +2035,9 @@ export function App() {
 
                                 {current.tags.slice(0, 3).map((tag, si) => (
 
-                                  <span key={tag} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/28 bg-white/12 px-3 py-1 text-[11.5px] font-medium text-white backdrop-blur-md">
+                                  <span key={tag} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-transparent px-3 py-1 text-[11.5px] font-medium text-white">
 
-                                    <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-white/16">
+                                    <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full">
 
                                       <IconComp serviceIndex={si} className="h-2.5 w-2.5 text-white" />
 
@@ -2068,7 +2068,7 @@ export function App() {
                               <button
                                 type="button"
                                 onClick={() => handleNavigate(current.pageId)}
-                                className={`mt-5 inline-flex min-h-11 items-center gap-2 rounded-[8px] border-0 bg-transparent px-0 py-2.5 text-sm font-semibold text-white/90 transition-colors hover:bg-transparent hover:text-white ${focus}`}
+                                className={`mt-5 inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(0,128,128,0.28)] transition-colors hover:bg-[#006a6a] ${focus}`}
                                 style={reduce ? undefined : { animation: 'coreFadeUp 450ms ease-out both', animationDelay: '240ms' }}
                               >
                                 Explore {current.link}
@@ -2789,65 +2789,71 @@ export function App() {
             </section>
 
             {/* CAREERS */}
-            <section id="careers" className="overflow-hidden bg-[#eef2ec]">
-              <div
-                className="grid w-full grid-cols-2 items-center gap-y-8 py-20 sm:py-24 lg:grid-cols-[1fr_0.95fr_1fr] lg:gap-0 lg:py-32"
-              >
-                <div className="relative order-2 w-full lg:order-1">
+            <section id="careers" className="overflow-hidden border-y border-line bg-[#f7f5ef] py-14 lg:py-20">
+              <div className={`${container} grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16`}>
+                <div className="max-w-xl">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                    JOIN OUR TEAM
+                  </p>
+                  <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+                    Build your <span className="text-accent">career</span>. Make work that matters.
+                  </h2>
+                  <p className="mt-5 max-w-[480px] text-sm leading-7 text-muted sm:text-base">
+                    Work alongside thoughtful engineers, AI specialists, and growth strategists to
+                    solve meaningful challenges for ambitious businesses-with room to learn and
+                    take ownership.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('careers')}
+                    className={`${primary} mt-7 rounded-[10px]`}
+                  >
+                    Explore Careers
+                    <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+                  </button>
+                </div>
+
+                <div className="relative mx-auto w-full max-w-[620px] pb-5 pl-5">
                   <div
                     aria-hidden="true"
-                    className="absolute -bottom-2 -left-4 -right-2 -top-4 rotate-[-1.2deg] border border-[#34332c]/25"
+                    className="absolute -right-3 top-2 h-[82%] w-[58%] rotate-6 rounded-full border border-dashed border-accent/25"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute -bottom-4 -left-2 -right-4 -top-2 rotate-[0.8deg] border border-[#34332c]/20"
+                    className="absolute right-0 top-0 h-40 w-40 rounded-full bg-sand/60 blur-3xl"
                   />
+                  <svg aria-hidden="true" className="absolute h-0 w-0" viewBox="0 0 1 1">
+                    <defs>
+                      <clipPath id="career-photo-clip" clipPathUnits="objectBoundingBox">
+                        <path d="M .13 .02 C .29 -.01 .4 .07 .57 .04 C .76 0 .93 .07 .98 .2 C 1.03 .34 .94 .47 .97 .61 C 1.01 .8 .9 .94 .75 .96 C .57 1 .38 .93 .22 .98 C .07 1.01 .02 .9 .03 .74 C .03 .57 .09 .43 .02 .28 C -.01 .14 .04 .05 .13 .02 Z" />
+                      </clipPath>
+                    </defs>
+                  </svg>
                   <img
                     src={publicAsset('/images/look-studio-ywQGGrC4o2A-unsplash.jpg')}
                     alt="Colleagues celebrating together at a team meetup"
                     loading="lazy"
                     decoding="async"
-                    className="relative z-10 h-[180px] w-full object-cover sm:h-[240px] lg:h-[340px]"
+                    style={{ clipPath: 'url(#career-photo-clip)' }}
+                    className="relative z-10 h-[300px] w-full object-cover shadow-[0_24px_60px_rgba(23,59,56,0.16)] sm:h-[360px] lg:h-[410px]"
                   />
-                </div>
-
-                <div className="col-span-2 order-1 mx-auto max-w-[560px] px-6 text-center lg:col-span-1 lg:order-2">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#585649]">
-                    JOIN OUR TEAM
-                  </p>
-                  <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-[#302f29] md:text-[42px]">
-                    Help us build the future of technology.
-                  </h2>
-                  <p className="mx-auto mt-5 max-w-[480px] text-sm leading-6 text-[#4c4a40] sm:text-base">
-                    We’re looking for thoughtful builders, curious minds, and ambitious storytellers
-                    ready to shape what comes next in AI, engineering, and digital growth.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => handleNavigate('careers')}
-                    className={`${primary} mt-7 rounded-[8px] gap-3 pl-7 pr-6`}
-                  >
-                    Careers
-                    <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                  </button>
-                </div>
-
-                <div className="relative order-3 w-full">
-                  <div
-                    aria-hidden="true"
-                    className="absolute -bottom-2 -left-2 -right-4 -top-4 rotate-[1.2deg] border border-[#34332c]/25"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute -bottom-4 -left-4 -right-2 -top-2 rotate-[-0.8deg] border border-[#34332c]/20"
-                  />
-                  <img
-                    src={publicAsset('/images/annie-spratt-QckxruozjRg-unsplash.jpg')}
-                    alt="Colleagues collaborating on laptops around a table"
-                    loading="lazy"
-                    decoding="async"
-                    className="relative z-10 h-[180px] w-full object-cover sm:h-[240px] lg:h-[340px]"
-                  />
+                  <div className="absolute left-0 top-8 z-20 flex items-center gap-3 rounded-xl border border-line bg-ivory px-4 py-3 shadow-[0_12px_30px_rgba(23,59,56,0.12)]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-sage text-accent">
+                      <Icon name="users" className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-[10px] font-semibold tracking-[0.12em] text-accent">
+                        COLLABORATIVE TEAMS
+                      </span>
+                      <span className="mt-0.5 block text-xs font-medium text-ink">
+                        Work that ships and matters
+                      </span>
+                    </span>
+                  </div>
+                  <div className="absolute -bottom-1 right-4 z-20 rounded-xl border border-line bg-white/95 px-4 py-3 shadow-[0_12px_30px_rgba(23,59,56,0.12)] backdrop-blur-sm sm:right-8">
+                    <p className="text-xs font-semibold text-ink">Bring your perspective</p>
+                    <p className="mt-1 text-[11px] text-muted">Engineering · AI · Growth</p>
+                  </div>
                 </div>
               </div>
             </section>

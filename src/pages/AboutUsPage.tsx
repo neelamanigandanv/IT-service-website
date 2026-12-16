@@ -1,7 +1,7 @@
 ﻿import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
-import aboutUsHeroVideo from '../../motionsites-background-064f9c3e.mp4';
+import { mountWaveBackground } from '../components/wave-background.js';
 
 interface PageProps {
   onNavigate: (page: PageId) => void;
@@ -9,6 +9,15 @@ interface PageProps {
 }
 
 export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const heroCanvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const canvas = heroCanvasRef.current;
+    if (!hero || !canvas) return;
+    return mountWaveBackground(hero, canvas);
+  }, []);
 
   const stats = [
     { value: '166+', label: 'Projects Delivered' },
@@ -449,18 +458,14 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================
           01 - HERO (Headline Left + 2x2 Stat Cards & Dark Banner Right)
           ========================================================= */}
-      <section className="about-us-hero-gradient relative isolate flex min-h-[100dvh] overflow-hidden border-b border-white/10">
-        <video
-          className="hero-background-video"
-          src={aboutUsHeroVideo}
-          autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-          muted
-          loop
-          playsInline
-          preload="metadata"
+      <section ref={heroRef} className="relative isolate flex min-h-[100dvh] overflow-hidden border-b border-white/10 bg-[#071a17]">
+        <canvas
+          ref={heroCanvasRef}
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(251,248,241,0.52)_0%,rgba(244,250,247,0.24)_42%,rgba(255,255,255,0.05)_72%,transparent_100%)]" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(5,22,19,0.82)_0%,rgba(5,22,19,0.62)_36%,rgba(5,22,19,0.30)_68%,rgba(5,22,19,0.18)_100%)]" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-40 bg-[linear-gradient(180deg,rgba(5,22,19,0.72)_0%,rgba(5,22,19,0)_100%)]" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-none items-center px-[66px] pb-[66px] pt-[150px] lg:px-[82px] lg:pb-[82px] lg:pt-[166px]">
           <div className="grid w-full grid-cols-1 items-center gap-y-12 lg:grid-cols-12 lg:gap-x-16">

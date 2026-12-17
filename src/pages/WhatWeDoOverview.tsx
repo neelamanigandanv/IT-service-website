@@ -1,398 +1,606 @@
-import { useState } from 'react';
+﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
+import { caseStudies } from '../data/content';
+import { practiceOptions, stats, whyItems, industries, formats, faqs, practiceCards } from '../components/services/servicesData';
+import type { PracticeKey } from '../components/services/types';
 
 interface OverviewPageProps {
   onNavigate: (page: PageId) => void;
   onBookCall: () => void;
 }
 
-export function WhatWeDoOverview({ onNavigate, onBookCall }: OverviewPageProps) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+const PAGE_TITLE = 'Services overview | Nexora';
+const PAGE_DESCRIPTION = 'Software, AI and growth, run by one team accountable for the outcome. Explore Nexora?s four practices and find your starting point.';
 
-  const directoryBlocks: Array<{
-    number: string;
-    tag: string;
-    title: string;
-    summary: string;
-    capabilities: string[];
-    pageId: PageId;
-    cta: string;
-    image: string;
-    imageAlt: string;
-    icon: 'code' | 'spark' | 'chart' | 'compass';
-  }> = [
-    {
-      number: '01',
-      tag: 'ENGINEERING & SYSTEMS',
-      title: 'Tech & Custom Software Engineering',
-      summary:
-        'Web applications, corporate websites, eCommerce & marketplaces, CRM & business systems, AI-led engineering products, API & legacy modernization, and cloud/DevOps/SLA support.',
-      capabilities: [
-        'Web applications & corporate websites',
-        'eCommerce & custom marketplaces',
-        'CRM, ERP & internal business systems',
-        'AI-led engineering products',
-        'API & legacy stack modernization',
-        'Cloud, DevOps & 99.9% SLA support',
-      ],
-      pageId: 'tech-engineering',
-      cta: 'Explore Tech & Engineering',
-      image:
-        'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
-      imageAlt: 'Software engineering architecture and code',
-      icon: 'code',
-    },
-    {
-      number: '02',
-      tag: 'AUTOMATION & AI AGENTS',
-      title: 'AI Automation & Intelligent Solutions',
-      summary:
-        'End-to-end process automation, web/WhatsApp AI agents, intelligent document & data processing, AI knowledge search & copilots, smart reporting & alerts, and safe AI rollout.',
-      capabilities: [
-        'End-to-end operational process automation',
-        'Web & WhatsApp customer AI agents',
-        'Intelligent document & data extraction',
-        'Internal AI knowledge search & copilots',
-        'Smart reporting, anomaly & SLA alerts',
-        'Safe, audited enterprise AI rollout',
-      ],
-      pageId: 'ai-automation',
-      cta: 'Explore AI Automation',
-      image:
-        'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&w=1000&q=80',
-      imageAlt: 'AI workflow automation and intelligent systems',
-      icon: 'spark',
-    },
-    {
-      number: '03',
-      tag: 'DEMAND & CONVERSION',
-      title: 'Digital Growth & Experience',
-      summary:
-        'Technical SEO, performance marketing (Google, LinkedIn, Meta), conversion rate optimization (CRO), and GA4/HubSpot analytics & automation.',
-      capabilities: [
-        'Technical SEO & search architecture',
-        'Performance marketing (Google, LinkedIn, Meta)',
-        'Conversion rate optimization (CRO)',
-        'GA4, HubSpot & revenue attribution',
-        'High-intent landing pages & funnels',
-        'Lifecycle & CRM nurture automation',
-      ],
-      pageId: 'digital-growth',
-      cta: 'Explore Digital Growth',
-      image:
-        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
-      imageAlt: 'Digital growth analytics and conversion metrics',
-      icon: 'chart',
-    },
-    {
-      number: '04',
-      tag: 'STRATEGY & ROADMAPS',
-      title: 'Business & Growth Consulting',
-      summary:
-        'Growth strategy & scaling roadmaps, bottleneck & operational audits, and go-to-market & pricing strategy.',
-      capabilities: [
-        'Growth strategy & 90-day scaling roadmaps',
-        'Operational & workflow bottleneck audits',
-        'Go-to-market & offer packaging strategy',
-        'Pricing & unit economics modeling',
-        'Build-vs-buy & stack advisory',
-        'KPI frameworks & executive alignment',
-      ],
-      pageId: 'business-growth-consulting',
-      cta: 'Explore Consulting',
-      image:
-        'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80',
-      imageAlt: 'Business growth strategy and executive consulting session',
-      icon: 'compass',
-    },
-  ];
+function scrollToId(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
 
-  const situations: Array<{
-    number: string;
-    bottleneck: string;
-    recommendation: string;
-    targetName: string;
-    pageId: PageId;
-    icon: 'code' | 'spark' | 'chart' | 'compass';
-  }> = [
-    {
-      number: '01',
-      bottleneck: 'Slow releases or fragile code',
-      recommendation:
-        'Start with Tech & Custom Software Engineering or a targeted tech audit.',
-      targetName: 'Tech & Engineering',
-      pageId: 'tech-engineering',
-      icon: 'code',
-    },
-    {
-      number: '02',
-      bottleneck: 'Heavy manual admin, inbox triage, or document entry',
-      recommendation: 'Start with AI Automation & Intelligent Solutions.',
-      targetName: 'AI Automation',
-      pageId: 'ai-automation',
-      icon: 'spark',
-    },
-    {
-      number: '03',
-      bottleneck: "Traffic that isn't converting or unclear campaign ROI",
-      recommendation: 'Start with Digital Growth & Experience.',
-      targetName: 'Digital Growth',
-      pageId: 'digital-growth',
-      icon: 'chart',
-    },
-    {
-      number: '04',
-      bottleneck: 'Unclear priorities, pricing, or scaling plan',
-      recommendation: 'Start with Business & Growth Consulting.',
-      targetName: 'Business Consulting',
-      pageId: 'business-growth-consulting',
-      icon: 'compass',
-    },
-  ];
-
-  const engagementFormats = [
-    {
-      number: '01',
-      badge: '14-DAY DIAGNOSTIC',
-      title: 'Strategic Audits & Scoping',
-      description: 'Focused tech, MVP, or funnel assessments delivered in 14 days.',
-      highlights: ['Architecture & bottleneck review', 'Prioritized action roadmap', 'Clear build-vs-buy options'],
-    },
-    {
-      number: '02',
-      badge: 'MILESTONE DELIVERY',
-      title: 'Project-Based Delivery',
-      description:
-        'Defined scope, milestone billing, dedicated PM, and clear launch targets.',
-      highlights: ['Fixed milestone schedule', 'Dedicated product & tech lead', 'Production QA & launch handover'],
-    },
-    {
-      number: '03',
-      badge: 'EMBEDDED CAPACITY',
-      title: 'Dedicated Teams',
-      description:
-        'Embedded full-stack developers, AI engineers, and CRO specialists working in your sprint rhythm.',
-      highlights: ['Senior cross-functional pods', 'Daily Slack & sprint integration', 'Flexible scaling by phase'],
-    },
-    {
-      number: '04',
-      badge: 'ONGOING MOMENTUM',
-      title: 'Growth & Engineering Retainers',
-      description:
-        'Ongoing monthly hours, priority SLA response, analytics check-ins, and continuous improvements.',
-      highlights: ['Priority SLA response', 'Monthly CRO & KPI reviews', 'Continuous feature & AI iterations'],
-    },
-  ];
-
-  const faqs = [
-    {
-      q: 'Can we hire you for just one capability instead of an end-to-end bundle?',
-      a: 'Yes. Each practice area and capability can be scoped on its own or combined when your goal crosses disciplines.',
-    },
-    {
-      q: "Which service should we pick if we're not sure where our biggest bottleneck is?",
-      a: 'Start with a 14-day audit or consulting engagement to pinpoint where engineering, automation, or conversion changes will have the biggest impact.',
-    },
-    {
-      q: 'Can we start small and expand into another service later?',
-      a: 'Yes. Many clients begin with a focused audit or single build and later add automation, growth campaigns, or retainer support.',
-    },
-    {
-      q: 'How do we go from this overview to a concrete plan?',
-      a: "Book a discovery call with the area you have in mind, and we'll map out next steps, scope options, and timelines.",
-    },
-  ];
-
-  const scrollToDirectory = () => {
-    const el = document.getElementById('service-directory');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+function usePageMeta(title: string, description: string) {
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = title;
+    let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
+    const created = !meta;
+    const prev = meta?.content ?? '';
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'description';
+      document.head.appendChild(meta);
     }
+    meta.content = description;
+    return () => {
+      document.title = prevTitle;
+      if (!meta) return;
+      if (created) meta.remove();
+      else meta.content = prev;
+    };
+  }, [title, description]);
+}
+
+function Eyebrow({ children, dark = false, line = false, className = '' }: { children: React.ReactNode; dark?: boolean; line?: boolean; className?: string }) {
+  return (
+    <p className={`inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] ${dark ? 'text-so-mint' : 'text-so-teal'} ${className}`}>
+      <span aria-hidden="true" className={`inline-block h-[3px] w-6 shrink-0 rounded-full ${dark ? 'bg-so-mint' : 'bg-so-teal'}`} />
+      <span>{children}</span>
+    </p>
+  );
+}
+
+function SectionHeading({ eyebrow, title, right, dark = false }: { eyebrow?: string; title: string; right?: React.ReactNode; dark?: boolean }) {
+  return (
+    <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="max-w-[760px]">
+        {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
+        <h2 className={`mt-4 font-['Space_Grotesk'] text-[38px] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[46px] ${dark ? 'text-white' : 'text-so-ink'}`}>{title}</h2>
+      </div>
+      {right && <div className={`max-w-[440px] text-[15px] leading-7 ${dark ? 'text-so-text-dark' : 'text-so-text'}`}>{right}</div>}
+    </div>
+  );
+}
+
+export function WhatWeDoOverview({ onNavigate, onBookCall }: OverviewPageProps) {
+  usePageMeta(PAGE_TITLE, PAGE_DESCRIPTION);
+  const [selected, setSelected] = useState<PracticeKey>('engineering');
+  const [openFaq, setOpenFaq] = useState<number>(0);
+  const [need, setNeed] = useState('Not sure yet');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<{name?: string; email?: string}>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const selectedOption = practiceOptions.find((p) => p.key === selected)!;
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const next: {name?: string; email?: string} = {};
+    if (!name.trim()) next.name = 'Name is required.';
+    if (!email.trim()) next.email = 'Work email is required.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'Enter a valid email address.';
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+    // TODO: connect to existing submit handler / API endpoint.
+    try {
+      localStorage.setItem('nexora-services-inquiry', JSON.stringify({ need, name, email, message, createdAt: new Date().toISOString() }));
+    } catch {
+      // ignore storage errors
+    }
+    setSubmitted(true);
   };
 
   return (
-    <div className="bg-ivory text-ink">
-      {/* =========================================================
-          01 — HERO SECTION
-          ========================================================= */}
-      <section className="relative overflow-hidden border-b border-line bg-[linear-gradient(125deg,#fffdf7_0%,#f4e1c1_58%,#e7eee4_100%)] py-16 lg:py-24">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#173b38_0.75px,transparent_0.75px)] [background-size:28px_28px] opacity-[0.08]" />
+    <div className="bg-white text-so-ink">
+      <Hero onBookCall={onBookCall} />
+      <Explore selected={selected} onNavigate={onNavigate} />
+      <WhyNexora />
+      <Industries />
+      <WaysWeWork />
+      <Results onNavigate={onNavigate} />
+      <Faq openFaq={openFaq} setOpenFaq={setOpenFaq} />
+      <NextStep
+        need={need} setNeed={setNeed}
+        name={name} setName={setName}
+        email={email} setEmail={setEmail}
+        message={message} setMessage={setMessage}
+        errors={errors} submitted={submitted} onSubmit={handleSubmit}
+      />
+    </div>
+  );
+}
 
-        <div className="relative mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left: Hero Copy */}
-            <div className="lg:col-span-7">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-                <span className="h-1.5 w-5 rounded-full bg-accent" />
-                SERVICES OVERVIEW
-              </p>
+function Hero({ onBookCall }: { onBookCall: () => void }) {
+  return (
+    <section className="relative isolate overflow-hidden bg-[#060B0A] text-white lg:min-h-[640px] lg:flex lg:items-center">
+      <div className="relative h-[280px] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[56%]">
+        <img
+          src={`${import.meta.env.BASE_URL}images/business-strategy-corporation-enterprise-startup-concept.jpg`}
+          alt="Business strategy and technology planning session"
+          className="h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#060B0A]/45 via-transparent to-transparent lg:hidden" />
+      </div>
 
-              <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-ink md:text-5xl lg:text-[52px] leading-[1.08]">
-                Explore All Four Practice Areas in One Place
-              </h1>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden bg-[#0B9E8E] lg:block" style={{ clipPath: 'polygon(52.5% 0, 56% 0, 68% 100%, 64.5% 100%)' }} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden bg-[#060B0A] lg:block" style={{ clipPath: 'polygon(0 0, 53.5% 0, 65.5% 100%, 0 100%)' }} />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 z-20 hidden h-28 w-24 bg-[#0B9E8E] lg:block" style={{ clipPath: 'polygon(0 0, 100% 100%, 0 100%)' }} />
+      <svg viewBox="0 0 280 150" aria-hidden="true" className="pointer-events-none absolute -right-[2px] -top-[2px] z-20 hidden h-[152px] w-[304px] lg:block" preserveAspectRatio="none">
+        <polygon points="44,-2 94,-2 254,152 204,152" fill="#0B9E8E" />
+        <polygon points="92,-2 282,-2 282,152 252,152" fill="#060B0A" />
+      </svg>
 
-              <p className="mt-6 text-base leading-relaxed text-muted md:text-lg max-w-2xl">
-                Compare how we approach software engineering, AI automation, digital growth, and consulting so you can pick the right starting point.
-              </p>
+      <div className="relative z-30 mx-auto w-full max-w-[1720px] px-6 py-14 lg:px-[5.7vw] lg:py-24">
+        <div className="max-w-[640px] pt-2 lg:pt-6">
+          <p className="mb-4 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
+            <span className="inline-block h-[2px] w-5 rounded-full bg-[#2DD4BF]" />
+            SERVICES OVERVIEW
+          </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  onClick={scrollToDirectory}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:bg-[#006969]"
-                >
-                  Browse Practice Areas
-                  <Icon name="arrow-down" className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={onBookCall}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-ivory/90 px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-accent hover:bg-sage"
-                >
-                  Start a Conversation
-                  <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                </button>
+          <h1 className="font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[44px] lg:text-[52px]">
+            Software, AI and growth, run by <span className="text-[#7FD5C8]">one team</span> accountable for the outcome.
+          </h1>
+
+          <p className="mt-5 max-w-[520px] text-[15px] leading-[1.75] text-white/75">
+            Software engineering, AI automation, digital growth and strategy, planned, built and measured together, so a fix in one place doesn't create a bottleneck in another.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <button onClick={onBookCall} className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#0B9E8E] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_8px_22px_rgba(11,158,142,0.3)] transition hover:bg-[#0D897B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD5C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060B0A]">
+              Book a strategy call
+            </button>
+            <button onClick={() => scrollToId('explore-services')} className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-white/85 bg-transparent px-5 py-3 text-[14px] font-medium text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD5C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060B0A]">
+              Explore the practices
+              <ArrowRightIcon className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+            {[
+              { title: 'Four Core Practices', sub: 'Engineering, AI, growth & strategy' },
+              { title: 'One Accountable Team', sub: 'Shared roadmap and ownership' },
+              { title: 'Built Around Outcomes', sub: 'Measured by business impact' },
+            ].map((item) => (
+              <div key={item.title} className="flex items-start gap-2.5 min-w-0">
+                <span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#2DD4BF]/40 text-[#2DD4BF]">
+                  <svg viewBox="0 0 16 16" fill="none" className="h-3 w-3" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[13px] font-semibold leading-[1.25] text-white">{item.title}</span>
+                  <span className="mt-0.5 block text-[11.5px] leading-[1.4] text-white/65">{item.sub}</span>
+                </span>
               </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Explore({ selected, onNavigate }: { selected: PracticeKey; onNavigate: (p: PageId) => void }) {
+  const items = practiceCards;
+  const [missing, setMissing] = useState<Record<string, boolean>>({});
+
+  const img = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
+  const meta: Record<PracticeKey, { image: string; alt: string; description: string }> = {
+    engineering: {
+      image: img('jensenartofficial-big-data-7644543.jpg'),
+      alt: 'Custom software engineering workspace representing web applications and systems',
+      description: "Ship dependable software without the rewrite risk. We build web applications, custom marketplaces, CRM and ERP systems, and modernize legacy stacks and APIs, with cloud and DevOps support backed by a 99.9% SLA.",
+    },
+    ai: {
+      image: img('geralt-artificial-intelligence-8945821.png'),
+      alt: 'AI automation workflow representing agents and process automation',
+      description: "Take repeatable work off your team's plate. We automate operational processes, build web and WhatsApp customer agents, process documents and data, and roll out AI safely with audit trails and smart alerts.",
+    },
+    growth: {
+      image: img('Untitled%20Design.png'),
+      alt: 'Digital growth analytics representing marketing and conversion performance',
+      description: "Turn traffic into pipeline you can measure. We handle technical SEO, performance marketing, conversion optimization, landing pages and nurture automation, with GA4 and HubSpot revenue attribution.",
+    },
+    consulting: {
+      image: img('Untitled%20Design%20(1).png'),
+      alt: 'Business strategy session representing consulting and growth planning',
+      description: "Decide what to do first, and price it right. We shape growth strategy and 90-day roadmaps, find workflow bottlenecks, plan go-to-market and pricing, and advise on build-versus-buy choices.",
+    },
+  };
+
+  return (
+    <section id="explore-services" className="scroll-mt-24 bg-white py-14 sm:py-24">
+      <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
+        <div>
+          <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F7B73]">
+            <span className="inline-block h-[3px] w-6 rounded-full bg-[#0F7B73]" />
+            WHAT WE DO
+          </p>
+
+          <h2 className="mt-4 font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-[#071B1A] md:text-[42px]">Services built <span className="text-[#096D65]">around your</span> goals</h2>
+          <p className="mt-5 max-w-[760px] text-[16px] leading-[1.7] text-[#5F6F6C]">
+            Four practices you can use on their own or combine as one team. Start with the area slowing you down most.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-x-5 gap-y-12 md:grid-cols-2 xl:grid-cols-4">
+          {items.map((card) => {
+            const m = meta[card.key];
+            const isSelected = selected === card.key;
+            const showFallback = !!missing[card.key];
+            return (
+              <a
+                key={card.key}
+                id={card.id}
+                href={`#${card.id}`}
+                onClick={(e) => { e.preventDefault(); onNavigate(card.page); }}
+                className="group flex h-full min-w-0 flex-col rounded-[10px] border border-[#DCE8E6] bg-[#F7FAFA] p-4 text-left transition-colors duration-200 hover:border-[#9FCFCC] hover:bg-[#F3F8F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65] focus-visible:ring-offset-4"
+              >
+                <h3 className={`pt-1 text-[20px] font-semibold leading-[1.3] md:min-h-[52px] ${isSelected ? 'text-[#096D65]' : 'text-[#12383A]'}`}>
+                  {card.title}
+                </h3>
+
+                <div className="mt-4 aspect-[4/3] w-full overflow-hidden rounded-[6px] bg-[#DCEFEA]">
+                  {showFallback ? (
+                    <div className="flex h-full w-full items-end bg-[#DCEFEA] p-4" aria-label={`${card.title} image placeholder`}>
+                      <span className="font-['IBM_Plex_Mono'] text-[11px] uppercase tracking-[0.08em] text-[#096D65]">Image needed</span>
+                    </div>
+                  ) : (
+                    <img
+                      src={m.image}
+                      alt={m.alt}
+                      loading="lazy"
+                      onError={() => setMissing((prev) => ({ ...prev, [card.key]: true }))}
+                      className="h-full w-full object-cover transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
+                    />
+                  )}
+                </div>
+
+                <p className="mt-[26px] text-[17px] leading-[1.45] text-[#5B6464]">
+                  {m.description}
+                </p>
+
+                <div className="mt-auto flex items-center gap-4 pt-10">
+                  <span className="text-[17px] font-bold leading-none text-[#071B1A]">{card.cta}</span>
+                  <span className="inline-flex h-8 w-10 items-center justify-center rounded-full bg-[#096D65] text-white transition-transform duration-200 ease-out motion-reduce:transition-none group-hover:translate-x-1 group-focus-visible:translate-x-1" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4">
+                      <path d="M5 12h14m-7-5 7 5-7 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyNexora() {
+  const [activeCol, setActiveCol] = useState<number | null>(null);
+  const [imgInView, setImgInView] = useState(false);
+  const [imgError, setImgError] = useState(false);
+  const imgWrapRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = imgWrapRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { setImgInView(true); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0]?.isIntersecting) { setImgInView(true); io.disconnect(); }
+    }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const icons = [
+    (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="h-11 w-11" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+      </svg>
+    ),
+    (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="h-11 w-11" aria-hidden="true">
+        <path d="M12 3 4 7l8 4 8-4-8-4Z" />
+        <path d="m4 12 8 4 8-4" />
+        <path d="m4 17 8 4 8-4" />
+      </svg>
+    ),
+    (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="h-11 w-11" aria-hidden="true">
+        <path d="M12 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
+        <path d="M12 14V9" />
+        <path d="M5 19a9 9 0 1 1 14 0" />
+        <path d="M7 12h.01M17 12h.01M12 7h.01" />
+      </svg>
+    ),
+  ];
+
+  return (
+    <section id="why-nexora" className="scroll-mt-24 overflow-visible bg-[#096D65] py-24" style={{ backgroundImage: 'radial-gradient(ellipse at center, #0A7A71 0%, #075E57 100%)' }}>
+      <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-start lg:gap-12">
+          <div className="min-w-0">
+            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#BFEDEA]"><span className="inline-block h-[3px] w-6 rounded-full bg-[#BFEDEA]" />WHY NEXORA</p>
+            <h2 className="mt-4 max-w-[760px] font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-white md:text-[42px]">
+              Built to work <span className="text-[#D7F6F2]">across disciplines</span>, <span className="block">not around them</span>
+            </h2>
+
+            <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6" onMouseLeave={() => setActiveCol(null)}>
+              {whyItems.map((item, i) => {
+                const highlighted = activeCol === null ? i === 1 : activeCol === i;
+                return (
+                  <div
+                    key={item.title}
+                    className="group flex flex-col items-center rounded-sm text-center outline-none focus-visible:ring-2 focus-visible:ring-[#D7F6F2] focus-visible:ring-offset-4 focus-visible:ring-offset-[#096D65]"
+                    tabIndex={0}
+                    onMouseEnter={() => setActiveCol(i)}
+                    onFocus={() => setActiveCol(i)}
+                    onBlur={(e) => { if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) setActiveCol(null); }}
+                  >
+                    <div
+                      className={`flex h-[120px] w-[120px] items-center justify-center rounded-full text-white shadow-[0_14px_28px_rgba(0,0,0,0.22)] transition-all duration-300 ease-out motion-reduce:transition-none ${highlighted ? '-translate-y-1' : 'translate-y-0'}`}
+                      style={{ background: highlighted ? 'linear-gradient(135deg, #BFEDEA 0%, #7FD5C8 100%)' : 'linear-gradient(135deg, #0B8279 0%, #075E57 100%)', color: highlighted ? '#064B46' : '#ECFAF8' }}
+                    >
+                      {icons[i]}
+                    </div>
+                    <h3 className="mt-6 max-w-[220px] font-['Space_Grotesk'] text-[17px] font-semibold leading-[1.3] text-white">
+                      {item.title === 'Hire one capability or several' ? (<><span className="block">Hire one capability</span><span className="block">or several</span></>) : item.title}
+                    </h3>
+                    <p className="mt-3 max-w-[280px] text-[14px] leading-[1.6] text-[#D7ECEA]">{item.text}</p>
+                  </div>
+                );
+              })}
             </div>
 
-            {/* Right: 4 Practice Quick Map */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#23433e] bg-[#102421] p-6 text-white shadow-2xl">
-                <p className="text-[11px] font-mono uppercase tracking-widest text-emerald-300 mb-4">
-                  FOUR INTEGRATED PRACTICES
-                </p>
-                <div className="space-y-3">
-                  {directoryBlocks.map((item) => (
-                    <button
-                      key={item.number}
-                      onClick={() => onNavigate(item.pageId)}
-                      className="group w-full text-left flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-emerald-400/50 hover:bg-white/10"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/25 text-emerald-300">
-                          <Icon name={item.icon} className="h-4 w-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-white truncate group-hover:text-emerald-300 transition-colors">
-                            {item.title}
-                          </p>
-                          <p className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">
-                            Practice {item.number}
-                          </p>
-                        </div>
-                      </div>
-                      <Icon
-                        name="chevron-right"
-                        className="h-4 w-4 shrink-0 text-zinc-400 group-hover:translate-x-0.5 group-hover:text-emerald-300 transition-all"
-                      />
-                    </button>
-                  ))}
-                </div>
+
+          </div>
+
+          <div ref={imgWrapRef} className="relative mx-auto w-full max-w-[520px] lg:mx-0 lg:ml-auto lg:pt-16">
+            <div
+              className={`relative z-20 transition-all duration-700 ease-out motion-reduce:transition-none lg:-mb-[56px] ${imgInView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100'}`}
+            >
+              <div className="relative h-[380px] w-full overflow-hidden rounded-[8px] bg-white/[0.85] p-[6px] shadow-[0_28px_70px_rgba(0,0,0,0.34)] sm:h-[440px] lg:h-[500px] lg:w-[520px] lg:max-w-full">
+                {!imgError ? (
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/Untitled%20Design%20(2).png`}
+                    alt="Nexora team collaborating across engineering, AI, growth, and strategy disciplines"
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    onError={() => setImgError(true)}
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-end bg-[linear-gradient(135deg,#22384A_0%,#1F5C63_100%)] p-6">
+                    <p className="font-['IBM_Plex_Mono'] text-[12px] uppercase tracking-[0.12em] text-[#B7C5CF]">Add image at public/images/why-nexora.jpg</p>
+                  </div>
+                )}
+                {!imgError && <div aria-hidden="true" className="pointer-events-none absolute inset-[6px] bg-[linear-gradient(180deg,rgba(63,143,144,0.12)_0%,rgba(28,47,62,0.18)_100%)] mix-blend-multiply" />}
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* =========================================================
-          02 — QUICK SERVICE DIRECTORY (Full-Width Alternating Image + Content)
-          ========================================================= */}
-      <section id="service-directory" className="border-b border-line bg-canvas py-16 lg:py-24 scroll-mt-20">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="max-w-2xl mb-14">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-              <span className="h-1.5 w-5 rounded-full bg-accent" />
-              SERVICE DIRECTORY
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px] leading-tight">
-              What Each Practice Covers
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              A fast scan of every capability group before you dive into individual service pages.
-            </p>
+function Industries() {
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const stickyRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [x, setX] = useState(0);
+  const [maxX, setMaxX] = useState(0);
+  const [scrollHeight, setScrollHeight] = useState<number | undefined>(undefined);
+  const [desktop, setDesktop] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [activeCard, setActiveCard] = useState(0);
+  const [cardW, setCardW] = useState(360);
+  const [cardH, setCardH] = useState(560);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const mqDesktop = window.matchMedia('(min-width: 1024px)');
+    const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => { setDesktop(mqDesktop.matches); setReduceMotion(mqReduce.matches); };
+    sync();
+    mqDesktop.addEventListener('change', sync);
+    mqReduce.addEventListener('change', sync);
+    window.addEventListener('resize', sync);
+    return () => { mqDesktop.removeEventListener('change', sync); mqReduce.removeEventListener('change', sync); window.removeEventListener('resize', sync); };
+  }, []);
+
+  useEffect(() => {
+    const calc = () => {
+      const track = trackRef.current;
+      const sticky = stickyRef.current;
+      if (!track || !sticky) return;
+      const vw = window.innerWidth;
+      const leftOffset = vw >= 1024 ? 96 : 24; // 6rem first card
+      const rightPad = vw >= 1024 ? 96 : 24;
+      const gap = vw >= 1024 ? 36 : 20;
+      // narrower cards so 3 full + half visible; keep height within viewport
+      const w = vw >= 1024
+        ? Math.max(220, (vw - leftOffset - gap * 3 - 110) / 3.75)
+        : Math.max(240, (vw - 48 - gap) / 1.15);
+      const availableH = vw >= 1024 ? Math.max(420, window.innerHeight - 270) : Math.min(w * 1.55, 480);
+      const h = vw >= 1024
+        ? Math.min(w * 1.85, availableH)
+        : Math.min(w * 1.55, 480);
+      setCardW(w);
+      setCardH(h);
+      const applyDistance = () => {
+        const viewportW = track.parentElement?.clientWidth ?? window.innerWidth;
+        const totalWidth = leftOffset + industries.length * w + (industries.length - 1) * gap + rightPad;
+        const realDistance = Math.max(0, track.scrollWidth - viewportW);
+        const d = Math.max(realDistance, Math.max(0, totalWidth - viewportW));
+        setMaxX(d);
+        setScrollHeight(desktop && !reduceMotion ? window.innerHeight + d : undefined);
+      };
+      applyDistance();
+      requestAnimationFrame(applyDistance);
+      window.setTimeout(applyDistance, 120);
+    };
+    calc();
+    window.addEventListener('resize', calc);
+    const t = window.setTimeout(calc, 80);
+    const t2 = window.setTimeout(calc, 350);
+    return () => { window.removeEventListener('resize', calc); window.clearTimeout(t); window.clearTimeout(t2); };
+  }, [desktop, reduceMotion]);
+
+  useEffect(() => {
+    if (!desktop || reduceMotion) { setX(0); return; }
+    const onScroll = () => {
+      if (rafRef.current != null) return;
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        const section = sectionRef.current;
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        const total = Math.max(1, section.offsetHeight - window.innerHeight);
+        // only start moving once the section is pinned at top; release only after full travel
+        const progressed = Math.min(Math.max(-rect.top, 0), total);
+        setX((progressed / total) * maxX);
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafRef.current != null) window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    };
+  }, [desktop, reduceMotion, maxX]);
+
+  useEffect(() => {
+    if (desktop && !reduceMotion) return;
+    const track = trackRef.current;
+    if (!track) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const cards = Array.from(track.querySelectorAll<HTMLElement>('[data-industry-card]'));
+      if (!cards.length) return;
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, i) => {
+        const c = card.offsetLeft + card.offsetWidth / 2;
+        const d = Math.abs(c - center);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      setActiveCard(best);
+    };
+    const onScroll = () => { if (!raf) raf = window.requestAnimationFrame(update); };
+    update();
+    track.addEventListener('scroll', onScroll, { passive: true });
+    return () => { track.removeEventListener('scroll', onScroll); if (raf) window.cancelAnimationFrame(raf); };
+  }, [desktop, reduceMotion]);
+
+  const ensureVisible = (index: number) => {
+    if (!(desktop && !reduceMotion)) {
+      const track = trackRef.current;
+      const card = track?.querySelectorAll<HTMLElement>('[data-industry-card]')[index];
+      card?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+      return;
+    }
+    const section = sectionRef.current;
+    const track = trackRef.current;
+    if (!section || !track) return;
+    const cards = Array.from(track.querySelectorAll<HTMLElement>('[data-industry-card]'));
+    const card = cards[index];
+    if (!card) return;
+    const leftEdge = card.offsetLeft;
+    const rightEdge = card.offsetLeft + card.offsetWidth;
+    const visibleLeft = x;
+    const visibleRight = x + track.clientWidth;
+    let targetX = x;
+    if (leftEdge < visibleLeft) targetX = leftEdge;
+    if (rightEdge > visibleRight) targetX = rightEdge - track.clientWidth;
+    targetX = Math.max(0, Math.min(targetX, maxX));
+    const total = Math.max(1, section.offsetHeight - window.innerHeight);
+    const top = section.offsetTop + (targetX / Math.max(1, maxX)) * total;
+    window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
+  const pinned = desktop && !reduceMotion;
+  const trackStyle: React.CSSProperties | undefined = pinned
+    ? { transform: `translate3d(${-x}px,0,0)`, willChange: 'transform' }
+    : undefined;
+
+  return (
+    <section ref={sectionRef} className="bg-white" style={scrollHeight ? { height: `${scrollHeight}px` } : undefined}>
+      <div ref={stickyRef} className={pinned ? 'sticky top-0 flex h-[100svh] flex-col overflow-hidden pb-16 pt-[96px] sm:pb-20 sm:pt-[108px]' : 'overflow-hidden pb-28 pt-24 sm:pb-32 sm:pt-28'}>
+        <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-[760px]">
+              <Eyebrow>INDUSTRIES</Eyebrow>
+              <h2 className="mt-4 font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-so-ink md:text-[42px]">Where this <span className="text-[#096D65]">work gets</span> applied</h2>
+            </div>
+            <p className="max-w-[440px] text-[15px] leading-7 text-so-text">The same practices, tuned to each sector&apos;s systems and rules. Examples of what we build in each.</p>
           </div>
+        </div>
 
-          <div className="space-y-10">
-            {directoryBlocks.map((block, idx) => {
-              const imageRight = idx % 2 === 1;
+        <div className={pinned ? 'mt-5 flex min-h-0 w-full flex-1 items-start overflow-visible pb-2 pt-2' : 'mt-10'}>
+          <div
+            ref={trackRef}
+            className={pinned
+              ? 'flex w-max items-stretch gap-6 lg:gap-10'
+              : 'flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-10'}
+            style={{ paddingLeft: pinned ? '6rem' : '1.5rem', paddingRight: '6rem', ...(trackStyle || {}) }}
+          >
+            {industries.map((ind, index) => {
+              const highlighted = !pinned && activeCard === index;
               return (
                 <article
-                  key={block.number}
-                  className="overflow-hidden rounded-3xl border border-line bg-ivory shadow-sm transition-all hover:border-accent hover:shadow-xl"
+                  key={ind.title}
+                  data-industry-card
+                  className="group relative shrink-0 snap-start outline-none"
+                  style={{ width: mounted ? `${cardW}px` : 'min(78vw, 420px)' }}
+                  tabIndex={0}
+                  onFocus={() => ensureVisible(index)}
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                    {/* Image Side */}
-                    <div
-                      className={`relative min-h-[260px] lg:min-h-[380px] lg:col-span-5 overflow-hidden ${
-                        imageRight ? 'lg:order-2' : 'lg:order-1'
-                      }`}
-                    >
-                      <img
-                        src={block.image}
-                        alt={block.imageAlt}
-                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/10 to-transparent" />
-                      <div className="absolute top-5 left-5 flex items-center gap-2">
-                        <span className="rounded-full bg-ivory/95 backdrop-blur-sm px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm">
-                          {block.tag}
-                        </span>
-                      </div>
-                      <div className="absolute bottom-5 left-5">
-                        <span className="font-mono text-4xl font-bold text-white/90">
-                          {block.number}
-                        </span>
-                      </div>
+                  <div
+                    className={`relative overflow-hidden rounded-[8px] border border-[#D8E3E1] transition-transform duration-[400ms] ease-out ${pinned ? 'group-hover:z-20 group-hover:scale-[1.08] group-focus-within:z-20 group-focus-within:scale-[1.08]' : ''}`}
+                    style={{ height: mounted ? `${cardH}px` : 'min(72vw, 560px)' }}
+                  >
+                    <div className="absolute inset-0 bg-[linear-gradient(135deg,#082523_0%,#096D65_100%)]" />
+                    <img
+                      src={ind.image.startsWith('/') ? `${import.meta.env.BASE_URL}${ind.image.replace(/^\//, '')}` : ind.image}
+                      alt={ind.title}
+                      loading="lazy"
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                      className={`absolute inset-0 h-full w-full object-cover transition-[filter,transform] duration-[400ms] ease-out ${pinned ? 'brightness-[0.4] saturate-[0.6] group-hover:scale-[1.02] group-hover:brightness-100 group-hover:saturate-100 group-focus-within:scale-[1.02] group-focus-within:brightness-100 group-focus-within:saturate-100' : (highlighted ? 'brightness-100 saturate-100' : 'brightness-[0.55] saturate-[0.7]')}`}
+                    />
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[60%] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.72)_42%,rgba(0,0,0,1)_100%)]" />
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-[22%] h-[28%] opacity-90">
+                      <svg viewBox="0 0 600 180" preserveAspectRatio="none" className="h-full w-full">
+                        <g fill="none" strokeWidth="1">
+                          {Array.from({ length: 18 }).map((_, i) => (
+                            <path key={i} d={`M-10 ${140 - i * 6} C 90 ${110 - i * 6}, 150 ${170 - i * 6}, 260 ${120 - i * 6} S 430 ${40 - i * 3}, 620 ${90 - i * 4}`} stroke="#096D65" strokeOpacity={0.18 + (i % 5) * 0.03} />
+                          ))}
+                          <path d="M-10 132 C 90 98, 150 160, 260 112 S 430 44, 620 88" stroke="#7FD5C8" strokeOpacity="0.75" strokeWidth="1.5" />
+                        </g>
+                      </svg>
                     </div>
 
-                    {/* Content Side */}
-                    <div
-                      className={`p-8 lg:p-12 lg:col-span-7 flex flex-col justify-between ${
-                        imageRight ? 'lg:order-1' : 'lg:order-2'
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent">
-                            <Icon name={block.icon} className="h-5 w-5" />
-                          </span>
-                          <span className="font-mono text-xs font-bold uppercase tracking-widest text-muted">
-                            PRACTICE {block.number}
-                          </span>
+                    <div className="absolute inset-x-0 bottom-0 px-6 pb-8 pt-6 sm:px-7 sm:pb-10 sm:pt-7">
+                      <h3 className={`font-['Space_Grotesk'] text-[30px] font-normal leading-[1.1] tracking-[-0.02em] transition-[color,transform] duration-[400ms] ease-out ${pinned ? 'translate-y-0 text-[#A3A3A3] group-hover:-translate-y-3 group-hover:text-white group-focus-within:-translate-y-3 group-focus-within:text-white' : (highlighted ? '-translate-y-3 text-white' : 'text-[#CFCFCF]')}`}>
+                        {ind.title}
+                      </h3>
+                      <div className={`mt-3 overflow-hidden transition-all duration-[400ms] ease-out ${pinned ? 'max-h-0 opacity-0 group-hover:max-h-24 group-hover:opacity-100 group-focus-within:max-h-24 group-focus-within:opacity-100' : (highlighted ? 'max-h-24 opacity-100' : 'max-h-0 opacity-0')}`}>
+                        <div className="space-y-1.5 text-[16px] leading-7 text-white/92">
+                          {ind.bullets.map((b) => <p key={b}>{b}</p>)}
                         </div>
-
-                        <h3 className="mt-5 font-heading text-2xl font-bold tracking-tight text-ink md:text-3xl">
-                          {block.title}
-                        </h3>
-
-                        <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">
-                          {block.summary}
-                        </p>
-
-                        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-line pt-6">
-                          {block.capabilities.map((cap) => (
-                            <div key={cap} className="flex items-start gap-2.5 text-xs font-medium text-ink">
-                              <Icon name="check" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
-                              <span>{cap}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="mt-8 pt-5 border-t border-line flex flex-wrap items-center justify-between gap-4">
-                        <button
-                          onClick={() => onNavigate(block.pageId)}
-                          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#006969]"
-                        >
-                          {block.cta}
-                          <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                        </button>
-                        <button
-                          onClick={onBookCall}
-                          className="text-xs font-semibold text-accent hover:underline"
-                        >
-                          Discuss this practice →
-                        </button>
                       </div>
                     </div>
                   </div>
@@ -401,209 +609,348 @@ export function WhatWeDoOverview({ onNavigate, onBookCall }: OverviewPageProps) 
             })}
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* =========================================================
-          03 — CHOOSING YOUR STARTING POINT (By Situation)
-          ========================================================= */}
-      <section className="border-b border-line bg-ivory py-16 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="max-w-2xl mb-12">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-              <span className="h-1.5 w-5 rounded-full bg-accent" />
-              WHICH PATH FITS
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px] leading-tight">
-              Match Your Current Bottleneck to a Service
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              Different situations call for different starting points—even within the same company.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {situations.map((item) => (
-              <button
-                key={item.number}
-                onClick={() => onNavigate(item.pageId)}
-                className="group text-left rounded-2xl border border-line bg-canvas/60 p-7 transition-all hover:border-accent hover:bg-ivory hover:shadow-lg flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent group-hover:bg-accent group-hover:text-white transition-colors">
-                      <Icon name={item.icon} className="h-5 w-5" />
-                    </span>
-                    <span className="font-mono text-xs font-bold text-muted">{item.number}</span>
-                  </div>
-                  <h3 className="mt-5 font-heading text-xl font-bold text-ink group-hover:text-accent transition-colors">
-                    {item.bottleneck}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {item.recommendation}
-                  </p>
-                </div>
+function PortraitBackground({ image }: { image: string; eyeLine?: number }) {
+  const resolved = image.startsWith('/') ? `${import.meta.env.BASE_URL}${image.replace(/^\//, '')}` : image;
 
-                <div className="mt-6 pt-4 border-t border-line flex items-center justify-between text-xs font-bold text-accent">
-                  <span>Go to {item.targetName}</span>
-                  <Icon
-                    name="arrow"
-                    className="h-4 w-4 -rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          04 — WAYS TO ENGAGE (Commercial Formats)
-          ========================================================= */}
-      <section className="bg-ink py-16 lg:py-24 text-ivory">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="max-w-2xl mb-12">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-sand">
-              <span className="h-1.5 w-5 rounded-full bg-sand" />
-              ENGAGEMENT FORMATS
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-white md:text-4xl lg:text-[42px] leading-tight">
-              Flexible Ways to Structure the Work
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#c0d4c8]">
-              Choose a structure that matches how defined your scope is and how much ongoing support you need.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {engagementFormats.map((fmt) => (
-              <div
-                key={fmt.number}
-                className="rounded-2xl border border-[#2c534c] bg-[#132e2a] p-6 flex flex-col justify-between transition-all hover:border-sand/70"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-sand/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-sand">
-                      {fmt.badge}
-                    </span>
-                    <span className="font-mono text-xs font-bold text-[#89a99d]">
-                      {fmt.number}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-5 font-heading text-lg font-bold text-white">
-                    {fmt.title}
-                  </h3>
-                  <p className="mt-3 text-xs leading-relaxed text-[#c0d4c8]">
-                    {fmt.description}
-                  </p>
-                </div>
-
-                <ul className="mt-6 space-y-2 border-t border-white/10 pt-4">
-                  {fmt.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-xs text-ivory/90">
-                      <Icon name="check" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          05 — SERVICE OVERVIEW FAQ
-          ========================================================= */}
-      <section className="border-b border-line bg-canvas py-16 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-5">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-                <span className="h-1.5 w-5 rounded-full bg-accent" />
-                FAQ
-              </p>
-              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl leading-tight">
-                Questions About Navigating Our Services
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted">
-                Quick answers on combining services, picking a starting point, and moving into a project.
-              </p>
-            </div>
-
-            <div className="lg:col-span-7 space-y-3">
-              {faqs.map((item, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={item.q}
-                    className={`rounded-2xl border transition-all ${
-                      isOpen
-                        ? 'border-accent bg-ivory shadow-sm'
-                        : 'border-line bg-ivory/70 hover:border-accent/50'
-                    }`}
-                  >
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 p-5 text-left"
-                    >
-                      <span className="font-heading text-sm font-bold text-ink md:text-base">
-                        {item.q}
-                      </span>
-                      <span
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-transform ${
-                          isOpen
-                            ? 'rotate-180 border-accent bg-accent text-white'
-                            : 'border-line bg-canvas text-muted'
-                        }`}
-                      >
-                        <Icon name="chevron-down" className="h-3.5 w-3.5" />
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="border-t border-line px-5 py-4 text-sm leading-relaxed text-muted">
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          06 — FOOTER CTA
-          ========================================================= */}
-      <section className="relative overflow-hidden bg-[#112c29] py-16 text-white lg:py-20">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
-        <div className="pointer-events-none absolute -left-32 -bottom-32 h-96 w-96 rounded-full bg-[#18534f]/30 blur-3xl" />
-
-        <div className="relative mx-auto max-w-[1320px] px-6 lg:px-12 text-center">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-400">
-              NEXT STEP
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold text-white md:text-4xl leading-tight">
-              Not Sure Which Service Fits First?
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-zinc-300">
-              Talk through your current stack, goals, and priorities with our team in a short call.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <button
-                onClick={onBookCall}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-[#006969] hover:shadow-xl"
-              >
-                Start a Conversation
-                <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+  return (
+    <div className="absolute inset-0">
+      <img
+        src={resolved}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+        loading="eager"
+        decoding="async"
+      />
     </div>
   );
 }
+
+function WaysWeWork() {
+  return (
+    <section id="how-we-work" className="scroll-mt-24 bg-[#47628C]">
+      <div className="relative min-h-[560px] overflow-hidden bg-[#47628C]">
+        <div className="absolute inset-0">
+          <PortraitBackground image="/images/allthatchessnow-ai-generated-8453280_1920.jpg" eyeLine={0.45} />
+        </div>
+
+        <div className="relative z-10 mx-auto flex min-h-[560px] max-w-[1720px] flex-col px-6 pb-16 pt-14 lg:px-[5.7vw] lg:pb-20 lg:pt-20">
+          <div className="grid gap-8 lg:min-h-[420px] lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:gap-12">
+            <div className="max-w-[420px] lg:-mt-2">
+              <h2 className="font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-white md:text-[52px]">
+                <span className="block">Pick the <span className="text-[#7FD5C8]">way we</span></span>
+                <span className="block">work together</span>
+              </h2>
+              <p className="mt-6 max-w-[340px] text-[15px] leading-7 text-white/80">
+                The less defined your scope, the shorter the first commitment. As scope firms up, the format moves toward ongoing support.
+              </p>
+            </div>
+
+            <div className="w-full max-w-[440px] space-y-3 lg:justify-self-end lg:self-end">
+              {formats.map((f, i) => (
+                <div key={f.name} className="rounded-[10px] border border-white/12 bg-white/16 backdrop-blur-[16px]">
+                  <div className="flex w-full items-start gap-4 px-5 py-[18px] text-left">
+                    <span className="pt-0.5 font-['IBM_Plex_Mono'] text-[12px] uppercase tracking-[0.08em] text-white/70">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-[18px] leading-7 text-white">{f.name}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ArrowRightIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M5 12h14m-6-5 6 5-6 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Results({ onNavigate }: { onNavigate: (p: PageId) => void }) {
+  const items = caseStudies.slice(0, 2);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = items[activeIndex] ?? items[0];
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const caseStudyImage: Record<string, string> = {
+    'cargoflow-ai-logistics': `${import.meta.env.BASE_URL}images/case-study-ai-partnership.jpg`,
+    'shoppulse-growth': `${import.meta.env.BASE_URL}images/case-study-mobile-commerce.png`,
+    'vanguard-consulting': `${import.meta.env.BASE_URL}images/capability-strategy.jpg`,
+  };
+
+  const selectIndex = (next: number) => {
+    if (next === activeIndex || next < 0 || next >= items.length) return;
+    setActiveIndex(next);
+  };
+
+
+  const metric = active?.impactMetrics?.[0];
+  const image = (active ? caseStudyImage[active.id] : undefined) || `${import.meta.env.BASE_URL}images/case-study-ai-partnership.jpg`;
+
+  return (
+    <section id="results" className="scroll-mt-24 bg-[#F5F3F2] py-16 sm:py-24">
+      <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
+        <div className="max-w-[980px]">
+          <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F7B73]"><span className="inline-block h-[3px] w-6 rounded-full bg-[#0F7B73]" />CASE STUDIES</p>
+          <h2 className="mt-4 font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-[#071B1A] md:text-[42px]">
+            <span className="block">What changed for the</span>
+            <span className="block"><span className="text-[#096D65]">teams we</span> worked with</span>
+          </h2>
+        </div>
+
+
+
+        <div className="mt-6">
+          <div className="mb-4 flex items-center justify-end gap-2">
+            <button type="button" aria-label="Previous case study" onClick={() => selectIndex((activeIndex - 1 + items.length) % items.length)} className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#071B1A]/20 bg-white text-[#071B1A] transition-colors hover:bg-[#071B1A]/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65]">
+              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true"><path d="M19 12H5m6-5-6 5 6 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+            <button type="button" aria-label="Next case study" onClick={() => selectIndex((activeIndex + 1) % items.length)} className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#071B1A]/20 bg-white text-[#071B1A] transition-colors hover:bg-[#071B1A]/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65]">
+              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true"><path d="M5 12h14m-6-5 6 5-6 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <article className="relative flex min-h-[420px] flex-col overflow-hidden rounded-[8px] border border-[#D9D5D2] bg-white px-9 pb-9 pt-7 lg:min-h-[520px]">
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#FCFAF8_0%,#F3F7F5_38%,rgba(127,213,200,0.28)_72%,rgba(9,109,101,0.22)_100%)]" />
+              <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[58%] opacity-60" style={{ backgroundImage: 'repeating-linear-gradient(180deg, rgba(9,109,101,0.10) 0px, rgba(9,109,101,0.10) 1px, transparent 1px, transparent 22px), repeating-linear-gradient(180deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 10px, transparent 10px, transparent 22px)', filter: 'blur(0.2px)' }} />
+              <div aria-hidden="true" className="absolute -right-10 top-10 h-56 w-56 rounded-full bg-[#7FD5C8]/35 blur-3xl" />
+              <div className="relative flex h-full flex-col">
+                <p className="font-['IBM_Plex_Mono'] text-[11px] font-medium uppercase tracking-[0.12em] text-[#096D65]">{active?.service}</p>
+                <p className="mt-4 font-['Space_Grotesk'] text-[34px] font-medium leading-[1.15] tracking-[-0.02em] text-[#071B1A]">{active?.client}</p>
+                <p className="mt-5 max-w-[34ch] text-[20px] leading-[1.45] text-[#243433]">{active?.outcome}</p>
+                {metric && (
+                  <div className="mt-8">
+                    <p className="font-['Space_Grotesk'] text-[48px] font-medium leading-none tracking-[-0.02em] text-[#096D65]">{metric.stat}</p>
+                    <p className="mt-2 text-sm leading-6 text-[#4A5F5C]">{metric.label}</p>
+                  </div>
+                )}
+                <button onClick={() => onNavigate('case-studies')} className="mt-auto inline-flex items-center gap-2 self-start pt-10 text-sm font-semibold text-[#071B1A] underline decoration-[#071B1A]/30 underline-offset-4 transition-colors hover:decoration-[#071B1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65] focus-visible:ring-offset-2">
+                  Read the case study
+                  <ArrowRightIcon className="h-4 w-4" />
+                </button>
+              </div>
+            </article>
+
+            <div className="min-h-[320px] overflow-hidden rounded-[8px] bg-[#D9D5D2] md:col-span-2 lg:col-span-1 lg:min-h-[520px]">
+              <img
+                src={image}
+                alt={activeIndex === 0 ? 'Team collaborating on an AI solution in an office setting' : 'Mobile commerce app experience displayed on a smartphone'}
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <article className="flex min-h-[420px] flex-col rounded-[8px] bg-[#071B1A] px-9 pb-9 pt-7 text-[#F1F5F4] lg:min-h-[520px]">
+              {active?.quote?.text ? (
+                <p className="font-['Space_Grotesk'] text-[28px] font-medium leading-[1.3] tracking-[-0.02em] text-[#F1F5F4] sm:text-[30px]">
+                  ?{active.quote.text}?
+                </p>
+              ) : (
+                <div>
+                  <p className="font-['IBM_Plex_Mono'] text-[11px] font-medium uppercase tracking-[0.12em] text-[#7FD5C8]">Key results</p>
+                  <ul className="mt-5 space-y-3">
+                    {active?.impactMetrics?.slice(0, 3).map((m) => (
+                      <li key={m.label} className="text-[16px] leading-7 text-[#D7E5E3]">
+                        <span className="font-semibold text-[#F1F5F4]">{m.stat}</span> {m.label}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <div className="mt-auto pt-10">
+                {active?.quote?.author && <p className="text-sm font-semibold text-[#F1F5F4]">{active.quote.author}</p>}
+                {(active?.quote?.role || active?.client) && (
+                  <p className="mt-1 text-sm leading-6 text-[#B8CCC8]">
+                    {[active?.quote?.role, active?.client].filter(Boolean).join(', ')}
+                  </p>
+                )}
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq({ openFaq, setOpenFaq }: { openFaq: number; setOpenFaq: (n: number) => void }) {
+  return (
+    <section id="faq" className="scroll-mt-24 bg-white py-16 sm:py-[100px]">
+      <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-12 xl:gap-16">
+          <div className="max-w-[620px]">
+            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F7B73]">
+              <span className="inline-block h-[3px] w-6 rounded-full bg-[#0F7B73]" />
+              FAQ
+            </p>
+            <h2 className="mt-4 font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-so-ink md:text-[42px]">
+              Questions about <span className="text-so-teal">navigating our</span> services
+            </h2>
+            <p className="mt-4 max-w-[520px] text-[16px] leading-[1.7] text-so-text">
+              Explore answers to the most common questions from our trusted partners and clients.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-[10px] lg:pt-[34px]" role="presentation">
+            {faqs.map((faq, i) => {
+              const open = openFaq === i;
+              const panelId = `faq-panel-${i}`;
+              const buttonId = `faq-button-${i}`;
+              return (
+                <div key={faq.q} className="border-b border-so-border last:border-b-0">
+                  <h3 className="m-0">
+                    <button
+                      id={buttonId}
+                      aria-expanded={open}
+                      aria-controls={panelId}
+                      onClick={() => setOpenFaq(open ? -1 : i)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-so-teal focus-visible:ring-offset-2"
+                    >
+                      <span className="pr-2 font-['Space_Grotesk'] text-[17px] font-medium leading-[1.45] text-so-ink sm:text-[20px]">
+                        {faq.q}
+                      </span>
+                      <span
+                        className="inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center text-[28px] font-light leading-none text-so-teal"
+                        aria-hidden="true"
+                      >
+                        {open ? '?' : '+'}
+                      </span>
+                    </button>
+                  </h3>
+                  <div id={panelId} role="region" aria-labelledby={buttonId} className={open ? 'pb-5' : 'hidden'}>
+                    <p className="max-w-[680px] text-[15px] leading-[1.7] text-so-text">{faq.a}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function NextStep({
+  need, setNeed, name, setName, email, setEmail, message, setMessage, errors, submitted, onSubmit,
+}: {
+  need: string; setNeed: (v: string) => void;
+  name: string; setName: (v: string) => void;
+  email: string; setEmail: (v: string) => void;
+  message: string; setMessage: (v: string) => void;
+  errors: {name?: string; email?: string};
+  submitted: boolean;
+  onSubmit: (e: FormEvent) => void;
+}) {
+  const needs = ['Engineering', 'AI automation', 'Digital growth', 'Consulting', 'Not sure yet'];
+  const field = 'mt-2 w-full rounded-[5px] border border-[#dfd3be] bg-white px-4 py-3 text-sm text-[#232626] outline-none transition-[border-color,box-shadow] placeholder:text-[#a5a09a] focus:border-[#096D65] focus:ring-2 focus:ring-[#096D65]/10';
+
+  return (
+    <section id="services-contact" className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#303635] py-20 text-white lg:py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-72 -left-60 -z-10 h-[700px] w-[700px] rounded-full border-[70px] border-white/5 before:absolute before:inset-10 before:rounded-full before:border before:border-white/10" />
+
+      <div className="mx-auto grid max-w-[1720px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1fr_0.85fr] lg:gap-24 lg:px-[5.7vw]">
+        <div className="lg:pt-4">
+          <Eyebrow dark>NEXT STEP</Eyebrow>
+          <h2 className="mt-5 max-w-[600px] font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-white md:text-[42px]">
+            Don&apos;t know <span className="text-[#7ed9cb]">what to</span> choose?
+          </h2>
+          <p className="mt-6 max-w-[520px] text-[17px] leading-8 text-white/75">
+            Tell us your current stack, goals and priorities. You leave the conversation knowing which practice to start with.
+          </p>
+
+          <div className="mt-10 flex items-center gap-3 border-t border-[#c9b99e] pt-6">
+            <span className="flex h-5 w-5 items-center justify-center text-[#7ed9cb]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5"><circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.5"/><path d="M3 12h18M12 4c2.5 2.2 4 4.9 4 8s-1.5 5.8-4 8c-2.5-2.2-4-4.9-4-8s1.5-5.8 4-8Z" stroke="currentColor" strokeWidth="1.5"/></svg>
+            </span>
+            <p className="text-xs leading-5 text-white/70">
+              Built for businesses that think beyond borders.
+              <br />
+              <span className="font-medium text-white">Global perspective. Hands-on partnership.</span>
+            </p>
+          </div>
+        </div>
+
+        <form className="min-w-0 scroll-mt-28 rounded-[10px] border border-[#e2cfb1] bg-[#FAF7F2] p-6 shadow-[0_16px_40px_-20px_#61482530] md:p-8" onSubmit={onSubmit} noValidate>
+          <p className="text-xs font-semibold tracking-widest text-[#096D65]">LET&apos;S FIND YOUR NEXT MOVE</p>
+          <h3 className="mt-3 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.02em] text-[#232626]">Book a Strategy and Audit Call</h3>
+          <p className="mt-3 text-sm text-[#5D6765]">A focused conversation. No obligation.</p>
+
+          <div className="mt-7 grid gap-4">
+            <label className="block text-sm font-medium text-[#232626]">
+              Your name
+              <input
+                type="text"
+                name="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Alex Morgan"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+                className={field}
+              />
+              {errors.name && <p id="name-error" className="mt-2 text-xs text-[#B42318]">{errors.name}</p>}
+            </label>
+
+            <label className="block text-sm font-medium text-[#232626]">
+              Work email
+              <input
+                type="email"
+                name="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="alex@company.com"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'email-error' : undefined}
+                className={field}
+              />
+              {errors.email && <p id="email-error" className="mt-2 text-xs text-[#B42318]">{errors.email}</p>}
+            </label>
+
+            <label className="block text-sm font-medium text-[#232626]">
+              Your biggest priority
+              <select name="priority" value={need} onChange={(e) => setNeed(e.target.value)} className={field}>
+                {needs.map((n) => <option key={n} value={n}>{n}</option>)}
+              </select>
+            </label>
+
+            <label className="block text-sm font-medium text-[#232626]">
+              What&apos;s going on?
+              <textarea
+                name="message"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="A few lines on your current setup and what you want to change"
+                rows={4}
+                className={field}
+              />
+            </label>
+
+            <button type="submit" className="mt-1 inline-flex min-h-12 w-full items-center justify-center rounded-[8px] bg-[#008080] px-8 py-3 text-[16px] font-medium text-white shadow-[0_10px_24px_rgba(0,128,128,0.2)] transition-[background-color,box-shadow] duration-300 hover:bg-[#006a6a] hover:shadow-[0_14px_30px_rgba(0,128,128,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65] focus-visible:ring-offset-2">
+              Book a strategy call
+            </button>
+
+            {submitted && (
+              <p className="rounded-[6px] border border-[#096D65]/20 bg-[#EAF2ED] px-4 py-3 text-sm text-[#232626]" role="status">
+                Thanks ? your request is saved. We&apos;ll use it to recommend a starting practice and a scoped plan.
+              </p>
+            )}
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+
+
+

@@ -1,0 +1,37 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4FBFA"/>
+      <stop offset="100%" stop-color="#DCEFEA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1180" cy="260" r="280" fill="#008080" fill-opacity="0.08"/>
+  <circle cx="1320" cy="420" r="180" fill="#008080" fill-opacity="0.10"/>
+  <circle cx="320" cy="680" r="260" fill="#0F2233" fill-opacity="0.04"/>
+  <g stroke="#008080" stroke-width="2" fill="none" opacity="0.35">
+    <path d="M120 520 C 320 380, 520 620, 760 470 S 1120 260, 1380 360"/>
+    <path d="M120 590 C 340 450, 540 700, 780 540 S 1140 330, 1400 430" opacity="0.55"/>
+  </g>
+  <g fill="#008080">
+    <circle cx="320" cy="468" r="8"/><circle cx="760" cy="470" r="8"/><circle cx="1180" cy="332" r="8"/>
+    <circle cx="520" cy="548" r="5" fill-opacity="0.5"/><circle cx="980" cy="410" r="5" fill-opacity="0.5"/>
+  </g>
+  <g stroke="#0F2233" stroke-opacity="0.12" stroke-width="1.5">
+    <line x1="980" y1="120" x2="1500" y2="120"/><line x1="980" y1="170" x2="1500" y2="170"/>
+    <line x1="980" y1="220" x2="1500" y2="220"/><line x1="980" y1="270" x2="1500" y2="270"/>
+    <line x1="980" y1="320" x2="1500" y2="320"/>
+    <line x1="1030" y1="70" x2="1030" y2="370"/><line x1="1080" y1="70" x2="1080" y2="370"/>
+    <line x1="1130" y1="70" x2="1130" y2="370"/><line x1="1180" y1="70" x2="1180" y2="370"/>
+    <line x1="1230" y1="70" x2="1230" y2="370"/><line x1="1280" y1="70" x2="1280" y2="370"/>
+    <line x1="1330" y1="70" x2="1330" y2="370"/><line x1="1380" y1="70" x2="1380" y2="370"/>
+    <line x1="1430" y1="70" x2="1430" y2="370"/><line x1="1480" y1="70" x2="1480" y2="370"/>
+  </g>
+  <rect x="160" y="220" width="420" height="260" rx="18" fill="#FFFFFF" fill-opacity="0.55" stroke="#008080" stroke-opacity="0.18"/>
+  <rect x="200" y="270" width="120" height="120" rx="12" fill="#008080" fill-opacity="0.10"/>
+  <path d="M235 350 L260 315 L285 340 L320 295" stroke="#008080" stroke-width="3" fill="none"/>
+  <circle cx="260" cy="315" r="5" fill="#008080"/><circle cx="320" cy="295" r="5" fill="#008080"/>
+  <rect x="350" y="285" width="180" height="10" rx="5" fill="#0F2233" fill-opacity="0.10"/>
+  <rect x="350" y="315" width="140" height="10" rx="5" fill="#0F2233" fill-opacity="0.07"/>
+  <rect x="350" y="345" width="160" height="10" rx="5" fill="#0F2233" fill-opacity="0.07"/>
+</svg>

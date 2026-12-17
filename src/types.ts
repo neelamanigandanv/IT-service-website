@@ -52,6 +52,7 @@ export interface BlogPost {
   excerpt: string;
   content: string[];
   takeaways: string[];
+  image: string;
 }
 
 export interface CaseStudy {

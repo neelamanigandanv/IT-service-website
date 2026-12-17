@@ -4,7 +4,6 @@ import { PageId } from '../types';
 import { blogPosts } from '../data/content';
 import {
   solutionTracks,
-  solutionsCta,
   solutionsHero,
   solutionsOutcomes,
 } from '../data/solutions';
@@ -398,6 +397,20 @@ function TrackTabsSection() {
       refs.current[index]?.focus();
     }
   };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => {
+      setActive((prevActive) => {
+        const next = (prevActive + 1) % TRACK_TABS.length;
+        setPrev(prevActive);
+        window.history.replaceState(null, '', `#${TRACK_TABS[next].hash}`);
+        return next;
+      });
+    }, 4000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     const { key } = e;
@@ -1076,24 +1089,60 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
       <FaqSection />
 
       {/* 14. Final CTA */}
-      <section className="bg-[#0F7B73] py-16 lg:py-24">
-        <div className="mx-auto w-full max-w-[1720px] px-6 text-center lg:px-[5.7vw]">
-          <div className="mx-auto max-w-[820px]">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#CFEDEA]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{solutionsCta.eyebrow}</p>
-          <h2 className="mt-5 text-[34px] font-bold leading-[1.1] tracking-[-0.025em] text-white md:text-[42px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-            {solutionsCta.title}
-          </h2>
-          <p className="mx-auto mt-5 max-w-[620px] text-[18px] leading-[1.65] text-[#D8ECE9]" style={{ fontFamily: 'Inter, sans-serif' }}>
-            {solutionsCta.subtext}
-          </p>
-          <button
-            onClick={onBookCall}
-            className="mt-9 inline-flex items-center justify-center rounded-[12px] bg-white px-[28px] py-[15px] text-[15px] font-semibold text-[#0F7B73] shadow-[0_10px_24px_rgba(0,0,0,0.12)] transition hover:-translate-y-0.5 hover:bg-[#F4FBFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F7B73]"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            {solutionsCta.button}
-          </button>
+      <section className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#303635] py-20 text-white lg:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-72 -left-60 -z-10 h-[700px] w-[700px] rounded-full border-[70px] border-white/5 before:absolute before:inset-10 before:rounded-full before:border before:border-white/10" />
+
+        <div className="mx-auto grid w-full max-w-[1720px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1fr_0.85fr] lg:gap-24 lg:px-[5.7vw]">
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#CFEDEA]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>NEXT STEP</p>
+            <h2 className="mt-5 max-w-[620px] font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-white md:text-[42px]">
+              Need help picking <span className="text-[#7ed9cb]">the right</span> solution?
+            </h2>
+            <p className="mt-6 max-w-[520px] text-[17px] leading-8 text-white/75">
+              Tell us your current stack, goals and priorities. You leave the conversation knowing which track to start with.
+            </p>
+
+            <div className="mt-10 flex items-center gap-3 border-t border-[#c9b99e] pt-6">
+              <span className="flex h-5 w-5 items-center justify-center text-[#7ed9cb]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5"><circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.5"/><path d="M3 12h18M12 4c2.5 2.2 4 4.9 4 8s-1.5 5.8-4 8c-2.5-2.2-4-4.9-4-8s1.5-5.8 4-8Z" stroke="currentColor" strokeWidth="1.5"/></svg>
+              </span>
+              <p className="text-xs leading-5 text-white/70">
+                Built for businesses that think beyond borders.
+                <br />
+                <span className="font-medium text-white">Global perspective. Hands-on partnership.</span>
+              </p>
+            </div>
           </div>
+
+          <form className="min-w-0 scroll-mt-28 rounded-[10px] border border-[#e2cfb1] bg-[#FAF7F2] p-6 shadow-[0_16px_40px_-20px_#61482530] md:p-8" onSubmit={(e) => { e.preventDefault(); onBookCall(); }}>
+            <p className="text-xs font-semibold tracking-widest text-[#096D65]">LET&apos;S FIND YOUR NEXT MOVE</p>
+            <h3 className="mt-3 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.02em] text-[#232626]">Book a Strategy and Audit Call</h3>
+            <p className="mt-3 text-sm text-[#5D6765]">A focused conversation. No obligation.</p>
+
+            <div className="mt-7 grid gap-4">
+              <label className="block text-sm font-medium text-[#232626]">
+                Your name
+                <input type="text" name="name" placeholder="Alex Morgan" className="mt-2 w-full rounded-[5px] border border-[#dfd3be] bg-white px-4 py-3 text-sm text-[#232626] outline-none transition-[border-color,box-shadow] placeholder:text-[#a5a09a] focus:border-[#096D65] focus:ring-2 focus:ring-[#096D65]/10" />
+              </label>
+              <label className="block text-sm font-medium text-[#232626]">
+                Work email
+                <input type="email" name="email" placeholder="alex@company.com" className="mt-2 w-full rounded-[5px] border border-[#dfd3be] bg-white px-4 py-3 text-sm text-[#232626] outline-none transition-[border-color,box-shadow] placeholder:text-[#a5a09a] focus:border-[#096D65] focus:ring-2 focus:ring-[#096D65]/10" />
+              </label>
+              <label className="block text-sm font-medium text-[#232626]">
+                Your biggest priority
+                <select name="priority" className="mt-2 w-full rounded-[5px] border border-[#dfd3be] bg-white px-4 py-3 text-sm text-[#232626] outline-none transition-[border-color,box-shadow] focus:border-[#096D65] focus:ring-2 focus:ring-[#096D65]/10">
+                  <option>Engineering & modern platforms</option>
+                  <option>AI automation & workflows</option>
+                  <option>Digital growth & conversion</option>
+                  <option>Strategy & consulting</option>
+                  <option>Not sure yet</option>
+                </select>
+              </label>
+              <button type="submit" className="mt-1 inline-flex min-h-12 w-full items-center justify-center rounded-[8px] bg-[#008080] px-8 py-3 text-[16px] font-medium text-white shadow-[0_10px_24px_rgba(0,128,128,0.2)] transition-[background-color,box-shadow] duration-300 hover:bg-[#006a6a] hover:shadow-[0_14px_30px_rgba(0,128,128,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65] focus-visible:ring-offset-2">
+                Book a strategy call
+              </button>
+            </div>
+          </form>
         </div>
       </section>
     </div>

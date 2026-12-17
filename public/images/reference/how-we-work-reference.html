@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How we work</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#06403f;color:#eef2ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+section{min-height:100vh;display:flex;align-items:center;padding:4vh 0;background:radial-gradient(circle at 85% 70%,#12948a66,transparent 55%),#06403f}
+.wrap{width:min(1180px,90%);margin:auto}
+.top{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;margin-bottom:4vh}
+.top .label{color:#12e6c8;font-size:13px;font-weight:700;letter-spacing:.2em;margin-bottom:14px}
+h2{font-size:clamp(28px,min(3.4vw,6vh),46px);line-height:1.18}.top>p{color:#d3eeea;line-height:1.75;font-size:17px;padding-top:34px}@media(max-width:860px){.top>p{padding-top:0}}
+.body{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+ul{list-style:none;display:grid;gap:min(34px,4vh)}li{display:flex;gap:16px;font-size:clamp(18px,1.6vw,23px);font-weight:600;line-height:1.4;animation:up .6s var(--d) both}
+li i{flex:none;width:32px;height:32px;border:2px solid #12e6c8;border-radius:6px;color:#12e6c8;font-style:normal;font-size:18px;display:grid;place-items:center;margin-top:8px}
+li small{display:block;font-size:13px;letter-spacing:.15em;color:#7ff5e3;margin-bottom:4px}
+.art{position:relative;aspect-ratio:1.3;width:min(100%,74vh);justify-self:end}@media(max-width:860px){.art{width:100%}}
+.cut{position:absolute;overflow:hidden;border:1px solid #12e6c844}
+.cut img{position:absolute;object-fit:cover;object-position:50% 45%;max-width:none}
+.back{left:18%;top:0;width:82%;height:74%}.back img{left:-21.95%;top:0;width:121.95%;height:135.14%}
+.front{left:0;top:18%;width:84%;height:82%;box-shadow:0 0 0 8px #06403f}.front img{left:0;top:-21.95%;width:119.05%;height:121.95%}
+.back img{filter:brightness(.55)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:860px){.top,.body{grid-template-columns:1fr;gap:28px}.top{margin-bottom:36px}}
+@media(prefers-reduced-motion:reduce){li{animation:none}}
+</style></head><body><section><div class="wrap">
+<div class="top"><div><p class="label">HOW WE WORK</p><h2>From Workflow Audit to Safe, Production-Ready Automation</h2></div>
+<p>We start with the work your team actually does today, identify where automation creates the most value, design the system and guardrails, then test it against real-world conditions before expanding it.</p></div>
+<div class="body"><ul><li style="--d:0.0s"><i>✓</i><div><small>STAGE 01</small>Map Workflows, Systems &amp; Automation Fit</div></li><li style="--d:0.12s"><i>✓</i><div><small>STAGE 02</small>Architect Automations, Agents &amp; Guardrails</div></li><li style="--d:0.24s"><i>✓</i><div><small>STAGE 03</small>Build, Integrate &amp; Stress-Test</div></li><li style="--d:0.36s"><i>✓</i><div><small>STAGE 04</small>Launch Safely, Monitor &amp; Expand</div></li></ul><div class="art"><div class="cut back"><img src="ai-hand.jpg" alt=""></div><div class="cut front"><img src="ai-hand.jpg" alt="Robot hand touching a glowing AI interface"></div></div></div>
+</div></section></body></html>

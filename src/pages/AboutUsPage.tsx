@@ -954,50 +954,64 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================
           09 - FINAL CTA
           ========================================================= */}
-      <section className="relative overflow-hidden bg-[#112c29] py-16 text-white lg:py-20">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
-        <div className="pointer-events-none absolute -left-32 -bottom-32 h-96 w-96 rounded-full bg-[#18534f]/30 blur-3xl" />
+      <section className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#303635] py-20 text-white lg:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-72 -left-60 -z-10 h-[700px] w-[700px] rounded-full border-[70px] border-white/5 before:absolute before:inset-10 before:rounded-full before:border before:border-white/10" />
 
-        <div className="relative mx-auto max-w-[1720px] px-6 lg:px-[5.7vw] text-center">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-400">
+        <div className="mx-auto grid w-full max-w-[1720px] grid-cols-1 items-start gap-12 px-6 lg:grid-cols-[1fr_0.85fr] lg:gap-24 lg:px-[5.7vw]">
+          <div className="lg:pt-4">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7ed9cb]">
               READY TO START?
             </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold text-white md:text-4xl leading-tight">
-              Partner with an <span className="text-[#7FD6CB]">accountable team</span>
+            <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-white md:text-4xl">
+              Partner with an <span className="text-[#7ed9cb]">accountable team</span>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-zinc-300">
+            <p className="mt-4 max-w-[520px] text-base leading-relaxed text-white/75">
               Reach out to discuss your technical challenges or operational ambitions directly with our senior team.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <button
-                onClick={onBookCall}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-[#006969] hover:shadow-xl"
-              >
-                Start a Conversation
-                <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-              </button>
-              <button
-                onClick={() => onNavigate('careers')}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-emerald-400 hover:bg-white/10"
-              >
-                View Open Roles
-              </button>
-            </div>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-6 border-t border-white/10 pt-6">
+            <div className="mt-10 space-y-3 border-t border-[#c9b99e] pt-6">
               {[
                 'No long-term lock-in',
                 '100% IP & code ownership',
                 'Senior team throughout',
               ].map((item) => (
-                <div key={item} className="flex items-center gap-2 text-xs text-zinc-300">
-                  <Icon name="check-circle" className="h-4 w-4 text-emerald-400" />
+                <div key={item} className="flex items-center gap-2 text-sm text-white/80">
+                  <Icon name="check-circle" className="h-4 w-4 text-[#7ed9cb]" />
                   <span>{item}</span>
                 </div>
               ))}
             </div>
           </div>
+
+          <form className="min-w-0 scroll-mt-28 rounded-[10px] border border-[#e2cfb1] bg-[#FAF7F2] p-6 shadow-[0_16px_40px_-20px_#61482530] md:p-8" onSubmit={(e) => { e.preventDefault(); onBookCall(); }}>
+            <p className="text-xs font-semibold tracking-widest text-[#096D65]">LET&apos;S FIND YOUR NEXT MOVE</p>
+            <h3 className="mt-3 font-heading text-2xl font-semibold tracking-[-0.02em] text-[#232626]">Book a Strategy and Audit Call</h3>
+            <p className="mt-3 text-sm text-[#5D6765]">A focused conversation. No obligation.</p>
+
+            <div className="mt-7 grid gap-4">
+              <label className="block text-sm font-medium text-[#232626]">
+                Your name
+                <input type="text" name="name" placeholder="Alex Morgan" className="mt-2 w-full rounded-[5px] border border-[#dfd3be] bg-white px-4 py-3 text-sm text-[#232626] outline-none transition-[border-color,box-shadow] placeholder:text-[#a5a09a] focus:border-[#096D65] focus:ring-2 focus:ring-[#096D65]/10" />
+              </label>
+              <label className="block text-sm font-medium text-[#232626]">
+                Work email
+                <input type="email" name="email" placeholder="alex@company.com" className="mt-2 w-full rounded-[5px] border border-[#dfd3be] bg-white px-4 py-3 text-sm text-[#232626] outline-none transition-[border-color,box-shadow] placeholder:text-[#a5a09a] focus:border-[#096D65] focus:ring-2 focus:ring-[#096D65]/10" />
+              </label>
+              <label className="block text-sm font-medium text-[#232626]">
+                Your biggest priority
+                <select name="priority" className="mt-2 w-full rounded-[5px] border border-[#dfd3be] bg-white px-4 py-3 text-sm text-[#232626] outline-none transition-[border-color,box-shadow] focus:border-[#096D65] focus:ring-2 focus:ring-[#096D65]/10">
+                  <option>Technology & engineering</option>
+                  <option>AI automation</option>
+                  <option>Digital growth</option>
+                  <option>Strategy & consulting</option>
+                  <option>Not sure yet</option>
+                </select>
+              </label>
+              <button type="submit" className="mt-1 inline-flex min-h-12 w-full items-center justify-center rounded-[8px] bg-[#008080] px-8 py-3 text-[16px] font-medium text-white shadow-[0_10px_24px_rgba(0,128,128,0.2)] transition-[background-color,box-shadow] duration-300 hover:bg-[#006a6a] hover:shadow-[0_14px_30px_rgba(0,128,128,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65] focus-visible:ring-offset-2">
+                Start a Conversation
+              </button>
+            </div>
+          </form>
         </div>
       </section>
     </div>

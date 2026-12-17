@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Automation hero</title><style>*{margin:0;padding:0;box-sizing:border-box}
+body{background:#06121a;color:#eef2ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{position:relative;height:max(100vh,680px);overflow:hidden;background:radial-gradient(circle at 50% 45%,#0f4a63 0,#06121a 68%)}
+nav{position:relative;z-index:4;display:flex;justify-content:space-between;padding:22px 3%;font-size:14px}
+nav b{font-size:18px}nav ul{display:flex;gap:28px;list-style:none;color:#a9b3d6}
+h1{position:absolute;z-index:1;top:12%;left:0;width:100%;text-align:center;text-transform:uppercase;line-height:.95;font-family:"Arial Black",Inter,system-ui,sans-serif;font-weight:900}
+h1 b{display:block;font-size:10.5vw;letter-spacing:-.02em}
+h1 span{display:block;font-size:3vw;color:#12e6c8;margin-bottom:14px}
+.bot{position:absolute;z-index:2;bottom:0;left:50%;transform:translateX(-50%);height:75%;
+ -webkit-mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.intro{position:absolute;z-index:3;left:3%;bottom:44px;width:min(330px,27%);line-height:1.65;color:#c5cdec;font-size:15px}
+.intro strong{display:block;color:#fff;font-size:20px;line-height:1.35;margin-bottom:8px}
+.side{position:absolute;z-index:3;right:3%;bottom:40px;width:280px;display:grid;gap:12px;justify-items:end}
+.card{width:100%;background:#ffffff12;border:1px solid #ffffff2b;border-radius:14px;padding:13px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.head{display:flex;justify-content:space-between;font-size:12px;color:#d5dcf5}
+.live{color:#38c6ff}.live:before{content:"● ";animation:blink 1.2s infinite}
+.num{font-size:24px;font-weight:700;margin:4px 0}.num small{font-size:11px;color:#a9b3d6;font-weight:400;margin-left:8px}
+svg{width:100%;height:48px;display:block}
+.step{display:flex;align-items:center;gap:10px;font-size:12px;padding:4px 0;color:#8d97bd}
+.step i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor}
+.step.on{color:#fff}.step.on i{background:#38c6ff;border-color:#38c6ff;box-shadow:0 0 10px #38c6ff}
+.bar{height:4px;background:#ffffff1a;margin-top:6px}.bar div{height:100%;width:0;background:#12e6c8;transition:width .5s}
+.cta{margin-top:6px;font:700 14px system-ui;padding:15px 30px;border:0;border-radius:8px;background:#12e6c8;color:#06121a;cursor:pointer;text-transform:uppercase}
+@keyframes blink{50%{opacity:.2}}
+@media(max-width:980px){.hero{height:auto;display:flex;flex-direction:column;align-items:center}nav{width:100%}nav ul{display:none}
+h1{position:relative;top:0;margin-top:20px}h1 b{font-size:13vw}h1 span{font-size:8vw}
+.bot{position:relative;left:auto;transform:none;height:auto;width:min(92%,460px);margin-top:-6vw}
+.intro{position:relative;left:auto;bottom:0;width:90%;margin:10px 0 20px}
+.side{position:relative;right:auto;bottom:0;width:90%;margin-bottom:36px;justify-items:stretch}}.hero{height:max(100vh,720px)}
+h1 small{display:block;font:700 13px system-ui;letter-spacing:.2em;color:#5ee7ff;margin-bottom:16px}
+h1 b{font-size:8.6vw}
+h1{position:static;text-transform:none}
+h1 small,h1 b{position:absolute;z-index:1;left:0;width:100%;text-align:center;text-transform:uppercase}
+h1 small{top:88px}h1 b{top:126px}
+h1 .rest{position:absolute;z-index:3;left:3%;bottom:262px;width:min(370px,29%);font:800 30px/1.18 system-ui;text-align:left}
+.bot{bottom:104px;height:69%}
+.intro{bottom:150px;width:min(350px,28%)}
+.side{bottom:124px;width:300px;gap:10px}
+.ghost{width:100%;font:600 13px system-ui;padding:12px;border-radius:8px;border:1px solid #ffffff40;background:#ffffff0d;color:#fff;cursor:pointer}
+.cta{width:100%;margin-top:2px;padding:14px}
+.stats{position:absolute;z-index:3;left:3%;right:3%;bottom:18px;display:grid;grid-template-columns:repeat(3,1fr);background:#ffffff0f;border:1px solid #ffffff24;border-radius:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.stats div{padding:14px;text-align:center}.stats div+div{border-left:1px solid #ffffff24}
+.stats strong{display:block;font-size:28px;color:#12e6c8}.stats span{font-size:13px;color:#c5cdec}
+@media(max-width:980px){.hero{height:auto}
+h1{display:contents}
+h1 small,h1 b{position:relative;top:0;width:100%}h1 small{margin:16px 16px 10px;width:auto;font-size:11px}h1 b{font-size:15vw}
+.bot{bottom:0;height:auto}
+h1 .rest{position:relative;left:auto;bottom:0;width:90%;font-size:26px;order:1}
+.intro{order:2;bottom:0;width:90%}.side{order:3;bottom:0;width:90%;margin-bottom:20px}
+nav{order:-2}h1 small,h1 b,.bot{order:0}
+.stats{order:4;position:relative;left:auto;right:auto;bottom:0;width:90%;grid-template-columns:1fr;margin-bottom:28px}.stats div+div{border-left:0;border-top:1px solid #ffffff24}}@media(min-width:981px){.hero{height:max(100vh,800px)}
+h1 b{font-size:7.3vw}
+h1 .rest{font-size:clamp(30px,2.9vw,46px);width:min(460px,32%);bottom:296px}
+.intro{font-size:17px;width:min(430px,31%);bottom:160px}
+.side{width:clamp(300px,26vw,400px);bottom:132px;gap:14px}
+.card{padding:18px 20px;border-radius:18px}
+.head{font-size:14px}.num{font-size:30px}.num small{font-size:12px}svg{height:62px}
+.step{font-size:14px;padding:5px 0}
+.cta{font-size:15px;padding:16px}.ghost{font-size:14px;padding:13px}}
+</style><style>@media(min-width:981px) and (max-width:1150px){h1 b{font-size:6.2vw}}</style><style>.crumb{position:relative;z-index:4;padding:0 3%;font-size:13px;color:#8fb3c4}.crumb b{color:#12e6c8;font-weight:600}@media(min-width:981px){h1 small{top:104px}h1 b{top:140px}.bot{bottom:-150px;height:calc(100% - 40px)}}@media(min-width:981px) and (max-width:1150px){.bot{bottom:-60px;height:calc(100% - 140px)}}@media(max-width:980px){.crumb{margin-top:-4px;order:-1;width:100%}}</style><style id="fit">@media(min-width:981px){
+.hero{height:100vh;height:100dvh;min-height:600px}
+nav{padding:2.4vh 3% 1.2vh}
+h1 small{top:12.5vh;margin:0}
+h1 b{top:16.5vh;font-size:min(7.2vw,15vh);line-height:1}
+.bot{left:50%;bottom:0;height:calc(100% - 23vh);width:auto;max-width:none}
+h1 .rest{font-size:clamp(24px,min(2.8vw,5vh),46px);width:30%;bottom:calc(19vh + 92px)}
+.intro{bottom:17vh;width:28%;font-size:clamp(13px,2vh,17px);line-height:1.55;margin:0}
+.side{width:clamp(260px,26vw,370px);bottom:14.5vh;gap:1.2vh}
+.card{padding:1.5vh 16px;border-radius:14px}
+.head{font-size:12px}.num{font-size:clamp(20px,3.6vh,30px);margin:.4vh 0}svg{height:6vh}
+.step{font-size:12px;padding:.35vh 0}.bar{margin-top:.6vh}
+.cta{font-size:13px;padding:1.5vh;margin:0}.ghost{font-size:12px;padding:1.3vh}
+.stats{bottom:2vh}.stats div{padding:1.2vh}.stats strong{font-size:clamp(20px,3.6vh,30px)}.stats span{font-size:12px}
+}</style></head><body>
+<section class="hero">
+<nav><b>YourBrand</b><ul><li style="color:#12e6c8">Services</li><li>Industries</li><li>Blog</li><li>Contact</li></ul></nav>
+<p class="crumb">Home / Services / <b>AI Automation</b></p><h1><small>AI Automation &amp; Intelligent Solutions</small> <b>Automate</b> <span class="rest">Manual Operations Through Practical AI Engineering</span></h1>
+<img class="bot" alt="Armoured robot with orange lights" src="hero-robot-teal.png">
+<p class="intro">Replace repetitive approvals and manual data entry with automated workflows that run smoothly across your existing tools.</p>
+<div class="side"><div class="card">
+   <div class="head"><span>Documents processed</span><span class="live">Demo data</span></div>
+   <div class="num"><span id="val">240</span><small>per hour</small></div>
+   <svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path id="area" fill="#12e6c833"/><path id="line" fill="none" stroke="#12e6c8" stroke-width="2"/></svg>
+  </div>
+  <div class="card">
+   <div class="head"><span>Invoice approval flow</span><span class="live">Running</span></div>
+   <div class="step"><i></i>Receive the document</div>
+   <div class="step"><i></i>Extract the data</div>
+   <div class="step"><i></i>Send for approval</div>
+   <div class="step"><i></i>Update your tools</div>
+   <div class="bar"><div id="prog"></div></div>
+  </div>
+ <button class="cta">Start a Conversation</button><button class="ghost">See Where Manual Work Slows Teams Down</button></div>
+<div class="stats"><div><strong>99.2%</strong><span>Data Extraction Accuracy</span></div><div><strong>&lt;15s</strong><span>Avg Lead Response Time</span></div><div><strong>420+ hrs</strong><span>Monthly Manual Labor Saved</span></div></div>
+</section><script>
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const data=Array.from({length:30},()=>30+Math.random()*30);
+function chart(){
+  data.shift();data.push(20+Math.random()*50);
+  const p=data.map((v,i)=>`${i?'L':'M'}${(i*300/29).toFixed(1)} ${(80-v).toFixed(1)}`).join('');
+  document.getElementById('line').setAttribute('d',p);
+  document.getElementById('area').setAttribute('d',p+'L300 80L0 80Z');
+  document.getElementById('val').textContent=Math.round(data[29]*5);
+}
+const steps=document.querySelectorAll('.step');let s=0;
+function flow(){
+  steps.forEach((e,i)=>e.classList.toggle('on',i<=s));
+  document.getElementById('prog').style.width=(s+1)*25+'%';
+  s=(s+1)%steps.length;
+}
+chart();flow();
+if(!still){setInterval(chart,900);setInterval(flow,1300)}
+</script></body></html>

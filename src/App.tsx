@@ -14,7 +14,7 @@ import { CookieBanner } from './components/CookieBanner';
 
 import { ClientLogos } from './components/ClientLogos';
 
-import { blogPosts } from './data/content';
+import { blogPosts, caseStudies } from './data/content';
 
 
 
@@ -1740,7 +1740,7 @@ export function App() {
 
   return (
 
-    <div className="min-h-screen overflow-x-hidden bg-ivory font-sans text-ink selection:bg-[#c6dfd2]">
+    <div className="min-h-screen overflow-x-clip bg-ivory font-sans text-ink selection:bg-[#c6dfd2]">
 
       {/* Toast Notification */}
 
@@ -1772,7 +1772,8 @@ export function App() {
 
         onNavigate={handleNavigate}
 
-        onBookCall={handleBookCall}
+        onBookCall={currentPage === 'what-we-do-overview' ? () => scrollTo('services-contact') : handleBookCall}
+
 
       />
 
@@ -1780,7 +1781,7 @@ export function App() {
 
       {/* Main View Router */}
 
-      <main className={currentPage === 'home' || currentPage === 'ai-automation' || currentPage === 'about-us' || currentPage === 'contact' ? '' : 'pt-[84px]'}>
+      <main className={currentPage === 'home' || currentPage === 'ai-automation' || currentPage === 'about-us' || currentPage === 'contact' || currentPage === 'what-we-do-overview' ? '' : 'pt-[84px]'}>
 
         {currentPage === 'home' && (
 
@@ -2455,41 +2456,37 @@ export function App() {
                 <div className="max-w-2xl">
                   <Eyebrow>INSIGHTS &amp; IDEAS</Eyebrow>
                   <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
-                    Ideas to help your business move forward.
+                    Practical thinking for teams building and growing.
                   </h2>
                 </div>
 
-                <div className="mt-10 rounded-[14px] bg-white p-3 shadow-[0_12px_36px_rgba(35,38,38,0.07)] sm:mt-12 sm:p-5 lg:mt-14">
-                  <div className="grid gap-9 md:grid-cols-2 md:gap-8 lg:gap-10">
-                    {blogPosts.slice(0, 2).map((post, index) => {
+                <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8 lg:mt-14 lg:gap-10">
+                  {blogPosts.slice(0, 2).map((post, index) => {
                     const imageByCategory = {
                       'AI & Automation': publicAsset('/images/capability-ai.jpg'),
                       'Tech & Engineering': publicAsset('/images/capability-engineering.jpg'),
                       'Digital Growth': publicAsset('/images/capability-growth.jpg'),
                       'Strategy & Consulting': publicAsset('/images/capability-strategy.jpg'),
-                    };
+                    } as const;
                     const image =
                       index === 1
                         ? publicAsset('/images/insight-server-operations.png')
                         : imageByCategory[post.category];
 
                     return (
-                      <article key={post.id} className="group min-w-0">
+                      <article key={post.id} className="group min-w-0 rounded-[14px] bg-white p-4 shadow-[0_12px_36px_rgba(35,38,38,0.07)] sm:p-5">
                         <div className="aspect-[2.15/1] overflow-hidden rounded-[8px] bg-[#e8e6e1]">
                           <img
                             src={image}
-                            alt={
-                              index === 1
-                                ? 'Two IT professionals reviewing a laptop in a server room'
-                                : 'Abstract artificial intelligence network illustration'
-                            }
+                            alt={index === 1 ? 'Two IT professionals reviewing a laptop in a server room' : post.title}
                             loading="lazy"
                             decoding="async"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
                           />
                         </div>
                         <div className="px-1 pb-3 pt-7 sm:px-2 sm:pt-8">
-                          <h3 className="font-heading text-[25px] font-semibold leading-[1.32] tracking-[-0.5px] text-[#39382f] sm:text-[28px]">
+                          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{post.category}</p>
+                          <h3 className="mt-3 font-heading text-[25px] font-semibold leading-[1.32] tracking-[-0.5px] text-[#39382f] sm:text-[28px]">
                             {post.title}
                           </h3>
                           <p className="mt-3 line-clamp-2 max-w-[560px] text-[15px] leading-7 text-muted">
@@ -2508,7 +2505,6 @@ export function App() {
                       </article>
                     );
                   })}
-                  </div>
                 </div>
               </div>
             </section>
@@ -2868,7 +2864,7 @@ export function App() {
 
         {currentPage === 'what-we-do-overview' && (
 
-          <WhatWeDoOverview onNavigate={handleNavigate} onBookCall={handleBookCall} />
+          <WhatWeDoOverview onNavigate={handleNavigate} onBookCall={() => scrollTo('services-contact')} />
 
         )}
 
@@ -2993,6 +2989,8 @@ export function App() {
         onNavigate={handleNavigate}
 
         onOpenCookieBanner={() => setCookieBannerOpen(true)}
+
+
 
       />
 

@@ -116,12 +116,15 @@ export function WhatWeDoOverview({ onNavigate, onBookCall }: OverviewPageProps) 
 function Hero({ onBookCall }: { onBookCall: () => void }) {
   return (
     <section className="relative isolate overflow-hidden bg-[#060B0A] text-white lg:min-h-[640px] lg:flex lg:items-center">
-      <div className="relative h-[280px] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[56%]">
+      <div className="relative h-[280px] w-full overflow-hidden bg-[#063634] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[56%]">
         <img
-          src={`${import.meta.env.BASE_URL}images/business-strategy-corporation-enterprise-startup-concept.jpg`}
-          alt="Business strategy and technology planning session"
-          className="h-full w-full object-cover object-center"
+          src={`${import.meta.env.BASE_URL}images/web-design-development.jpg`}
+          alt="Web design and development workspace"
+          className="h-full w-full object-cover object-center grayscale"
+          style={{ transform: 'scale(0.92)', transformOrigin: 'center center' }}
         />
+        <div aria-hidden="true" className="absolute inset-0 bg-[#0B8F83]/55 mix-blend-multiply" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[#0B9E8E]/20" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#060B0A]/45 via-transparent to-transparent lg:hidden" />
       </div>
 

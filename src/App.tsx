@@ -14,7 +14,8 @@ import { CookieBanner } from './components/CookieBanner';
 
 import { ClientLogos } from './components/ClientLogos';
 
-import { blogPosts, caseStudies } from './data/content';
+import { caseStudies } from './data/content';
+import { getAllPosts } from './data/blogPosts';
 
 
 
@@ -1726,12 +1727,65 @@ export function App() {
 
 
 
-  const handleNavigate = (page: PageId) => {
+  const [blogSlug, setBlogSlug] = useState<string | null>(() => {
+    const m = window.location.pathname.match(/^\/blog\/([^/]+)\/?$/);
+    return m ? decodeURIComponent(m[1]) : null;
+  });
 
+  useEffect(() => {
+    const sync = () => {
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      const m = path.match(/^\/blog\/([^/]+)$/);
+      if (m) { setCurrentPage('blog'); setBlogSlug(decodeURIComponent(m[1])); return; }
+      if (path === '/blog') { setCurrentPage('blog'); setBlogSlug(null); return; }
+      const map: Record<string, PageId> = {
+        '/': 'home',
+        '/what-we-do': 'what-we-do-overview',
+        '/business-growth-consulting': 'business-growth-consulting',
+        '/tech-engineering': 'tech-engineering',
+        '/ai-automation': 'ai-automation',
+        '/digital-growth': 'digital-growth',
+        '/solutions': 'solutions',
+        '/case-studies': 'case-studies',
+        '/about-us': 'about-us',
+        '/careers': 'careers',
+        '/partners': 'partners',
+        '/contact': 'contact',
+        '/terms': 'terms',
+        '/privacy': 'privacy',
+      };
+      const page = map[path] || 'home';
+      setCurrentPage(page);
+      setBlogSlug(null);
+    };
+    sync();
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+
+  const handleNavigate = (page: PageId, slug?: string) => {
     setCurrentPage(page);
-
+    setBlogSlug(page === 'blog' ? (slug ?? null) : null);
+    const pathMap: Record<PageId, string> = {
+      home: '/',
+      'what-we-do-overview': '/what-we-do',
+      'business-growth-consulting': '/business-growth-consulting',
+      'tech-engineering': '/tech-engineering',
+      'ai-automation': '/ai-automation',
+      'digital-growth': '/digital-growth',
+      solutions: '/solutions',
+      blog: slug ? `/blog/${slug}` : '/blog',
+      'case-studies': '/case-studies',
+      'about-us': '/about-us',
+      careers: '/careers',
+      partners: '/partners',
+      contact: '/contact',
+      terms: '/terms',
+      privacy: '/privacy',
+    };
+    const next = pathMap[page] || '/';
+    if (window.location.pathname !== next) window.history.pushState({}, '', next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-
   };
 
 
@@ -2461,50 +2515,35 @@ export function App() {
                 </div>
 
                 <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8 lg:mt-14 lg:gap-10">
-                  {blogPosts.slice(0, 2).map((post, index) => {
-                    const imageByCategory = {
-                      'AI & Automation': publicAsset('/images/capability-ai.jpg'),
-                      'Tech & Engineering': publicAsset('/images/capability-engineering.jpg'),
-                      'Digital Growth': publicAsset('/images/capability-growth.jpg'),
-                      'Strategy & Consulting': publicAsset('/images/capability-strategy.jpg'),
-                    } as const;
-                    const image =
-                      index === 1
-                        ? publicAsset('/images/insight-server-operations.png')
-                        : imageByCategory[post.category];
-
-                    return (
-                      <article key={post.id} className="group min-w-0 rounded-[14px] bg-white p-4 shadow-[0_12px_36px_rgba(35,38,38,0.07)] sm:p-5">
+                  {getAllPosts().slice(0, 2).map((post) => (
+                    <article key={post.slug} className="group min-w-0 rounded-[14px] bg-white p-4 shadow-[0_12px_36px_rgba(35,38,38,0.07)] sm:p-5">
+                      <button onClick={() => handleNavigate('blog', post.slug)} className="block w-full text-left" aria-label={`Read: ${post.title}`}>
                         <div className="aspect-[2.15/1] overflow-hidden rounded-[8px] bg-[#e8e6e1]">
                           <img
-                            src={image}
-                            alt={index === 1 ? 'Two IT professionals reviewing a laptop in a server room' : post.title}
+                            src={publicAsset(post.image)}
+                            alt={post.imageAlt}
                             loading="lazy"
                             decoding="async"
+                            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; (e.currentTarget.nextElementSibling as HTMLElement | null)?.classList.remove('hidden'); }}
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
                           />
+                          <div className="hidden h-full w-full items-center justify-center bg-gradient-to-br from-[#173b38] to-[#008080] p-6 text-center text-sm font-semibold text-white">{post.category}</div>
                         </div>
                         <div className="px-1 pb-3 pt-7 sm:px-2 sm:pt-8">
                           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{post.category}</p>
                           <h3 className="mt-3 font-heading text-[25px] font-semibold leading-[1.32] tracking-[-0.5px] text-[#39382f] sm:text-[28px]">
                             {post.title}
                           </h3>
-                          <p className="mt-3 line-clamp-2 max-w-[560px] text-[15px] leading-7 text-muted">
-                            {post.excerpt}
-                          </p>
-                          <p className="mt-2 text-sm text-[#9a9a94]">{post.date}</p>
-                          <button
-                            type="button"
-                            onClick={() => handleNavigate('blog')}
-                            className={`mt-3 inline-flex w-fit items-center gap-2 text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-[#006969] ${focus}`}
-                          >
+                          <p className="mt-3 line-clamp-2 max-w-[560px] text-[15px] leading-7 text-muted">{post.excerpt}</p>
+                          <p className="mt-2 text-sm text-[#9a9a94]">{new Date(post.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                          <span className={`mt-3 inline-flex w-fit items-center gap-2 text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors group-hover:text-[#006969] ${focus}`}>
                             Read more
                             <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                          </button>
+                          </span>
                         </div>
-                      </article>
-                    );
-                  })}
+                      </button>
+                    </article>
+                  ))}
                 </div>
               </div>
             </section>
@@ -2916,7 +2955,7 @@ export function App() {
 
         {currentPage === 'blog' && (
 
-          <BlogPage onNavigate={handleNavigate} onBookCall={handleBookCall} />
+          <BlogPage slug={blogSlug} onNavigate={handleNavigate} onBookCall={handleBookCall} />
 
         )}
 

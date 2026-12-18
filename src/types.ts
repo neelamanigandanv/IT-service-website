@@ -42,17 +42,39 @@ export interface ServicePillar {
   kpis: { stat: string; label: string }[];
 }
 
-export interface BlogPost {
+export type BlogCategory =
+  | 'Business Growth & Consulting'
+  | 'Tech & Engineering'
+  | 'AI Automation & Intelligent Solutions'
+  | 'Digital Growth & Experience';
+
+export type BlockType =
+  | { type: 'p'; text: string }
+  | { type: 'ul'; items: string[] }
+  | { type: 'ol'; items: string[] }
+  | { type: 'table'; headers: string[]; rows: string[][] };
+
+export interface PostSection {
   id: string;
+  heading: string;
+  blocks: BlockType[];
+}
+
+export interface BlogPost {
+  slug: string;
   title: string;
-  category: 'AI & Automation' | 'Tech & Engineering' | 'Digital Growth' | 'Strategy & Consulting';
-  readTime: string;
-  date: string;
-  author: { name: string; role: string; avatar: string };
   excerpt: string;
-  content: string[];
-  takeaways: string[];
+  metaDescription: string;
+  category: BlogCategory;
+  readTime: string;
+  date: string; // ISO date
   image: string;
+  imageAlt: string;
+  author: { name: string; bio: string };
+  intro: string;
+  sections: PostSection[];
+  takeaways: string[];
+  cta: { text: string; button: string };
 }
 
 export interface CaseStudy {

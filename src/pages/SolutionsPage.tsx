@@ -1,7 +1,7 @@
 ﻿import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
-import { blogPosts } from '../data/content';
+import { getAllPosts, formatPostDate } from '../data/blogPosts';
 import {
   solutionTracks,
   solutionsHero,
@@ -565,74 +565,42 @@ function InsightsSection({ onNavigate }: { onNavigate: (page: PageId) => void })
     <section className="bg-[#EEECE7] py-16 lg:py-20" aria-labelledby="solutions-insights-heading">
       <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
         <div className="max-w-[760px]">
-          <p
-            className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F7B73]"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
+          <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F7B73]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             <span className="inline-block h-[3px] w-5 rounded-full bg-[#0F7B73]" />
             Insights &amp; Ideas
           </p>
-          <h2
-            id="solutions-insights-heading"
-            className="mt-4 text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#12332F] md:text-[44px]"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
+          <h2 id="solutions-insights-heading" className="mt-4 text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#12332F] md:text-[44px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             Ideas to help your business move forward.
           </h2>
         </div>
-
         <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8 lg:mt-14 lg:gap-10">
-          {blogPosts.slice(0, 2).map((post, index) => {
-            const imageByCategory = {
-              'AI & Automation': `${import.meta.env.BASE_URL}images/capability-ai.jpg`,
-              'Tech & Engineering': `${import.meta.env.BASE_URL}images/capability-engineering.jpg`,
-              'Digital Growth': `${import.meta.env.BASE_URL}images/capability-growth.jpg`,
-              'Strategy & Consulting': `${import.meta.env.BASE_URL}images/capability-strategy.jpg`,
-            } as const;
-            const image =
-              index === 1
-                ? `${import.meta.env.BASE_URL}images/insight-server-operations.png`
-                : imageByCategory[post.category];
-
-            return (
-              <article key={post.id} className="group min-w-0 overflow-hidden rounded-[14px] border border-[#E6E5E1] bg-white p-4 shadow-[0_10px_28px_rgba(35,38,38,0.06)] sm:p-5">
-                <div className="aspect-[2.15/1] overflow-hidden rounded-[8px] bg-[#E8E6E1]">
-                  <img
-                    src={image}
-                    alt={
-                      index === 1
-                        ? 'Two IT professionals reviewing a laptop in a server room'
-                        : 'Abstract artificial intelligence network illustration'
-                    }
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
-                  />
-                </div>
-                <div className="px-1 pb-2 pt-7 sm:pt-8">
-                  <h3
-                    className="font-heading text-[25px] font-semibold leading-[1.32] tracking-[-0.5px] text-[#39382F] sm:text-[28px]"
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                  >
-                    {post.title}
-                  </h3>
-                  <p className="mt-3 line-clamp-2 max-w-[560px] text-[15px] leading-7 text-[#5F6F6C]" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    {post.excerpt}
-                  </p>
-                  <p className="mt-2 text-sm text-[#9A9A94]" style={{ fontFamily: 'Inter, sans-serif' }}>{post.date}</p>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('blog')}
-                    className="mt-3 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#0F7B73] underline decoration-[#0F7B73]/40 underline-offset-4 transition-colors hover:text-[#0B615B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2"
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                  >
-                    Read more
-                    <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                  </button>
-                </div>
-              </article>
-            );
-          })}
+          {getAllPosts().slice(0, 2).map((post) => (
+            <article key={post.slug} className="group min-w-0 overflow-hidden rounded-[14px] border border-[#E6E5E1] bg-white p-4 shadow-[0_10px_28px_rgba(35,38,38,0.06)] sm:p-5">
+              <div className="aspect-[2.15/1] overflow-hidden rounded-[8px] bg-[#E8E6E1]">
+                <img
+                  src={post.image}
+                  alt={post.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; (e.currentTarget.nextElementSibling as HTMLElement | null)?.classList.remove('hidden'); }}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
+                />
+                <div className="hidden h-full w-full items-center justify-center bg-gradient-to-br from-[#173b38] to-[#008080] p-6 text-center text-sm font-semibold text-white">{post.category}</div>
+              </div>
+              <div className="px-1 pb-2 pt-7 sm:pt-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0F7B73]">{post.category}</p>
+                <h3 className="mt-2 font-heading text-[25px] font-semibold leading-[1.32] tracking-[-0.5px] text-[#39382F] sm:text-[28px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  {post.title}
+                </h3>
+                <p className="mt-3 line-clamp-2 max-w-[560px] text-[15px] leading-7 text-[#5F6F6C]" style={{ fontFamily: 'Inter, sans-serif' }}>{post.excerpt}</p>
+                <p className="mt-2 text-sm text-[#9A9A94]" style={{ fontFamily: 'Inter, sans-serif' }}>{formatPostDate(post.date)}</p>
+                <button type="button" onClick={() => onNavigate('blog')} className="mt-3 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#0F7B73] underline decoration-[#0F7B73]/40 underline-offset-4 transition-colors hover:text-[#0B615B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  Read more
+                  <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

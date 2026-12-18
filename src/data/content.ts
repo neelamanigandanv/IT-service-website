@@ -1,111 +1,4 @@
-import { ServicePillar, BlogPost, CaseStudy, CareerRole, PartnerTier } from '../types';
-import agenticAiImage from '../assets/blog/agentic-ai.svg';
-import platformMigrationImage from '../assets/blog/platform-migration.svg';
-import b2bAttributionImage from '../assets/blog/b2b-attribution.svg';
-import strategicDebtImage from '../assets/blog/strategic-debt.svg';
-
-export const blogPosts: BlogPost[] = [
-  {
-    id: 'agentic-ai-operations',
-    title: 'The Shift from Passive AI to Autonomous Agentic Workflows in B2B',
-    category: 'AI & Automation',
-    readTime: '6 min read',
-    date: 'March 14, 2026',
-    image: agenticAiImage,
-    author: {
-      name: 'Dr. Aris Thorne',
-      role: 'Head of Applied AI, Nexora',
-      avatar: 'AT',
-    },
-    excerpt:
-      'Why chat interfaces are only a transition phase, and how autonomous multi-agent workflows coordinate routine work across business systems. Learn how teams retain human oversight for important decisions while reducing repetitive back-office tasks.',
-    takeaways: [
-      'Chatbots inform humans; agentic workflows take verified actions across enterprise APIs.',
-      'Human-in-the-loop validation triggers only when anomaly confidence drops below 97%.',
-      'Real ROI comes from multi-step tool execution, not raw text generation.',
-    ],
-    content: [
-      'For the past three years, corporate AI initiatives have been dominated by conversational assistants. While helpful for drafting emails, chatbots fundamentally rely on human initiative to copy, paste, and enact changes.',
-      'The true productivity inflection point occurs when AI agents are granted structured tool access: executing queries, reconciling discrepancies between ERP and warehouse manifests, and sending verified updates autonomously.',
-      'Nexora’s approach implements strict guardrails: sandboxed execution environments, idempotency checks on every state change, and immediate human escalations when confidence falls below rigorous thresholds.',
-    ],
-  },
-  {
-    id: 'modern-b2b-architecture',
-    title: 'Zero-Downtime Platform Migration: An Engineering Blueprint for Scale',
-    category: 'Tech & Engineering',
-    readTime: '8 min read',
-    date: 'February 28, 2026',
-    image: platformMigrationImage,
-    author: {
-      name: 'Marcus Vance',
-      role: 'Principal Systems Architect',
-      avatar: 'MV',
-    },
-    excerpt:
-      'How we decoupled a monolithic core handling $400M in annual transactional volume into resilient, event-driven microservices.',
-    takeaways: [
-      'Strangler Fig patterns prevent the catastrophic "big-bang" rewrite trap.',
-      'Dual-writing data layers verify parity before flipping production read traffic.',
-      'Edge routing enables granular user cohort rollouts with microsecond latency.',
-    ],
-    content: [
-      'Complete system rewrites are notorious for exceeding budgets and failing launch dates. When handling millions in critical customer transactions, a single hour of disruption can permanently erode buyer trust.',
-      'By implementing the Strangler Fig pattern, we systematically peel away discrete domain services—authentication, checkout, reporting—placing them on cloud-native serverless runtimes.',
-      'Using dual-writing pipelines, we ran old and new databases concurrently for 30 days, algorithmically comparing 100M+ records to guarantee mathematical consistency before making the final DNS cutover.',
-    ],
-  },
-  {
-    id: 'b2b-cro-attribution',
-    title: 'Attribution Beyond Last-Click: Building a Predictable B2B Growth Engine',
-    category: 'Digital Growth',
-    readTime: '5 min read',
-    date: 'February 12, 2026',
-    image: b2bAttributionImage,
-    author: {
-      name: 'Elena Rostova',
-      role: 'VP of Growth & Conversion',
-      avatar: 'ER',
-    },
-    excerpt:
-      'Last-click attribution is misleading your executive team. Here is how modern B2B leaders map complex 6-month buying journeys.',
-    takeaways: [
-      'The modern B2B buying committee averages 7.4 stakeholders across 34 digital touches.',
-      'First-touch builds category recall, mid-funnel content builds internal consensus.',
-      'Syncing CRM deal stages back into paid advertising signals optimizes for revenue, not cheap clicks.',
-    ],
-    content: [
-      'If your marketing team claims LinkedIn Ads are underperforming because deals "close from direct traffic," you are looking at an incomplete map. B2B decision makers rarely click an ad and swipe a credit card on the spot.',
-      'They research, bookmark, share in Slack, attend webinars, and finally return weeks later through direct URL input. Without multi-touch attribution, organizations starve their most profitable top-of-funnel channels.',
-      'We connect server-side event tracking directly to HubSpot deal velocity, allowing ad platforms to bid specifically on prospects likely to progress to proposal stages rather than casual ebook downloaders.',
-    ],
-  },
-  {
-    id: 'strategic-tech-debt',
-    title: 'Strategic Debt vs. Toxic Debt: When to Rewrite and When to Ship',
-    category: 'Strategy & Consulting',
-    readTime: '7 min read',
-    date: 'January 22, 2026',
-    image: strategicDebtImage,
-    author: {
-      name: 'Claire Moreau',
-      role: 'Managing Partner, Strategy',
-      avatar: 'CM',
-    },
-    excerpt:
-      'Technical debt is not inherently evil; unmanaged debt is. How executive teams evaluate build-vs-buy decisions with mathematical rigor.',
-    takeaways: [
-      'Speed-to-market is financial leverage; intentional shortcutting can be rational.',
-      'Debt becomes toxic when velocity drops by more than 30% per quarter.',
-      'A formal 14-day technical audit exposes invisible interest charges on engineering payroll.',
-    ],
-    content: [
-      'In early company stages, taking on technical debt is analogous to taking on venture funding: it buys speed in exchange for future payment obligations. However, failing to refinance that debt leads to paralysis.',
-      'We guide leadership teams through a structured debt triage: isolating core competitive differentiation (which must be custom-built and immaculate) from non-core utilities (which should be commoditized off-the-shelf SaaS).',
-      'The result is a clear capital allocation plan that lets developers ship new features at day-one velocity without risking platform collapse.',
-    ],
-  },
-];
+﻿import { ServicePillar, CaseStudy, CareerRole, PartnerTier } from '../types';
 
 export const servicePillars: ServicePillar[] = [
   {
@@ -229,7 +122,7 @@ export const servicePillars: ServicePillar[] = [
     audience: 'COOs, Head of Operations & Digital Transformation Directors',
     quote: 'We want to eliminate manual operational friction with practical, secure AI agents and end-to-end automation.',
     summary:
-      'Less repetitive work. More room to move. Practical, production-grade AI that connects your human teams, institutional knowledge, and operational toolsâ€”with safe guardrails and measurable ROI.',
+      'Less repetitive work. More room to move. Practical, production-grade AI that connects your human teams, institutional knowledge, and operational toolsÃ¢â‚¬â€with safe guardrails and measurable ROI.',
     icon: 'spark',
     tags: ['AI Agents', 'Document Processing', 'Internal Copilots', 'RAG Knowledge Bases', 'Automated Workflows'],
     services: [
@@ -345,7 +238,7 @@ export const caseStudies: CaseStudy[] = [
       { stat: '$2.4M', label: 'Annual Infrastructure Savings' },
     ],
     challenge:
-      'FinLedgerâ€™s legacy monolithic infrastructure was collapsing under heavy peak trading volume, resulting in periodic transaction lag, slow customer KYC verification, and ballooning AWS server expenditures.',
+      'FinLedgerÃ¢â‚¬â„¢s legacy monolithic infrastructure was collapsing under heavy peak trading volume, resulting in periodic transaction lag, slow customer KYC verification, and ballooning AWS server expenditures.',
     solution:
       'Engineered a distributed microservices platform using Go, TypeScript, and Kafka event streaming. Migrated customer accounts with zero downtime while introducing automated automated compliance screening.',
     outcome:
@@ -369,7 +262,7 @@ export const caseStudies: CaseStudy[] = [
       { stat: '0.04%', label: 'Exception Escalation Rate' },
     ],
     challenge:
-      'CargoFlowâ€™s operations staff manually parsed thousands of non-standard customs forms, bills of lading, and freight invoices every day, causing customs clearance delays and costly demurrage fees.',
+      'CargoFlowÃ¢â‚¬â„¢s operations staff manually parsed thousands of non-standard customs forms, bills of lading, and freight invoices every day, causing customs clearance delays and costly demurrage fees.',
     solution:
       'Deployed a custom OCR and LLM multimodal processing agent capable of extracting complex tables, multi-currency values, and tariff codes into their proprietary logistics TMS.',
     outcome:
@@ -417,7 +310,7 @@ export const caseStudies: CaseStudy[] = [
       { stat: '100%', label: 'Board Approval on First Review' },
     ],
     challenge:
-      'Vanguardâ€™s executive board was deadlocked between building a massive proprietary telemedicine hospital portal or partnering with existing health networks, risking 18 months of burn without consensus.',
+      'VanguardÃ¢â‚¬â„¢s executive board was deadlocked between building a massive proprietary telemedicine hospital portal or partnering with existing health networks, risking 18 months of burn without consensus.',
     solution:
       'Delivered a rigorous 14-day bottleneck audit and build-vs-buy economic analysis, interviewing clinical directors, assessing HIPAA compliance hurdles, and outlining clear modular milestones.',
     outcome:
@@ -586,3 +479,4 @@ export const partnerTiers: PartnerTier[] = [
     ],
   },
 ];
+

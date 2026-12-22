@@ -395,7 +395,7 @@ const lowerWorkCards = [
       'Explore thoughtful perspectives on how intelligent tools can support learning, research, and everyday work.',
     image: publicAsset('/images/blog-ai-book.png'),
     imageAlt: 'Robot hands holding an open book',
-    pageId: 'blog' as const,
+    pageId: 'case-studies' as const,
   },
   {
     title: 'AI partnership in practice',
@@ -1728,16 +1728,25 @@ export function App() {
 
 
   const [blogSlug, setBlogSlug] = useState<string | null>(() => {
-    const m = window.location.pathname.match(/^\/blog\/([^/]+)\/?$/);
+    const m = window.location.pathname.match(/\/blog\/([^/]+)\/?$/);
+    return m ? decodeURIComponent(m[1]) : null;
+  });
+  const [caseStudySlug, setCaseStudySlug] = useState<string | null>(() => {
+    const m = window.location.pathname.match(/\/case-studies\/([^/]+)\/?$/);
     return m ? decodeURIComponent(m[1]) : null;
   });
 
   useEffect(() => {
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+    const stripBase = (p: string) => (base && p.startsWith(base) ? (p.slice(base.length) || '/') : p);
     const sync = () => {
-      const path = window.location.pathname.replace(/\/+$/, '') || '/';
-      const m = path.match(/^\/blog\/([^/]+)$/);
-      if (m) { setCurrentPage('blog'); setBlogSlug(decodeURIComponent(m[1])); return; }
-      if (path === '/blog') { setCurrentPage('blog'); setBlogSlug(null); return; }
+      const path = stripBase(window.location.pathname.replace(/\/+$/, '') || '/');
+      const bm = path.match(/^\/blog\/([^/]+)$/);
+      if (bm) { setCurrentPage('blog'); setBlogSlug(decodeURIComponent(bm[1])); setCaseStudySlug(null); return; }
+      if (path === '/blog') { setCurrentPage('blog'); setBlogSlug(null); setCaseStudySlug(null); return; }
+      const cm = path.match(/^\/case-studies\/([^/]+)$/);
+      if (cm) { setCurrentPage('case-studies'); setCaseStudySlug(decodeURIComponent(cm[1])); setBlogSlug(null); return; }
+      if (path === '/case-studies') { setCurrentPage('case-studies'); setCaseStudySlug(null); setBlogSlug(null); return; }
       const map: Record<string, PageId> = {
         '/': 'home',
         '/what-we-do': 'what-we-do-overview',
@@ -1757,6 +1766,7 @@ export function App() {
       const page = map[path] || 'home';
       setCurrentPage(page);
       setBlogSlug(null);
+      setCaseStudySlug(null);
     };
     sync();
     window.addEventListener('popstate', sync);
@@ -1766,6 +1776,7 @@ export function App() {
   const handleNavigate = (page: PageId, slug?: string) => {
     setCurrentPage(page);
     setBlogSlug(page === 'blog' ? (slug ?? null) : null);
+    setCaseStudySlug(page === 'case-studies' ? (slug ?? null) : null);
     const pathMap: Record<PageId, string> = {
       home: '/',
       'what-we-do-overview': '/what-we-do',
@@ -1775,7 +1786,7 @@ export function App() {
       'digital-growth': '/digital-growth',
       solutions: '/solutions',
       blog: slug ? `/blog/${slug}` : '/blog',
-      'case-studies': '/case-studies',
+      'case-studies': slug ? `/case-studies/${slug}` : '/case-studies',
       'about-us': '/about-us',
       careers: '/careers',
       partners: '/partners',
@@ -1783,7 +1794,8 @@ export function App() {
       terms: '/terms',
       privacy: '/privacy',
     };
-    const next = pathMap[page] || '/';
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+    const next = base + (pathMap[page] || '/');
     if (window.location.pathname !== next) window.history.pushState({}, '', next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -1835,7 +1847,7 @@ export function App() {
 
       {/* Main View Router */}
 
-      <main className={currentPage === 'home' || currentPage === 'ai-automation' || currentPage === 'about-us' || currentPage === 'contact' || currentPage === 'what-we-do-overview' ? '' : 'pt-[84px]'}>
+      <main className={currentPage === 'home' || currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting' || currentPage === 'about-us' || currentPage === 'contact' || currentPage === 'what-we-do-overview' ? '' : 'pt-[84px]'}>
 
         {currentPage === 'home' && (
 
@@ -2520,7 +2532,7 @@ export function App() {
                       <button onClick={() => handleNavigate('blog', post.slug)} className="block w-full text-left" aria-label={`Read: ${post.title}`}>
                         <div className="aspect-[2.15/1] overflow-hidden rounded-[8px] bg-[#e8e6e1]">
                           <img
-                            src={publicAsset(post.image)}
+                            src={post.image}
                             alt={post.imageAlt}
                             loading="lazy"
                             decoding="async"
@@ -2963,7 +2975,7 @@ export function App() {
 
         {currentPage === 'case-studies' && (
 
-          <CaseStudiesPage onNavigate={handleNavigate} onBookCall={handleBookCall} />
+          <CaseStudiesPage slug={caseStudySlug} onNavigate={handleNavigate} onBookCall={handleBookCall} />
 
         )}
 

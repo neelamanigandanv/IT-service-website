@@ -1,8 +1,10 @@
-﻿export type BlockType =
+export type BlockType =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "table"; headers: string[]; rows: string[][] };
+  | { type: "table"; headers: string[]; rows: string[][] }
+  | { type: "quote"; text: string; by?: string }
+  | { type: "images"; items: { src: string; alt: string }[] };
 
 export interface PostSection {
   id: string;
@@ -36,6 +38,8 @@ const author = {
   bio: "Written by the Nexora team of consultants, engineers and growth specialists who help businesses scale with technology.",
 };
 
+const img = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
+
 export const posts: BlogPost[] = [
   {
     slug: "operational-bottleneck-signs-and-fixes",
@@ -47,8 +51,8 @@ export const posts: BlogPost[] = [
     category: "Business Growth & Consulting",
     readTime: "6 min read",
     date: "2026-12-18",
-    image: "/images/blog/operational-bottleneck.webp",
-    imageAlt: "Illustration of boxes queuing at the narrow neck of a funnel and flowing freely after it",
+    image: img("Glass%20Funnel%20Operational%20Bottleneck.png"),
+    imageAlt: "Glass funnel operational bottleneck illustration",
     author,
     intro:
       "Growth feels great until the business starts to strain. Orders pile up, customers wait and your best people burn out. Usually the cause is not a lack of effort but one stage in your process that cannot keep up. Here is how to spot it and what to do next.",
@@ -125,8 +129,8 @@ export const posts: BlogPost[] = [
     category: "Tech & Engineering",
     readTime: "7 min read",
     date: "2026-12-16",
-    image: "/images/blog/custom-vs-off-the-shelf.webp",
-    imageAlt: "Illustration of a custom-shaped puzzle piece fitting into a gap beside standard puzzle pieces",
+    image: img("From%20search%20to%20booked%20call-2.png"),
+    imageAlt: "From search to booked call illustration",
     author,
     intro:
       "Every growing business hits the same question: do we buy a ready-made tool or build our own? Both can be the right answer. The key is knowing what each really costs and where each one breaks down.",
@@ -221,8 +225,8 @@ export const posts: BlogPost[] = [
     category: "Tech & Engineering",
     readTime: "6 min read",
     date: "2026-12-14",
-    image: "/images/blog/uptime-99-99.webp",
-    imageAlt: "Dashboard illustration with a green uptime graph and servers connected across two cloud zones",
+    image: img("Reliable%20Server%20Uptime-4.png"),
+    imageAlt: "Reliable server uptime illustration",
     author,
     intro:
       "Every provider promises high uptime. But the difference between 99% and 99.99% is huge, and it is not achieved by luck. This guide explains the numbers and what it takes to build systems that stay online.",
@@ -304,8 +308,8 @@ export const posts: BlogPost[] = [
     category: "AI Automation & Intelligent Solutions",
     readTime: "6 min read",
     date: "2026-12-12",
-    image: "/images/blog/rag-copilots.webp",
-    imageAlt: "Illustration of a chat window linked to highlighted source documents with a padlock icon",
+    image: img("Secure%20AI%20document%20assistant-3.png"),
+    imageAlt: "Secure AI document assistant illustration",
     author,
     intro:
       "General AI chatbots know a lot about the world and nothing about your company. A RAG copilot fixes that. It answers questions using your own policies, contracts, manuals and data, and shows where each answer came from.",
@@ -397,8 +401,8 @@ export const posts: BlogPost[] = [
     category: "Digital Growth & Experience",
     readTime: "7 min read",
     date: "2026-12-10",
-    image: "/images/blog/high-intent-seo.webp",
-    imageAlt: "Funnel illustration with a search bar at the top and a booked call icon at the bottom",
+    image: img("Glassmorphic%20SEO%20Search%20Dashboard.png"),
+    imageAlt: "Glassmorphic SEO search dashboard illustration",
     author,
     intro:
       "Ten thousand visitors who never buy are worth less than a hundred who do. High-intent SEO focuses on the searches people make when they are close to a decision, so your website brings in enquiries, not just page views.",
@@ -488,8 +492,8 @@ export const posts: BlogPost[] = [
     category: "Digital Growth & Experience",
     readTime: "6 min read",
     date: "2026-12-08",
-    image: "/images/blog/paid-ads-budget.webp",
-    imageAlt: "Analytics dashboard illustration with a rising conversion line and coins flowing into a funnel",
+    image: img("Teal%20Conversion%20Funnel%20with%20Gold%20Coins-6.png"),
+    imageAlt: "Teal conversion funnel with gold coins illustration",
     author,
     intro:
       "Paid ads can bring fast results, but they can also burn through a budget with little to show. The difference is rarely the platform. It is usually targeting, tracking and the page people land on. Here are seven ways to make every rupee or dollar work harder.",
@@ -581,4 +585,8 @@ export function formatPostDate(iso: string): string {
   const d = new Date(iso + "T00:00:00");
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
+
+
+
+
 

@@ -238,62 +238,71 @@ export const caseStudies: CaseStudy[] = [
       { stat: '$2.4M', label: 'Annual Infrastructure Savings' },
     ],
     challenge:
-      'FinLedgerÃ¢â‚¬â„¢s legacy monolithic infrastructure was collapsing under heavy peak trading volume, resulting in periodic transaction lag, slow customer KYC verification, and ballooning AWS server expenditures.',
+      "FinLedger's legacy monolithic core was struggling under peak trading volume. Transaction processing slowed during market spikes, KYC verification took days, and infrastructure costs kept climbing. The platform had become a bottleneck to growth and a risk to customer trust.",
+    approach:
+      'We began with a domain and dependency audit to map critical transaction flows, compliance checkpoints, and failure points. From there, we defined a strangler migration plan that prioritized high-risk services first, set reliability SLOs, and established a zero-downtime release path so the business could keep operating throughout the transformation.',
     solution:
-      'Engineered a distributed microservices platform using Go, TypeScript, and Kafka event streaming. Migrated customer accounts with zero downtime while introducing automated automated compliance screening.',
+      'We re-architected the platform into domain-based microservices using Go, TypeScript, and Kafka event streaming. Core services were containerized on Kubernetes, customer data was migrated incrementally with dual-write safeguards, and automated KYC/compliance screening was built into the onboarding workflow.',
     outcome:
-      'System throughput increased by 400%, customer onboarding dropped from 48 hours to under 4 minutes, and infrastructure maintenance costs were reduced by 35% annually.',
+      'System throughput increased 4x, customer onboarding dropped from 48 hours to under 4 minutes, and the platform achieved 99.99% availability. FinLedger reduced annual infrastructure spend by $2.4M while gaining a foundation that scales with demand.',
+    techStack: ['Go', 'TypeScript', 'Node.js', 'Kafka', 'PostgreSQL', 'Redis', 'Kubernetes', 'AWS', 'Terraform'],
     quote: {
-      text: 'Nexora engineered an elegant solution that handled our 10x volume spike during market volatility without a single dropped packet.',
-      author: 'David Chen',
-      role: 'Chief Technology Officer, FinLedger',
+      text: "Nexora didn't just patch our code; they completely revolutionized how our banking infrastructure scales. The team is incredibly sharp.",
+      author: 'Sarah Jenkins',
+      role: 'CTO, FinLedger',
     },
   },
   {
     id: 'cargoflow-ai',
-    title: 'CargoFlow AI: Autonomous Logistics Document Intelligence',
-    client: 'CargoFlow Global Freight',
+    title: 'CargoFlow: AI Logistics & Route Optimization',
+    client: 'CargoFlow Logistics',
     industry: 'Supply Chain & Logistics',
     service: 'AI Automation & Intelligent Solutions',
     impactMetrics: [
-      { stat: '92%', label: 'Automated Data Extraction' },
-      { stat: '$180k', label: 'Net Annual Cost Reduction' },
-      { stat: '14 Sec', label: 'Per-Manifest Processing Time' },
-      { stat: '0.04%', label: 'Exception Escalation Rate' },
+      { stat: '90%', label: 'Routing Decisions Automated' },
+      { stat: '25%', label: 'Reduction in Fuel Costs' },
+      { stat: '3.5x', label: 'Faster Dispatch Cycles' },
+      { stat: '99.9%', label: 'Document Processing Accuracy' },
     ],
     challenge:
-      'CargoFlowÃ¢â‚¬â„¢s operations staff manually parsed thousands of non-standard customs forms, bills of lading, and freight invoices every day, causing customs clearance delays and costly demurrage fees.',
+      'CargoFlow managed 5,000+ daily shipments with spreadsheets and manual dispatcher decisions. Route planning was slow, fuel costs were rising, and document handling errors created delays across hubs and customer deliveries.',
+    approach:
+      'We shadowed dispatch and operations teams to understand real-world constraints, then mapped the highest-friction decisions: route assignment, exception handling, and document intake. We designed a human-in-the-loop rollout, starting with decision support before moving to automated routing with clear override controls and audit logs.',
     solution:
-      'Deployed a custom OCR and LLM multimodal processing agent capable of extracting complex tables, multi-currency values, and tariff codes into their proprietary logistics TMS.',
+      'We built an AI-powered logistics control layer that ingests orders, traffic, vehicle capacity, and delivery windows to generate optimized routes in real time. An intelligent document pipeline extracted and validated shipment data, while a dispatcher dashboard surfaced recommendations, exceptions, and performance metrics.',
     outcome:
-      'Manual clerical work was reduced by 85%, freeing up operations specialists to manage customer relationships while processing volume surged 300% without adding headcount.',
+      'CargoFlow automated 90% of routing decisions, cut fuel costs by 25%, and made dispatch cycles 3.5x faster. Document processing reached 99.9% accuracy, reducing delays and giving operations leaders real-time visibility across the network.',
+    techStack: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Redis', 'OpenAI API', 'LangChain', 'Google Maps API', 'AWS'],
     quote: {
-      text: 'From painful manual document scanning to completely hands-free automated clearance. Nexora saved us thousands of hours every single month.',
-      author: 'Sarah Jenkins',
-      role: 'VP of Global Operations, CargoFlow',
+      text: 'The ROI on the AI dispatch agent was visible in the first month. Our operators finally have the headspace to focus on exceptions instead of routine data entry.',
+      author: 'Marcus Thorne',
+      role: 'Head of Operations, CargoFlow',
     },
   },
   {
     id: 'shoppulse-growth',
-    title: 'ShopPulse: High-Conversion B2B SaaS Engine',
-    client: 'ShopPulse Commerce Suite',
-    industry: 'B2B Software & eCommerce',
+    title: 'ShopPulse: Conversion Rate & Revenue Scaling',
+    client: 'ShopPulse E-Commerce',
+    industry: 'B2B & B2C E-commerce',
     service: 'Digital Growth & Experience',
     impactMetrics: [
-      { stat: '3.4x', label: 'ROAS on Paid Acquisition' },
-      { stat: '+28%', label: 'Checkout & Signup Conversion' },
-      { stat: '140%', label: 'Increase in Qualified Demos' },
-      { stat: '-32%', label: 'Customer Acquisition Cost (CAC)' },
+      { stat: '220%', label: 'YoY Qualified Pipeline Growth' },
+      { stat: '-35%', label: 'Lower Cost Per Acquisition' },
+      { stat: '3.2x', label: 'Conversion Rate Increase' },
+      { stat: '$14M', label: 'Attributed Revenue in Q1' },
     ],
     challenge:
-      'ShopPulse had outstanding software but suffered from disjointed brand messaging, low organic visibility, and an ad budget bleeding money into clicks that never turned into sales conversations.',
+      'ShopPulse had strong brand traffic but weak revenue efficiency. Paid spend was rising, conversion paths were fragmented across devices, and the team lacked a reliable view of which channels and messages actually drove qualified purchases.',
+    approach:
+      'We ran a full-funnel audit across ads, landing pages, checkout, and analytics. Using session replay, cohort analysis, and attribution modeling, we identified drop-off points and misaligned spend, then prioritized experiments by revenue impact and implementation effort.',
     solution:
-      'Rebuilt their entire digital acquisition architecture: redesigned key landing funnels with high-converting interactive calculators, revamped GA4 and HubSpot lifecycle attribution, and targeted high-intent ICP keywords.',
+      'We rebuilt key landing and product flows with a performance-focused UX, introduced a CRO experimentation program, and restructured paid campaigns around high-intent audiences. A clean analytics and attribution setup connected ad spend to pipeline and revenue so decisions were based on trusted data.',
     outcome:
-      'Conversion rates surged within 60 days, CAC dropped by nearly a third, and marketing was able to definitively prove ROI down to the individual customer renewal level.',
+      'ShopPulse increased conversion rate by 3.2x, lowered cost per acquisition by 35%, and grew qualified pipeline by 220% year over year. The new growth system attributed $14M in Q1 revenue and gave the team a repeatable playbook for scaling.',
+    techStack: ['Next.js', 'TypeScript', 'GA4', 'Google Tag Manager', 'BigQuery', 'Looker Studio', 'HubSpot', 'Google Ads', 'Meta Ads'],
     quote: {
-      text: 'Growth stopped feeling like random bets. Nexora connected the dots between ad spend, web experience, and actual signed contracts.',
-      author: 'Rachel Nair',
+      text: "We finally have a predictable growth engine. Nexora aligned our brand, our site, and our ad spend to generate pipeline we can actually trust.",
+      author: 'Elena Rodriguez',
       role: 'VP of Marketing, ShopPulse',
     },
   },
@@ -310,15 +319,72 @@ export const caseStudies: CaseStudy[] = [
       { stat: '100%', label: 'Board Approval on First Review' },
     ],
     challenge:
-      'VanguardÃ¢â‚¬â„¢s executive board was deadlocked between building a massive proprietary telemedicine hospital portal or partnering with existing health networks, risking 18 months of burn without consensus.',
+      "Vanguard's executive team was split between building a proprietary telemedicine portal and partnering with existing health networks. The uncertainty risked 18 months of burn, delayed market entry, and a product direction that didn't match clinical or regulatory realities.",
+    approach:
+      'We ran a focused 14-day bottleneck audit combining stakeholder interviews, clinical workflow mapping, HIPAA/compliance review, and build-vs-buy economics. Each option was scored against time-to-market, cost, operational risk, and adoption potential to give leadership a decision-ready view.',
     solution:
-      'Delivered a rigorous 14-day bottleneck audit and build-vs-buy economic analysis, interviewing clinical directors, assessing HIPAA compliance hurdles, and outlining clear modular milestones.',
+      'We delivered a clear go-to-market and product strategy: partner for core telehealth infrastructure, build only the differentiating patient-experience layer, and sequence delivery in phased milestones. The roadmap included vendor criteria, compliance guardrails, KPI targets, and an execution plan the board could act on immediately.',
     outcome:
-      'Unanimous board alignment achieved. The company deployed a modular hybrid model in 4 months, saving $1.2M in capital that was redirected into hospital sales expansion.',
+      'The board reached unanimous approval in the first review. Vanguard avoided an estimated $1.2M in misdirected build spend, accelerated time to market by 18 months, and moved forward with a focused plan aligned to clinical needs and business goals.',
+    techStack: ['Miro', 'Notion', 'Figma', 'Google Workspace', 'Looker Studio', 'SQL', 'Python', 'Jira'],
     quote: {
-      text: 'Nexora brought total clarity to what was previously our most contentious strategic debate. We moved forward with absolute confidence.',
-      author: 'Dr. Michael Sterling',
-      role: 'Chief Executive Officer, Vanguard Health',
+      text: "The clarity we got in two weeks saved us from a year of wandering. The strategic roadmap wasn't just a slide deck; it was our execution bible.",
+      author: 'Dr. Aris Thorne',
+      role: 'CEO, Vanguard Health',
+    },
+  },
+  {
+    id: 'mediconnect-ops',
+    title: 'MediConnect: Clinical Workflow Automation',
+    client: 'MediConnect',
+    industry: 'Healthcare Operations',
+    service: 'AI Automation & Intelligent Solutions',
+    impactMetrics: [
+      { stat: '60%', label: 'Less Manual Admin Work' },
+      { stat: '2.5x', label: 'Faster Patient Intake' },
+      { stat: '98%', label: 'Scheduling Accuracy' },
+      { stat: '4.8/5', label: 'Staff Satisfaction Score' },
+    ],
+    challenge:
+      "MediConnect's care coordinators handled intake, scheduling, and follow-ups across disconnected systems. Manual data entry caused appointment errors, slow patient onboarding, and staff burnout as patient volume grew.",
+    approach:
+      'We mapped the end-to-end patient journey with clinical and operations staff to pinpoint repetitive handoffs and failure points. We prioritized automations that were safe, auditable, and easy for staff to override, ensuring compliance and trust from day one.',
+    solution:
+      'We implemented an automation layer that captured intake data, validated insurance details, scheduled appointments based on availability rules, and triggered patient reminders. Integrations connected the EHR, forms, and messaging tools into one coordinated workflow with staff-facing exception queues.',
+    outcome:
+      'Manual admin work dropped by 60% and patient intake became 2.5x faster. Scheduling accuracy reached 98%, no-shows fell through timely reminders, and staff satisfaction rose to 4.8/5 as teams focused on patient care instead of paperwork.',
+    techStack: ['Python', 'Node.js', 'React', 'PostgreSQL', 'HL7/FHIR APIs', 'Twilio', 'AWS Lambda', 'Redis'],
+    quote: {
+      text: 'Our coordinators got hours back every day. The workflow finally supports the way care teams actually work.',
+      author: 'Priya Nandakumar',
+      role: 'Operations Director, MediConnect',
+    },
+  },
+  {
+    id: 'summit-saas-platform',
+    title: 'Summit SaaS: Multi-Tenant Product Launch',
+    client: 'SummitHR',
+    industry: 'B2B SaaS',
+    service: 'Tech & Engineering',
+    impactMetrics: [
+      { stat: '16 Weeks', label: 'From MVP to Launch' },
+      { stat: '99.95%', label: 'Platform Uptime' },
+      { stat: '3x', label: 'Faster Feature Delivery' },
+      { stat: 'SOC 2', label: 'Readiness Achieved' },
+    ],
+    challenge:
+      'SummitHR needed to turn a promising HR workflow prototype into a secure, multi-tenant SaaS product. Their small team faced architecture debt, unclear tenant isolation, and pressure to launch before a key market window closed.',
+    approach:
+      'We ran a product-technical discovery to define the MVP scope, tenant model, and security requirements. Then we set a pragmatic architecture and delivery plan with weekly milestones, focusing on the workflows that mattered for launch while building a scalable foundation.',
+    solution:
+      'We delivered a multi-tenant SaaS platform with role-based access, tenant-isolated data, subscription billing, and an admin console. A modular React/Node architecture, CI/CD pipeline, and observability stack enabled safe, frequent releases and SOC 2-ready operational controls.',
+    outcome:
+      'SummitHR launched in 16 weeks with 99.95% uptime and a secure foundation for growth. Feature delivery became 3x faster, onboarding new customers was streamlined, and the company hit its market window with a product ready to scale.',
+    techStack: ['React', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'AWS', 'Docker', 'GitHub Actions', 'Stripe'],
+    quote: {
+      text: 'Nexora helped us launch like a real product company, not a prototype team. We shipped on time and with confidence.',
+      author: 'Daniel Kim',
+      role: 'Co-Founder & CEO, SummitHR',
     },
   },
 ];

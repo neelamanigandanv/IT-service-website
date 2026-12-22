@@ -52,7 +52,9 @@ export type BlockType =
   | { type: 'p'; text: string }
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: string[] }
-  | { type: 'table'; headers: string[]; rows: string[][] };
+  | { type: 'table'; headers: string[]; rows: string[][] }
+  | { type: 'quote'; text: string; by?: string }
+  | { type: 'images'; items: { src: string; alt: string }[] };
 
 export interface PostSection {
   id: string;
@@ -85,8 +87,10 @@ export interface CaseStudy {
   service: string;
   impactMetrics: { stat: string; label: string }[];
   challenge: string;
+  approach: string;
   solution: string;
   outcome: string;
+  techStack: string[];
   quote: { text: string; author: string; role: string };
 }
 

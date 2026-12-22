@@ -61,6 +61,51 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
   // Section 07 Selected Engagement Model State
   const [selectedEngagement, setSelectedEngagement] = useState<number>(1);
 
+  // Client Testimonials Carousel State
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const testimonials = [
+    {
+      name: 'David Chen',
+      role: 'Director of Operations, Vanguard Freight',
+      category: 'WORKFLOW ORCHESTRATION',
+      heading: 'Manual dispatch handoffs turned into instant pipelines',
+      quote:
+        'Our dispatch handoffs used to require four phone calls and three spreadsheets. Now the entire approval and notification pipeline triggers and updates in under two seconds.',
+      outcome: '82% faster approvals · 14 hrs/wk saved per manager',
+      image: `${import.meta.env.BASE_URL}images/client-daniel-brooks.png`,
+      imageAlt: 'David Chen, Director of Operations',
+    },
+    {
+      name: 'Sarah Jenkins',
+      role: 'VP of Customer Success, SaaSFlow',
+      category: 'AI SUPPORT & ROUTING',
+      heading: 'Instant answers and qualified demos without extra headcount',
+      quote:
+        'The AI assistant handles routine product questions instantly and books qualified demos directly onto our account executives’ calendars without dropping leads.',
+      outcome: '<15s first response · 3.4x qualified demos',
+      image: `${import.meta.env.BASE_URL}images/young-employee-enjoying-sunny-day.jpg`,
+      imageAlt: 'Sarah Jenkins, VP of Customer Success',
+    },
+    {
+      name: 'Marcus Thorne',
+      role: 'Head of Claims Operations, Meridian',
+      category: 'DOCUMENT AI',
+      heading: 'Messy PDFs and forms processed accurately at scale',
+      quote:
+        'Legacy OCR failed us constantly on skewed scans. The new pipeline extracts complex claim forms reliably and routes edge cases straight to human review.',
+      outcome: '99.2% extraction accuracy · 420+ hrs/mo saved',
+      image: `${import.meta.env.BASE_URL}images/side-view-man-reading-book.jpg`,
+      imageAlt: 'Marcus Thorne, Head of Claims Operations',
+    },
+  ];
+  const testimonialSideCards = [
+    { id: 'left-outer', side: 'left', size: 'small', offset: 1 },
+    { id: 'left-inner', side: 'left', size: 'large', offset: 2 },
+    { id: 'right-inner', side: 'right', size: 'large', offset: 1 },
+    { id: 'right-outer', side: 'right', size: 'small', offset: 2 },
+  ] as const;
+  const activeTestimonialItem = testimonials[activeTestimonial];
+
   // Section 08 FAQ Accordion State (all 9 questions toggleable)
   const [openFaq, setOpenFaq] = useState<Record<number, boolean>>({
     0: true,
@@ -105,6 +150,8 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
   // Why AI Automation reveal
   const whyRef = useRef<HTMLDivElement | null>(null);
   const [whySeen, setWhySeen] = useState(false);
+  const [whyGaugeStep, setWhyGaugeStep] = useState(0);
+  const [whyGaugePaused, setWhyGaugePaused] = useState(false);
   useEffect(() => {
     const el = whyRef.current;
     if (!el) return;
@@ -119,6 +166,13 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  useEffect(() => {
+    if (!whySeen || whyGaugePaused) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const id = window.setInterval(() => setWhyGaugeStep((s) => (s + 1) % 6), 2200);
+    return () => window.clearInterval(id);
+  }, [whySeen, whyGaugePaused]);
 
   const frictionPoints = [
     {
@@ -624,225 +678,94 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       .replace(/\bRoi\b/g, 'ROI')
       .replace(/\bUi\b/g, 'UI');
 
+  const AccentLastTwo = ({ text }: { text: string }) => {
+    const words = text.trim().split(/\s+/);
+    const lead = words.slice(0, -2).join(' ');
+    const tail = words.slice(-2).join(' ');
+    return <>{lead}{lead ? ' ' : ''}<span className="text-[#0A8F84]">{tail}</span></>;
+  };
+
   return (
     <div className="bg-canvas text-ink">
-      <section className="relative isolate overflow-hidden bg-[#F4F9F9] text-[#12332F] min-h-[100svh] pt-[88px] lg:pt-[96px] pb-8 lg:pb-10 flex items-center">
-        <div className="absolute inset-y-0 right-0 hidden w-[56%] overflow-hidden lg:block">
+      <section
+        className="relative isolate flex min-h-[min(100svh,840px)] items-center overflow-hidden bg-[#002B2B] text-white pt-[112px] pb-12 lg:pt-[118px] lg:pb-14"
+        style={{
+          backgroundImage: 'linear-gradient(180deg, #002A2A 0%, #002E2D 65%, #00302F 100%)',
+        }}
+      >
+        {/* Full-height right-side robot visual, scaled large and blended seamlessly into #002A2A-#00302F */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[58%] overflow-hidden lg:block xl:w-[56%]">
           <img
-            src={`${import.meta.env.BASE_URL}images/ai-chip-hand.jpg`}
-            alt="AI automation and intelligent systems"
-            className="h-full w-full object-cover object-center"
+            src={`${import.meta.env.BASE_URL}images/ai-auto-banner-iamge.png`}
+            alt="AI automation robot hand flow"
+            className="h-full w-full object-cover object-right-bottom"
           />
-        </div>
-        <div className="absolute inset-0 lg:hidden">
-          <img
-            src={`${import.meta.env.BASE_URL}images/ai-chip-hand.jpg`}
-            alt=""
+          <div
             aria-hidden="true"
-            className="h-full w-full object-cover object-center opacity-20"
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, #002D2C 0%, rgba(0,45,44,0.88) 14%, rgba(0,45,44,0.42) 30%, rgba(0,45,44,0) 52%), linear-gradient(180deg, #002A2A 0%, rgba(0,42,42,0) 14%, rgba(0,48,47,0) 86%, #00302F 100%)',
+            }}
           />
-          <div className="absolute inset-0 bg-[#F4F9F9]/75" />
         </div>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 hidden bg-[#0B9E8E] lg:block"
-          style={{ clipPath: 'polygon(52.5% 0, 56% 0, 68% 100%, 64.5% 100%)' }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 hidden bg-[#F4F9F9] lg:block"
-          style={{ clipPath: 'polygon(0 0, 53.5% 0, 65.5% 100%, 0 100%)' }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 z-20 hidden h-28 w-24 bg-[#0B9E8E] lg:block"
-          style={{ clipPath: 'polygon(0 0, 100% 100%, 0 100%)' }}
-        />
-        <svg
-          viewBox="0 0 280 150"
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-px -top-px z-20 hidden h-[150px] w-[300px] lg:block"
-          preserveAspectRatio="none"
-        >
-          <polygon points="44,0 92,0 252,152 204,152" fill="#0B9E8E" />
-          <polygon points="92,-2 282,-2 282,152 252,152" fill="#F4F9F9" />
-        </svg>
-
-        <div className="relative z-30 mx-auto w-full max-w-[1720px] px-6 py-10 lg:px-[5.7vw] lg:py-12">
-          <div className="max-w-[640px]">
-            <p className="mb-5 flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#0A8F84]">
-              <span className="inline-block h-[2px] w-6 rounded-full bg-[#0A8F84]" />
+        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw] lg:py-20">
+          <div className="max-w-[620px]">
+            <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand">
+              <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
               AI AUTOMATION &amp; INTELLIGENT SOLUTIONS
             </p>
 
-            <h1 className="font-heading text-[40px] font-bold leading-[1.1] tracking-[-0.03em] text-[#12383A] sm:text-[50px] lg:text-[58px]">
-              Automate Manual Operations Through Practical AI Engineering
+            <h1 className="mt-5 font-heading text-[42px] font-semibold leading-[1.06] tracking-[-0.03em] text-white sm:text-[54px] lg:text-[64px]">
+              Build Intelligent Systems That{' '}
+              <span
+                className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
+                style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+              >
+                Connect
+              </span>{' '}
+              Your Data, Your Tools, and Your Team
             </h1>
 
-            <p className="mt-6 max-w-[580px] text-[16px] leading-[1.8] text-[#56706F] sm:text-[17px]">
-              Replace repetitive approvals and manual data entry with automated workflows that run smoothly across your existing tools.
+            <p className="mt-6 max-w-[520px] text-[16px] leading-[1.7] text-[#C5DBD6] sm:text-[17px]">
+              Custom assistants, predictive tools, and automated workflows that reduce errors and speed up decisions across your business.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-9">
               <button
                 onClick={onBookCall}
-                className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#0B9E8E] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(11,158,142,0.24)] transition hover:bg-[#0D897B]"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#002B2B]"
               >
-                <span>Start a Conversation</span>
-              </button>
-              <button
-                onClick={() => scrollToSection('manual-work-friction')}
-                className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#12383A]/25 bg-transparent px-6 py-3.5 text-[15px] font-medium text-[#12383A] transition hover:border-[#0B9E8E]/50 hover:bg-[#0B9E8E]/[0.04]"
-              >
-                <span>See Where Manual Work Slows Teams Down</span>
-                <Icon name="arrow" className="h-4 w-4" />
+                Start a Conversation
               </button>
             </div>
+          </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
-              {[
-                { icon: 'check-circle' as const, title: '99.2% Accuracy', sub: 'Data extraction quality' },
-                { icon: 'zap' as const, title: '<15s Response', sub: 'Average lead response time' },
-                { icon: 'chart' as const, title: '420+ hrs Saved', sub: 'Monthly manual labor' },
-              ].map((item) => (
-                <div key={item.title} className="flex items-start gap-3 min-w-0">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[#0B9E8E]/20 bg-[#0B9E8E]/10 text-[#0A8F84]">
-                    <Icon name={item.icon} className="h-5 w-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[15px] font-semibold leading-[1.25] text-[#12383A] sm:text-[16px]">{item.title}</span>
-                    <span className="mt-1 block text-[12px] leading-[1.45] text-[#56706F] sm:text-[13px]">{item.sub}</span>
-                  </span>
-                </div>
-              ))}
-            </div>
+          {/* Mobile robot image stacked cleanly below copy */}
+          <div className="relative mt-10 overflow-hidden rounded-2xl border border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.4)] lg:hidden">
+            <img
+              src={`${import.meta.env.BASE_URL}images/ai-auto-banner-iamge.png`}
+              alt="AI automation robot hand flow"
+              className="aspect-[16/10] w-full object-cover object-right-bottom"
+            />
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          WHY AI AUTOMATION
-          ========================================================================= */}
-      <section id="why-ai-automation" className="relative overflow-hidden bg-[#0E2A28]">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_20%_50%,rgba(18,230,200,0.10)_0%,rgba(14,42,40,0)_70%)]" />
-
-        <div ref={whyRef} className="relative mx-auto flex min-h-0 w-full max-w-[1720px] items-center px-6 py-16 lg:min-h-[min(calc(100vh-88px),760px)] lg:px-[5.7vw] lg:py-14">
-          <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[45%_55%] lg:gap-12 xl:gap-16">
-            <div
-              className="order-1"
-              style={{
-                opacity: whySeen ? 1 : 0,
-                transform: whySeen ? 'translateX(0px)' : 'translateX(-28px)',
-                transition: 'opacity 700ms ease, transform 700ms ease',
-              }}
-            >
-              <div className="group relative mx-auto w-full max-w-[520px] lg:max-w-none">
-                <div className="relative aspect-square max-h-[70vh] overflow-hidden rounded-[8px] bg-[#dceceb] shadow-[0_20px_50px_rgba(18,56,58,0.10)]">
-                  <img
-                    src={`${import.meta.env.BASE_URL}images/ai-chip-hand.jpg`}
-                    alt="Robotic hand holding a glowing AI chip"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,22,26,0.00)_0%,rgba(4,22,26,0.06)_45%,rgba(4,22,26,0.38)_100%)]" />
-
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('manual-work-friction')}
-                    aria-label="Scroll to next section"
-                    className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/20 bg-white/10 text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] backdrop-blur-md transition-all duration-300 hover:bg-white/18 hover:border-[#12E6C8]/50 hover:text-[#12E6C8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12E6C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E2A28]" 
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
-                      <path d="M7 7h10v10M7 17 17 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </button>
-
-                  <div className="absolute inset-x-0 bottom-0 hidden border-t border-white/10 bg-[#08181C]/52 px-5 py-4 backdrop-blur-md min-[481px]:block">
-                    <div className="grid grid-cols-3 divide-x divide-white/12">
-                      <div className="px-3 first:pl-0">
-                        <div className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white">24/7</div>
-                        <div className="mt-2 text-[12px] leading-[1.45] text-[#B9D0CC]">Workflows keep running</div>
-                      </div>
-                      <div className="px-3">
-                        <div className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white">Human</div>
-                        <div className="mt-2 text-[12px] leading-[1.45] text-[#B9D0CC]">Approval where it matters</div>
-                      </div>
-                      <div className="px-3 last:pr-0">
-                        <div className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white">Your</div>
-                        <div className="mt-2 text-[12px] leading-[1.45] text-[#B9D0CC]">Existing tools, connected</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-1 gap-3 rounded-[8px] border border-white/10 bg-[#08181C]/60 p-4 backdrop-blur-md min-[481px]:hidden">
-                  <div className="border-b border-white/10 pb-3">
-                    <div className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white">24/7</div>
-                    <div className="mt-2 text-[13px] leading-[1.45] text-[#B9D0CC]">Workflows keep running</div>
-                  </div>
-                  <div className="border-b border-white/10 pb-3">
-                    <div className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white">Human</div>
-                    <div className="mt-2 text-[13px] leading-[1.45] text-[#B9D0CC]">Approval where it matters</div>
-                  </div>
-                  <div>
-                    <div className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white">Your</div>
-                    <div className="mt-2 text-[13px] leading-[1.45] text-[#B9D0CC]">Existing tools, connected</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="order-2 max-w-[560px] lg:pl-2"
-              style={{
-                opacity: whySeen ? 1 : 0,
-                transform: whySeen ? 'translateX(0px)' : 'translateX(28px)',
-                transition: 'opacity 700ms ease, transform 700ms ease',
-                transitionDelay: whySeen ? '120ms' : '0ms',
-              }}
-            >
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#7FE3D6]">WHY AI AUTOMATION</p>
-              <h2 className="mt-5 max-w-[520px] font-heading text-[36px] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-[44px]">
-                Let your team focus on work that needs people.
-              </h2>
-              <p className="mt-6 max-w-[540px] text-[17px] leading-[1.8] text-[#C9D8D5]">
-                Copying data, chasing approvals and searching for documents take hours that your team could spend on customers and decisions.
-              </p>
-              <p className="mt-5 max-w-[540px] text-[17px] leading-[1.8] text-[#C9D8D5]">
-                We automate these steps inside the tools you already use, with clear checks and human approval where mistakes would be costly.
-              </p>
-              <div className="mt-8">
-                <button
-                  onClick={() => onNavigate('contact')}
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[8px] bg-[#12E6C8] px-7 py-3.5 text-[15px] font-semibold text-[#042522] shadow-[0_12px_30px_rgba(18,230,200,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#44F0D8] hover:shadow-[0_16px_36px_rgba(18,230,200,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12E6C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E2A28]" 
-                >
-                  Talk to Us
-                  <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          02 ? WHERE MANUAL WORKFLOWS NEED AUTOMATION
-          ========================================================================= */}
-      <section id="manual-work-friction" className="relative overflow-hidden bg-[#F4F9F9] py-16 lg:py-24">
+      {/* =========================================================
+          02. WHERE THE FRICTION STARTS
+         ========================================================= */}
+      <section id="manual-work-friction" className="relative overflow-hidden bg-[#F4F9F9] py-16 lg:py-24 scroll-mt-20">
         <div ref={frictionRef} className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:items-end lg:gap-12">
-            <div className="max-w-[520px]">
-              <p className="flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.18em] text-[#0A8F84]">
-                <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-[#12E6C8]" />
-                WHERE THE FRICTION STARTS
-              </p>
-              <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.12] tracking-[-0.02em] text-[#12383A] md:text-[44px]">
-                Where Manual Workflows Need Automation
-              </h2>
-            </div>
-            <p className="max-w-[560px] text-[15px] leading-[1.75] text-[#56706F] md:text-[16px] lg:pb-2">
-              Repetitive coordination, delayed replies, and heavy document work eat up hours every day while critical tasks wait on manual follow-through.
+          <div className="max-w-[680px]">
+            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0A8F84]">
+              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#0A8F84]" />
+              WHERE THE FRICTION STARTS
             </p>
+            <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#12383A] md:text-[42px]">
+              <AccentLastTwo text="Where Manual Workflows Need Automation" />
+            </h2>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-6">
@@ -859,7 +782,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
               >
                 <div className="group relative">
                   <article
-                    className="relative flex min-h-[320px] flex-col overflow-hidden rounded-[20px] p-8 transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_18px_40px_rgba(18,56,58,0.10)]"
+                    className="relative flex min-h-[360px] flex-col overflow-hidden rounded-[8px] p-8 transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_18px_40px_rgba(18,56,58,0.10)]"
                     style={{ backgroundColor: point.cardBg }}
                   >
                     {point.decor && (
@@ -869,76 +792,80 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
                       <div style={{ color: point.iconColor }}>
                         <Icon name={point.icon} className="h-12 w-12" />
                       </div>
-                      <div className="mt-auto pb-14 pt-10">
+                      <div className="mt-auto pt-10">
                         <h3 className="text-[20px] font-semibold leading-[1.35] tracking-[-0.01em]" style={{ color: point.titleColor }}>
                           {point.title}
                         </h3>
-                        <p className="mt-4 max-w-[320px] text-[15px] leading-[1.7]" style={{ color: point.textColor }}>
+                        <p className="mt-4 max-w-[340px] text-[15px] leading-[1.7]" style={{ color: point.textColor }}>
                           {point.text}
                         </p>
                       </div>
                     </div>
-                    {/* notch mask */}
-                    <div aria-hidden="true" className="absolute bottom-0 left-0 h-[64px] w-[168px] rounded-tr-[28px] bg-[#F4F9F9]" />
-                    <div aria-hidden="true" className="absolute bottom-[64px] left-0 h-6 w-6 rounded-bl-[20px] shadow-[-10px_10px_0_0_#F4F9F9]" />
-                    <div aria-hidden="true" className="absolute bottom-0 left-[168px] h-6 w-6 rounded-bl-[20px] shadow-[-10px_10px_0_0_#F4F9F9]" />
                   </article>
-
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('automation-services')}
-                    className="absolute bottom-2 left-2 z-10 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-semibold shadow-[0_2px_10px_rgba(18,56,58,0.06)] transition-all duration-300 hover:brightness-[0.98]"
-                    style={{ backgroundColor: point.pillBg, color: point.pillText, border: `1px solid ${point.pillBorder}` }}
-                  >
-                    <span>Explore More</span>
-                    <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">?</span>
-                  </button>
                 </div>
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
-      <section id="automation-services" style={{ background: '#f4f9f9', padding: '72px 0' }}>
-        <div style={{ width: 'min(1320px,94%)', margin: '0 auto' }}>
-          <header style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto 48px' }}>
-            <p style={{ color: '#0a8f84', fontSize: 12, fontWeight: 700, letterSpacing: '.2em', margin: 0 }}>WHAT WE AUTOMATE</p>
-            <h2 style={{ fontSize: 'clamp(28px,3.4vw,42px)', lineHeight: 1.2, margin: '12px 0', color: '#12383a', fontWeight: 700 }}>
-              Practical AI Systems That Take Work Off Your Team's Plate
-            </h2>
-            <p style={{ color: '#56706f', lineHeight: 1.7, margin: 0 }}>
-              We connect automation, AI, and your existing business tools to remove repetitive work, speed up responses, and make important information easier to access.
+      {/* =========================================================
+          03. WHAT WE AUTOMATE (BENTO GRID MATCHING TECH & ENG)
+         ========================================================= */}
+      <section id="automation-services" className="ai-bento scroll-mt-20">
+        <style>{`
+.ai-bento{--bg:#FDFBF6;--ink:#123A36;--font-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-family:var(--font-body)}
+.ai-bento *,.ai-bento *::before,.ai-bento *::after{box-sizing:border-box}
+.ai-bento .wrap{max-width:1720px;margin:0 auto;padding-block:56px 72px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (min-width:1024px){.ai-bento .wrap{padding-left:5.7vw;padding-right:5.7vw}}
+.ai-bento .grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:640px){.ai-bento .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .ai-bento .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,minmax(124px,auto));grid-template-areas:"a b c" "a b c" "a b c" "a f c" "d f c" "d f e" "d f e" "d f e"}
+  .ai-bento .c-a{grid-area:a}.ai-bento .c-b{grid-area:b}.ai-bento .c-c{grid-area:c}.ai-bento .c-d{grid-area:d}.ai-bento .c-f{grid-area:f}.ai-bento .c-e{grid-area:e}
+}
+.ai-bento .card{position:relative;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;min-height:420px;padding:0;overflow:hidden;background:#071314;color:#F4FAF8;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -90px 120px -70px rgba(0,0,0,.45),0 18px 40px -28px rgba(10,24,22,.45);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+@media (min-width:1024px){.ai-bento .card{min-height:0}}
+.ai-bento .card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -110px 140px -70px rgba(0,0,0,.52),0 26px 55px -30px rgba(10,24,22,.55)}
+.ai-bento .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ai-bento .card:hover img{transform:scale(1.03)}
+.ai-bento .card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,20,.65) 0%,rgba(8,22,20,.22) 48%,rgba(8,22,20,.45) 100%);z-index:1}
+.ai-bento .card .content{position:relative;z-index:2;padding:28px}
+.ai-bento .card h3{margin:0;font:600 clamp(20px,1.5vw,24px)/1.25 var(--font-body);letter-spacing:-.015em;color:#F4FAF8}
+        `}</style>
+        <div className="wrap">
+          <div className="mb-12 max-w-[680px]">
+            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0A8F84]">
+              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#0A8F84]" />
+              WHAT WE AUTOMATE
             </p>
-          </header>
+            <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#12383A] md:text-[42px]">
+              <AccentLastTwo text="Practical AI Systems That Take Work Off Your Team's Plate" />
+            </h2>
+          </div>
 
-          <div className="automate-grid">
-            <style>{`
-              .automate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-              .automate-card{color:#12383a;display:flex;flex-direction:column;background:#ffffff;border:1px solid #D7E7E5;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(18,56,58,0.06);transition:transform .35s,box-shadow .35s,border-color .35s}
-              .automate-card .pic{aspect-ratio:16/11;overflow:hidden;background:#eef5f4}
-              .automate-card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}
-              .automate-card .ic{position:relative;z-index:1;width:62px;height:62px;margin:-31px 0 0 22px;border-radius:50%;background:#12e6c8;border:4px solid #fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(18,56,58,0.10)}
-              .automate-card .txt{padding:14px 24px 24px;display:flex;flex-direction:column;flex:1}
-              .automate-card .tag{color:#0A8F84;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-              .automate-card h3{font-size:19px;line-height:1.35;margin:8px 0 10px;color:#12383A;font-weight:700}
-              .automate-card .desc{color:#56706F;font-size:14px;line-height:1.65;margin:0 0 18px 0}
-              .automate-card .explore{margin-top:auto;border-top:1px solid #DCEAE8;padding-top:16px;color:#0A8F84;font-weight:700;font-size:14px;text-decoration:none;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit}
-              .automate-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(18,56,58,0.10);border-color:#9FD8D1}
-              .automate-card:hover .pic img{transform:scale(1.07)}
-              @media(max-width:960px){.automate-grid{grid-template-columns:1fr 1fr}}
-              @media(max-width:620px){.automate-grid{grid-template-columns:1fr}}
-              @media(prefers-reduced-motion:reduce){.automate-card,.automate-card .pic img{transition:none !important}.automate-card:hover{transform:none}.automate-card:hover .pic img{transform:none}}
-            `}</style>
-            {automationServices.map((service) => (
-              <AutomateCard key={service.id} card={service} onExplore={() => scrollToSection('engagement-models')} />
+          <div className="grid" aria-label="AI automation services">
+            {[
+              { area: 'c-a', title: (<>End-to-End Workflow &amp;<br />Process Automation</>), alt: 'End-to-End Workflow & Process Automation', image: `${import.meta.env.BASE_URL}images/automate/workflow-automation.jpg` },
+              { area: 'c-b', title: (<>AI Agents, Chatbots &amp;<br />Support Assistants</>), alt: 'AI Agents, Chatbots & Support Assistants', image: `${import.meta.env.BASE_URL}images/automate/ai-chatbot.jpg` },
+              { area: 'c-c', title: (<>CRM, Sales &amp;<br />Operations Automation</>), alt: 'CRM, Sales & Operations Automation', image: `${import.meta.env.BASE_URL}images/automate/crm-automation.jpg` },
+              { area: 'c-d', title: (<>Intelligent Document &amp;<br />Data Processing</>), alt: 'Intelligent Document & Data Processing', image: `${import.meta.env.BASE_URL}images/automate/document-ai.jpg` },
+              { area: 'c-f', title: (<>AI Knowledge Search &amp;<br />Internal Copilots</>), alt: 'AI Knowledge Search & Internal Copilots', image: `${import.meta.env.BASE_URL}images/automate/knowledge-search.jpg` },
+              { area: 'c-e', title: (<>Automated Reporting &amp;<br />Smart Decision Alerts</>), alt: 'Automated Reporting & Smart Decision Alerts', image: `${import.meta.env.BASE_URL}images/automate/smart-alerts.jpg` },
+            ].map((item) => (
+              <article key={item.alt} className={`card ${item.area}`}>
+                <img src={item.image} alt={item.alt} loading="lazy" />
+                <div className="shade" aria-hidden="true" />
+                <div className="content">
+                  <h3>{item.title}</h3>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {false && (
+{false && (
       <section className="border-y border-line bg-[#f8f5ed] py-20 lg:py-25">
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
           {/* Header */}
@@ -954,10 +881,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
               From Manual Workflows to Systems That Work While You Sleep
             </h2>
 
-            {/* Description */}
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              We don't automate for the sake of adding AI. We build practical workflows that reduce repetitive work, improve response times, and give your team better access to the information they need.
-            </p>
+
           </div>
 
           {/* Interactive Deliverables Docket Selector */}
@@ -1066,59 +990,64 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       )}
 
       {/* =========================================================================
-          05 — HOW WE WORK
+          05 — HOW WE WORK (MATCHING TECH & ENG LAYOUT WITH 1-LINE SUMMARY)
           ========================================================================= */}
-
-      <section className="how-we-work-ai">
+      <section
+        className="how-we-work-ai relative overflow-hidden bg-[#06403f] py-16 lg:py-20 text-[#eef2ff]"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 85% 70%, rgba(18, 148, 138, 0.4), transparent 55%)',
+        }}
+      >
         <style>{`
-.how-we-work-ai{min-height:100vh;display:flex;align-items:center;padding:4vh 0;background:radial-gradient(circle at 85% 70%,#12948a66,transparent 55%),#06403f;color:#eef2ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
-.how-we-work-ai *{box-sizing:border-box}
-.how-we-work-ai .wrap{width:min(1180px,90%);margin:auto}
-.how-we-work-ai .top{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;margin-bottom:4vh}
-.how-we-work-ai .top .label{color:#12e6c8;font-size:13px;font-weight:700;letter-spacing:.2em;margin-bottom:14px}
-.how-we-work-ai h2{font-size:clamp(28px,min(3.4vw,6vh),46px);line-height:1.18;margin:0;font-weight:700}
-.how-we-work-ai .top>p{color:#d3eeea;line-height:1.75;font-size:17px;padding-top:34px;margin:0}
-@media(max-width:860px){.how-we-work-ai .top>p{padding-top:0}}
-.how-we-work-ai .body{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.how-we-work-ai ul{list-style:none;display:grid;gap:min(34px,4vh);padding:0;margin:0}
-.how-we-work-ai li{display:flex;gap:16px;font-size:clamp(18px,1.6vw,23px);font-weight:600;line-height:1.4}
-.how-we-work-ai li i{flex:none;width:32px;height:32px;border:2px solid #12e6c8;border-radius:6px;color:#12e6c8;font-style:normal;font-size:18px;display:grid;place-items:center;margin-top:8px}
-.how-we-work-ai li small{display:block;font-size:13px;letter-spacing:.15em;color:#7ff5e3;margin-bottom:4px}
-.how-we-work-ai .art{position:relative;aspect-ratio:1.3;width:min(100%,74vh);justify-self:end}
-@media(max-width:860px){.how-we-work-ai .art{width:100%}}
+.how-we-work-ai .body{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:stretch}
+.how-we-work-ai ul{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:0;margin:0;height:100%}
+.how-we-work-ai li{display:flex;gap:16px;align-items:flex-start}
+.how-we-work-ai .art{position:relative;width:100%;height:100%;min-height:460px;justify-self:start;margin-left:-12px}
 .how-we-work-ai .cut{position:absolute;overflow:hidden;border:1px solid #12e6c844}
 .how-we-work-ai .cut img{position:absolute;object-fit:cover;object-position:50% 45%;max-width:none}
-.how-we-work-ai .back{left:18%;top:0;width:82%;height:74%}.how-we-work-ai .back img{left:-21.95%;top:0;width:121.95%;height:135.14%}
+.how-we-work-ai .back{left:18%;top:0;width:82%;height:74%}.how-we-work-ai .back img{left:-21.95%;top:0;width:121.95%;height:135.14%;filter:brightness(.55)}
 .how-we-work-ai .front{left:0;top:18%;width:84%;height:82%;box-shadow:0 0 0 8px #06403f}.how-we-work-ai .front img{left:0;top:-21.95%;width:119.05%;height:121.95%}
-.how-we-work-ai .back img{filter:brightness(.55)}
 @keyframes howUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .how-we-work-ai .how-item{opacity:0;transform:translateY(16px)}
 .how-we-work-ai .how-item.is-visible{animation:howUp .6s var(--d) both}
-@media(max-width:860px){.how-we-work-ai{min-height:auto;display:block;padding:56px 0}.how-we-work-ai .top,.how-we-work-ai .body{grid-template-columns:1fr;gap:28px}.how-we-work-ai .top{margin-bottom:36px}}
+@media(max-width:860px){.how-we-work-ai .body{grid-template-columns:1fr;gap:28px}.how-we-work-ai .art{width:100%;height:auto;aspect-ratio:1.3;min-height:0;margin-left:0}}
 @media(prefers-reduced-motion:reduce){.how-we-work-ai .how-item{opacity:1;transform:none;animation:none !important}}
         `}</style>
-        <div className="wrap" ref={howRef}>
-          <div className="top">
-            <div>
-              <p className="label">HOW WE WORK</p>
-              <h2>From Workflow Audit to Safe, Production-Ready Automation</h2>
-            </div>
-            <p>We start with the work your team actually does today, identify where automation creates the most value, design the system and guardrails, then test it against real-world conditions before expanding it.</p>
+        <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]" ref={howRef}>
+          <div className="mb-12 max-w-[680px]">
+            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#7FE3D6]">
+              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#12E6C8]" />
+              HOW WE WORK
+            </p>
+            <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-white md:text-[42px]">
+              From Workflow Audit to Safe, Production-Ready Automation
+            </h2>
           </div>
+
           <div className="body">
-            <ul>
-              {workStages.map((stage, index) => (
-                <li
-                  key={stage.number}
-                  className={`how-item${howSeen ? ' is-visible' : ''}`}
-                  style={{ ['--d' as string]: `${index * 0.12}s` }}
-                >
-                  <div>
-                    <small>STAGE {stage.number}</small>
-                    {toTitleCase(stage.title.replace(/^\d+\s*[??-]\s*/, ''))}
-                  </div>
-                </li>
-              ))}
+            <ul aria-label="AI automation delivery stages">
+              {workStages.map((stage, index) => {
+                const stageIcons = ['compass', 'shield', 'code', 'check-circle'] as const;
+                return (
+                  <li
+                    key={stage.number}
+                    className={`how-item group py-2 transition-opacity${howSeen ? ' is-visible' : ''}`}
+                    style={{ ['--d' as string]: `${index * 0.12}s` }}
+                  >
+                    <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] bg-[#12e6c8]/12 text-[#7ff5e3] transition-colors group-hover:bg-[#12e6c8]/22">
+                      <Icon name={stageIcons[index] || 'code'} className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-[20px] font-semibold leading-[1.3] text-white sm:text-[22px]">
+                        {toTitleCase(stage.title.replace(/^\d+\s*[—–-]+\s*/, ''))}
+                      </h3>
+                      <p className="mt-1.5 max-w-[46ch] text-[14px] leading-[1.6] text-[#c7e4df]">
+                        {stage.subtitle}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
             <div className="art">
               <div className="cut back">
@@ -1132,175 +1061,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
         </div>
       </section>
 
-      <section id="engagement-models" className="scroll-mt-24 border-b border-line bg-[#F4F9F9] py-16 lg:py-24">
-        <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div
-            ref={engagementRef}
-            className="max-w-3xl"
-            style={{ opacity: engagementSeen ? 1 : 0, transition: reduceMotion ? 'none' : 'opacity 700ms ease-out' }}
-          >
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0A8F84]">
-              FLEXIBLE WAYS TO WORK WITH US
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#12383A] md:text-4xl lg:text-5xl">
-              Choose the Automation Approach That Fits Your Business
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#56706F] md:text-lg">
-              Whether you're starting with one repetitive workflow or planning a broader automation program, we can begin with the highest-value opportunity and expand from there.
-            </p>
-          </div>
-
-          <div className="relative mt-12">
-            <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-              {engagementModels.map((model, idx) => {
-                const seen = engagementCardsSeen[idx];
-                const selected = selectedEngagement === idx;
-                return (
-                  <article
-                    key={model.id}
-                    ref={(el) => { engagementCardRefs.current[idx] = el; }}
-                    data-eng-index={idx}
-                    onClick={() => setSelectedEngagement(idx)}
-                    className="group/card relative flex h-full min-w-0 cursor-pointer flex-col rounded-[8px] bg-white p-[14px] transition-[background-color,transform,box-shadow] duration-300 ease-[ease] hover:-translate-y-[6px] hover:shadow-[0_20px_50px_rgba(0,0,0,0.18)] sm:p-5" 
-                    style={{
-                      opacity: reduceMotion ? 1 : seen ? 1 : 0,
-                      transform: reduceMotion ? 'none' : seen ? 'translateY(0)' : 'translateY(30px)',
-                      transitionProperty: reduceMotion ? 'background-color, transform, box-shadow, border-color' : 'background-color, opacity, transform, box-shadow, border-color',
-                      transitionDuration: reduceMotion ? '300ms' : '300ms, 700ms, 700ms, 300ms, 300ms',
-                      transitionTimingFunction: 'ease, ease, ease-out, ease, ease',
-                      transitionDelay: reduceMotion ? '0ms' : seen ? `${idx * 120}ms` : '0ms',
-                    }}
-                  >
-                    {model.popular && (
-                      <div className="absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#0F8277] px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md">
-                        {model.badge}
-                      </div>
-                    )}
-
-                    <div className="relative h-[210px] overflow-hidden rounded-[12px] bg-[#132b2a]" style={{ backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(45,212,191,0.16), transparent 65%)' }}>
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)', backgroundSize: '18px 18px' }} />
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-[58px] h-px bg-gradient-to-r from-transparent via-[rgba(94,234,212,0.28)] to-transparent" />
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 bottom-[44px] h-px bg-gradient-to-r from-transparent via-[rgba(255,255,255,0.10)] to-transparent" />
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 transition-shadow duration-300 group-hover/card:shadow-[inset_0_0_80px_rgba(0,128,128,0.08)]" />
-
-                      {idx === 0 && (
-                        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
-                          <div className="relative flex items-center justify-center">
-                            <span className="absolute h-[168px] w-[168px] rounded-full border border-[rgba(0,128,128,0.10)]" style={{ animation: (!reduceMotion && seen) ? 'engRingPulse 3s ease-in-out infinite' : 'none' }} />
-                            <span className="absolute h-[168px] w-[168px] rounded-full" style={{ animation: (!reduceMotion && seen) ? 'engOrbit 6s linear infinite' : 'none' }}>
-                              <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-[#70f0dc] shadow-[0_0_12px_rgba(112,240,220,0.8)]" />
-                            </span>
-                            <span className="absolute h-[128px] w-[128px] rounded-full border border-[rgba(0,128,128,0.16)]" style={{ animation: (!reduceMotion && seen) ? 'engRingPulse 3s ease-in-out infinite 0.2s' : 'none' }} />
-                            <span className="absolute h-[94px] w-[94px] rounded-full border border-[rgba(0,128,128,0.24)]" style={{ animation: (!reduceMotion && seen) ? 'engRingPulse 3s ease-in-out infinite 0.4s' : 'none' }} />
-                            <span className="absolute h-[72px] w-[72px] rounded-[20px] bg-[rgba(0,128,128,0.12)] blur-xl transition-all duration-300 group-hover/card:bg-[rgba(0,128,128,0.20)] group-hover/card:blur-2xl" />
-                            <div className="relative flex h-[72px] w-[72px] items-center justify-center rounded-[20px] text-white shadow-[0_10px_30px_rgba(0,128,128,0.28)] transition-shadow duration-300 group-hover/card:shadow-[0_14px_36px_rgba(0,128,128,0.34)]" style={{ background: 'linear-gradient(135deg, #2AA7A0 0%, #0F7F78 100%)' }}>
-                              <svg viewBox="0 0 24 24" fill="none" className="h-8 w-8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                                <circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-                              </svg>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {idx === 1 && (
-                        <div aria-hidden="true" className="absolute inset-0">
-                          <svg viewBox="0 0 320 200" className="absolute inset-0 h-full w-full">
-                            <defs>
-                              <radialGradient id="globeFadeAi" cx="50%" cy="45%" r="50%">
-                                <stop offset="0%" stopColor="#0F8277" stopOpacity="0.9" />
-                                <stop offset="100%" stopColor="#0F8277" stopOpacity="0.15" />
-                              </radialGradient>
-                            </defs>
-                            <g style={{ transformOrigin: '160px 105px', animation: (!reduceMotion && seen) ? 'engGlobeSpin 28s linear infinite' : 'none' }}>
-                              <ellipse cx="160" cy="105" rx="72" ry="72" fill="none" stroke="rgba(0,128,128,0.16)" />
-                              <ellipse cx="160" cy="105" rx="72" ry="28" fill="none" stroke="rgba(0,128,128,0.20)" />
-                              <ellipse cx="160" cy="105" rx="72" ry="52" fill="none" stroke="rgba(0,128,128,0.12)" />
-                              <ellipse cx="160" cy="105" rx="28" ry="72" fill="none" stroke="rgba(0,128,128,0.16)" />
-                              <line x1="88" y1="105" x2="232" y2="105" stroke="rgba(0,128,128,0.12)" />
-                              {[[130,70],[160,58],[190,72],[210,100],[196,138],[160,152],[124,136],[108,100],[145,92],[178,92],[160,118],[145,126],[176,126]].map(([cx,cy],p) => (
-                                <circle key={p} cx={cx} cy={cy} r={p % 3 === 0 ? 2.2 : 1.5} fill="url(#globeFadeAi)" opacity={0.8 - (p % 4) * 0.08} />
-                              ))}
-                            </g>
-                            <path d="M86 66 C 110 72, 128 84, 145 96" fill="none" stroke="rgba(0,128,128,0.35)" strokeDasharray="3 4" />
-                            <path d="M246 78 C 225 84, 205 92, 190 100" fill="none" stroke="rgba(0,128,128,0.35)" strokeDasharray="3 4" />
-                            <path d="M232 150 C 210 145, 190 136, 176 126" fill="none" stroke="rgba(0,128,128,0.35)" strokeDasharray="3 4" />
-                            <circle cx="145" cy="96" r="3" fill="#0F8277" />
-                            <circle cx="190" cy="100" r="3" fill="#0F8277" />
-                            <circle cx="176" cy="126" r="3" fill="#0F8277" />
-                          </svg>
-                          {[
-                            { label: 'Design', style: { left: '18px', top: '44px' } as React.CSSProperties, delay: '0s' },
-                            { label: 'Engineering', style: { right: '14px', top: '56px' } as React.CSSProperties, delay: '0.6s' },
-                            { label: 'Growth', style: { right: '28px', bottom: '26px' } as React.CSSProperties, delay: '1.2s' },
-                          ].map((pin) => (
-                            <span key={pin.label} className="absolute inline-flex items-center gap-1.5 rounded-full border border-[#cfe0dc] bg-white/95 px-2.5 py-1 text-[11px] text-ink shadow-sm" style={{ ...pin.style, animation: (!reduceMotion && seen) ? `engPinFloat 4s ease-in-out infinite ${pin.delay}` : 'none' }}>
-                              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                              {pin.label}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {idx === 2 && (
-                        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
-                          <svg viewBox="0 0 240 150" className="h-[170px] w-[240px]">
-                            {Array.from({ length: 25 }).map((_, tick) => {
-                              const angle = -180 + (tick * 180) / 24;
-                              const rad = (angle * Math.PI) / 180;
-                              const cx = 120; const cy = 110; const inner = 58; const outer = tick % 2 === 0 ? 78 : 70;
-                              const x1 = cx + inner * Math.cos(rad); const y1 = cy + inner * Math.sin(rad);
-                              const x2 = cx + outer * Math.cos(rad); const y2 = cy + outer * Math.sin(rad);
-                              const active = tick >= 14;
-                              return <line key={tick} x1={x1} y1={y1} x2={x2} y2={y2} stroke={active ? '#0F8277' : 'rgba(23,59,56,0.22)'} strokeWidth={active ? 2.2 : 1.4} strokeLinecap="round" />;
-                            })}
-                            <path d="M44 110 A 76 76 0 0 1 196 110" fill="none" stroke="rgba(23,59,56,0.10)" strokeWidth="8" strokeLinecap="round" />
-                            <path d="M44 110 A 76 76 0 0 1 196 110" fill="none" stroke="rgba(0,128,128,0.35)" strokeWidth="8" strokeLinecap="round" strokeDasharray="170 240" />
-                            <g style={{ transformOrigin: '120px 110px', transform: (!reduceMotion && seen) ? undefined : 'rotate(-18deg)', animation: (!reduceMotion && seen) ? 'engNeedleSweep 6s ease-in-out infinite alternate' : 'none' }}>
-                              <line x1="120" y1="110" x2="178" y2="110" stroke="#0F8277" strokeWidth="2.5" strokeLinecap="round" />
-                              <circle cx="120" cy="110" r="5" fill="#0F8277" />
-                            </g>
-                            <circle cx="176" cy="82" r="5" fill="#0F8277" />
-                            <circle cx="176" cy="82" r="9" fill="rgba(0,128,128,0.12)" />
-                          </svg>
-                          <span className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center rounded-full border border-[#cfe0dc] bg-white/95 px-3 py-1 text-[11px] text-ink shadow-sm">Outcome</span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex flex-1 flex-col pl-2">
-                      <h3 className="mt-5 pb-2 font-heading text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink">{model.name}</h3>
-                      <p className="mt-2 text-[14px] leading-[1.6] text-muted">{model.bestFor}</p>
-
-                      <ul className="mt-[18px] grid gap-[10px]">
-                        {model.features.slice(0, 3).map((feat) => (
-                          <li key={feat} className="flex items-start gap-[10px] text-[14px] leading-6 text-[#445552]">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true">
-                              <path d="M20 6 9 17l-5-5" />
-                            </svg>
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="mt-auto pt-5">
-                        <button
-                          onClick={(e) => { e.stopPropagation(); onBookCall(); }}
-                          className="group/btn inline-flex w-full items-center justify-between px-1 py-[13px] text-[14px] font-semibold text-accent transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                        >
-                          <span>{model.ctaText}</span>
-                          <Icon name="arrow" className="h-4 w-4 -rotate-45 transition-transform duration-200 group-hover/btn:-translate-y-[3px] group-hover/btn:translate-x-[3px]" />
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
+{/* =========================================================================
           06 ? SELECTED AUTOMATION WORK (home-style case studies)
           ========================================================================= */}
       <section id="case-studies" className="scroll-mt-24 border-b border-line bg-white py-16 lg:py-24">
@@ -1310,9 +1071,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
             <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.12] tracking-[-1.2px] text-ink md:text-[42px]">
               Turning Repetitive Work Into Reliable Systems
             </h2>
-            <p className="mt-4 max-w-[680px] text-[15px] leading-7 text-muted md:text-[16px]">
-              The goal isn't simply to add AI. It's to remove unnecessary manual work while keeping people, data, and business decisions in the right places.
-            </p>
+
           </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-6 lg:mt-12">
@@ -1363,45 +1122,432 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
         </div>
       </section>
 
-      <section id="faq" className="border-b border-line bg-ivory py-16 lg:py-24">
-        <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-            <div className="max-w-[520px]">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">FAQ</p>
-              <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.12] tracking-[-1.2px] text-ink md:text-[42px]">
-                Practical Answers Before You Start
-              </h2>
-              <p className="mt-4 max-w-[440px] text-[15px] leading-7 text-muted md:text-[16px]">
-                Straightforward guidance regarding system compatibility, guardrails, security boundaries, and operational measurement.
+      {/* =========================================================
+          07. CLIENT TESTIMONIALS (EXACT HOME PAGE CARD SIZE & UI)
+         ========================================================= */}
+      <section className="scroll-mt-24 overflow-hidden bg-[#eaf2ed] px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+        <div className="relative z-10 mx-auto mb-8 max-w-[960px] text-center sm:mb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+            CLIENT STORIES
+          </p>
+          <h2 className="mt-3 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+            Real automation outcomes, built together.
+          </h2>
+        </div>
+
+        <div className="relative mx-auto flex max-w-[1400px] items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="absolute left-[6%] right-[6%] top-1/2 z-0 hidden h-5 -translate-y-1/2 rounded-full bg-white shadow-sm min-[1440px]:block"
+          />
+          {testimonialSideCards.map((card) => (
+            <div
+              key={card.id}
+              aria-hidden="true"
+              className={`absolute top-1/2 z-10 hidden -translate-y-1/2 overflow-hidden border-[9px] border-white bg-white shadow-[0_16px_38px_rgba(35,38,38,0.14)] min-[1440px]:block ${
+                card.side === 'left'
+                  ? card.size === 'small'
+                    ? 'left-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                    : 'left-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+                  : card.size === 'small'
+                    ? 'right-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                    : 'right-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+              }`}
+            >
+              <img
+                src={testimonials[(activeTestimonial + card.offset) % testimonials.length].image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          ))}
+
+          <article className="relative z-20 grid w-full max-w-[900px] overflow-hidden rounded-[8px] bg-white p-3 shadow-[0_24px_70px_rgba(35,38,38,0.14)] sm:p-4 lg:min-h-[440px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-2">
+            <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-7 lg:py-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-accent">
+                {activeTestimonialItem.category}
               </p>
-              <button onClick={onBookCall} className="mt-8 inline-flex items-center gap-2 rounded-[8px] bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006969]">
-                Talk to Us
-                <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-              </button>
+              <h3 className="mt-3 max-w-[380px] font-heading text-[27px] font-semibold leading-[1.12] tracking-[-1.2px] text-[#12243a] sm:text-[32px] lg:text-[32px]">
+                {activeTestimonialItem.heading}
+              </h3>
+              <blockquote className="mt-5 max-w-[410px] font-sans text-[18px] leading-[1.6] text-[#172a42] sm:mt-6 sm:text-[19px] lg:text-[20px]">
+                &ldquo;{activeTestimonialItem.quote}&rdquo;
+              </blockquote>
+
+              <footer className="mt-5 flex flex-wrap gap-2 sm:mt-auto sm:pt-5">
+                <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs font-semibold text-[#27384b]">
+                  {activeTestimonialItem.name}
+                </span>
+                <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs text-[#52606d]">
+                  {activeTestimonialItem.role}
+                </span>
+              </footer>
+
+              <div className="mt-4 flex items-center justify-between border-t border-[#edf0f2] pt-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                  Client story
+                </span>
+                <div className="flex items-center gap-2" role="group" aria-label="Client story navigation">
+                  <span className="mr-1 font-mono text-xs font-medium text-muted" aria-live="polite">
+                    0{activeTestimonial + 1} / 0{testimonials.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Previous client story"
+                    onClick={() => setActiveTestimonial((index) => (index - 1 + testimonials.length) % testimonials.length)}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+                  >
+                    <Icon name="chevron-right" className="rotate-180" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next client story"
+                    onClick={() => setActiveTestimonial((index) => (index + 1) % testimonials.length)}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+                  >
+                    <Icon name="chevron-right" />
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <div className="divide-y divide-[#e7e3dc] border-y border-[#e7e3dc]">
+            <div className="relative min-h-[300px] overflow-hidden rounded-[8px] bg-sage sm:min-h-[390px] lg:min-h-[408px]">
+              <img
+                src={activeTestimonialItem.image}
+                alt={activeTestimonialItem.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-5 pt-16 sm:px-7 sm:pb-7">
+                <p className="font-heading text-lg font-semibold text-white sm:text-xl">
+                  {activeTestimonialItem.name}
+                </p>
+                <p className="mt-1 text-sm text-white/85">{activeTestimonialItem.role}</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* =========================================================
+          08. WHY CHOOSE US (BELOW TESTIMONIALS)
+         ========================================================= */}
+      <section id="engagement-models" className="relative isolate overflow-hidden border-t border-[#E6E5DF] bg-[#F8F7F3] py-14 text-[#0F2E2B] lg:py-16 scroll-mt-24">
+        <div ref={whyRef} className="relative mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
+          {(() => {
+            const heading = 'Why Teams Choose Our AI Automation Services';
+            const headingWords = heading.split(' ');
+            const gaugeStages = [
+              { label: 'DISCOVERY', short: 'Discovery', angle: -75, detail: 'We find where AI will save time or money first.' },
+              { label: 'DATA', short: 'Data', angle: -45, detail: 'Your data cleaned and organized so models can use it.' },
+              { label: 'MODEL', short: 'Model', angle: -15, detail: 'The right approach for each task, built or selected for you.' },
+              { label: 'INTEGRATION', short: 'Integration', angle: 15, detail: 'AI connected to your CRM, ERP, and daily tools.' },
+              { label: 'DEPLOYMENT', short: 'Deployment', angle: 45, detail: 'Secure rollout with testing before it reaches users.' },
+              { label: 'MONITORING', short: 'Monitoring', angle: 75, detail: 'Ongoing checks on accuracy, cost, and performance.' },
+            ];
+            const stackItems = [
+              'LLM integration',
+              'Chatbots & assistants',
+              'Document processing',
+              'Workflow automation',
+              'Predictive analytics',
+              'API & CRM integration',
+            ];
+
+            const polarToCartesian = (cx: number, cy: number, r: number, angleDeg: number) => {
+              const rad = ((angleDeg - 90) * Math.PI) / 180;
+              return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+            };
+            const arcSegmentPath = (cx: number, cy: number, rIn: number, rOut: number, startDeg: number, endDeg: number) => {
+              const p1 = polarToCartesian(cx, cy, rOut, startDeg);
+              const p2 = polarToCartesian(cx, cy, rOut, endDeg);
+              const p3 = polarToCartesian(cx, cy, rIn, endDeg);
+              const p4 = polarToCartesian(cx, cy, rIn, startDeg);
+              return `M ${p1.x} ${p1.y} A ${rOut} ${rOut} 0 0 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rIn} ${rIn} 0 0 0 ${p4.x} ${p4.y} Z`;
+            };
+            const activeNeedleAngle = gaugeStages[whyGaugeStep].angle;
+
+            const handleTiltMove = (e: React.MouseEvent<HTMLElement>) => {
+              if (reduceMotion) return;
+              const el = e.currentTarget;
+              const r = el.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width;
+              const y = (e.clientY - r.top) / r.height;
+              const rx = (0.5 - y) * 4;
+              const ry = (x - 0.5) * 5;
+              el.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+              el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+              el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+            };
+            const handleTiltLeave = (e: React.MouseEvent<HTMLElement>) => {
+              const el = e.currentTarget;
+              el.style.transform = '';
+              el.style.removeProperty('--mx');
+              el.style.removeProperty('--my');
+            };
+
+            const baseCard: React.CSSProperties = {
+              borderRadius: 12, padding: '22px 24px', border: '1px solid transparent',
+              boxShadow: '0 8px 24px rgba(15,46,43,0.05)',
+              transition: reduceMotion ? 'none' : 'transform 420ms cubic-bezier(0.22,1,0.36,1), box-shadow 300ms ease, opacity 700ms cubic-bezier(0.22,1,0.36,1)',
+              transformStyle: 'preserve-3d', position: 'relative', overflow: 'hidden',
+              background: 'linear-gradient(#FFFFFF,#FFFFFF) padding-box, radial-gradient(220px circle at var(--mx, -20%) var(--my, -20%), rgba(0,122,120,0.75), rgba(15,46,43,0.10) 60%) border-box',
+            };
+            const reveal = (from: 'left' | 'right', delay: number): React.CSSProperties => ({
+              opacity: whySeen || reduceMotion ? 1 : 0,
+              transform: whySeen || reduceMotion ? undefined : `translate3d(${from === 'left' ? '-28px' : '28px'}, 14px, 0)`,
+              transitionDelay: reduceMotion ? '0ms' : `${delay}ms`,
+            });
+            const lightCard: React.CSSProperties = { ...baseCard, color: '#0F2E2B' };
+            const darkCard: React.CSSProperties = { ...baseCard, color: '#FFFFFF', boxShadow: '0 14px 34px rgba(15,61,57,0.20)', background: 'linear-gradient(145deg,#0F3D39 0%,#082825 100%) padding-box, radial-gradient(240px circle at var(--mx, -20%) var(--my, -20%), rgba(127,217,211,0.70), rgba(255,255,255,0.12) 60%) border-box' };
+
+            return (
+              <>
+                <div className="mb-8 max-w-[760px]">
+                  <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#007A78]">
+                    <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#007A78]" />
+                    WHY CHOOSE US
+                  </p>
+                  <h2 className="mt-3 font-heading text-[32px] font-bold leading-[1.14] tracking-[-0.02em] text-[#0F2E2B] md:text-[40px]">
+                    {headingWords.map((word, wi) => (
+                      <span key={`${word}-${wi}`} className="mr-[0.28em] inline-block overflow-hidden align-top">
+                        <span className={`inline-block ${wi >= headingWords.length - 3 ? 'text-[#007A78]' : ''}`} style={{ opacity: whySeen || reduceMotion ? 1 : 0, transform: whySeen || reduceMotion ? 'translateY(0)' : 'translateY(110%)', transition: reduceMotion ? 'none' : `transform 700ms cubic-bezier(0.22,1,0.36,1) ${wi * 55}ms, opacity 700ms cubic-bezier(0.22,1,0.36,1) ${wi * 55}ms` }}>{word}</span>
+                      </span>
+                    ))}
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-stretch">
+                  <div className="flex flex-col gap-5">
+                    {/* Card 1 (dark): End-to-end AI delivery */}
+                    <article onMouseMove={handleTiltMove} onMouseLeave={(e) => { handleTiltLeave(e); setWhyGaugePaused(false); }} onMouseEnter={() => setWhyGaugePaused(true)} onFocus={() => setWhyGaugePaused(true)} onBlur={() => setWhyGaugePaused(false)} style={{ ...darkCard, ...reveal('left', 0) }} className="flex flex-1 flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-white/15 bg-white/10 text-[#7FD9D3]">
+                            <Icon name="spark" className="h-4.5 w-4.5" />
+                          </span>
+                          <h3 className="font-['Manrope'] text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-white sm:text-[24px]">End-to-end AI delivery</h3>
+                        </div>
+                        <p className="mt-2.5 max-w-[52ch] text-[14px] leading-[1.65] text-[#D7EAE8]">Complete support from identifying the right use case to building, integrating, deploying, and monitoring AI in your business.</p>
+                      </div>
+                      <div className="mt-5 rounded-[10px] border border-white/10 bg-black/20 px-4 pb-3 pt-4">
+                        <svg viewBox="0 0 420 168" className="mx-auto w-full max-w-[360px] overflow-visible" aria-label="End-to-end AI delivery gauge" role="img">
+                          {gaugeStages.map((stage, i) => {
+                            const startDeg = -88 + i * 30; const endDeg = startDeg + 26; const isCurrent = whyGaugeStep === i;
+                            return (
+                              <g key={stage.label} className="cursor-pointer" tabIndex={0} role="button" aria-label={`Show ${stage.short} detail`} aria-pressed={isCurrent} onClick={() => setWhyGaugeStep(i)} onMouseEnter={() => setWhyGaugeStep(i)} onFocus={() => { setWhyGaugeStep(i); setWhyGaugePaused(true); }} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setWhyGaugeStep(i); } }}>
+                                <path d={arcSegmentPath(210, 152, 72, 108, startDeg, endDeg)} fill={isCurrent ? '#7FD9D3' : 'rgba(255,255,255,0.16)'} style={{ transformOrigin: '210px 152px', transform: isCurrent ? 'scale(1.05)' : 'scale(1)', opacity: isCurrent ? 1 : 0.85, transition: reduceMotion ? 'none' : 'transform 320ms cubic-bezier(0.22,1,0.36,1), opacity 320ms ease, fill 320ms ease' }} />
+                              </g>
+                            );
+                          })}
+                          <text x="86" y="140" textAnchor="end" className={`cursor-pointer text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 0 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`} onClick={() => setWhyGaugeStep(0)}>DISCOVERY</text>
+                          <text x="102" y="88" textAnchor="end" className={`cursor-pointer text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 1 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`} onClick={() => setWhyGaugeStep(1)}>DATA</text>
+                          <text x="158" y="34" textAnchor="end" className={`cursor-pointer text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 2 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`} onClick={() => setWhyGaugeStep(2)}>MODEL</text>
+                          <text x="262" y="34" textAnchor="start" className={`cursor-pointer text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 3 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`} onClick={() => setWhyGaugeStep(3)}>INTEGRATION</text>
+                          <text x="318" y="88" textAnchor="start" className={`cursor-pointer text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 4 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`} onClick={() => setWhyGaugeStep(4)}>DEPLOYMENT</text>
+                          <text x="334" y="140" textAnchor="start" className={`cursor-pointer text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 5 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`} onClick={() => setWhyGaugeStep(5)}>MONITORING</text>
+                          <g style={{ transformOrigin: '210px 152px', transform: `rotate(${activeNeedleAngle}deg)`, transition: reduceMotion ? 'none' : 'transform 650ms cubic-bezier(0.34, 1.4, 0.64, 1)' }}>
+                            <line x1="210" y1="152" x2="210" y2="92" stroke="#DFF7F5" strokeWidth="2.5" strokeLinecap="round" />
+                            <polygon points="210,84 205,96 215,96" fill="#DFF7F5" />
+                          </g>
+                          <circle cx="210" cy="152" r="7" fill="#DFF7F5" />
+                          <circle cx="210" cy="152" r="13" fill="rgba(223,247,245,0.14)" />
+                        </svg>
+                        <p className="mt-1.5 text-center text-[13px] font-medium text-[#DFF7F5]">
+                          <span className="font-bold uppercase tracking-[0.08em] text-[#7FD9D3]">{gaugeStages[whyGaugeStep].short}:</span>{' '}
+                          {gaugeStages[whyGaugeStep].detail}
+                        </p>
+                      </div>
+                    </article>
+
+                    {/* Card 5: Secure and responsible AI */}
+                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('left', 120) }}>
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#007A78]/10 text-[#007A78]">
+                          <Icon name="shield" className="h-4.5 w-4.5" />
+                        </span>
+                        <h3 className="font-['Manrope'] text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#0F2E2B]">Secure and responsible AI</h3>
+                      </div>
+                      <p className="mt-2.5 max-w-[54ch] text-[14px] leading-[1.65] text-[#4A5F5C]">Role-based access, audit logs, and human review steps, so AI decisions stay controlled, explainable, and compliant with your policies.</p>
+                    </article>
+
+                    {/* Card 6: Measured business impact + progress line */}
+                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('left', 240) }}>
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#007A78]/10 text-[#007A78]">
+                          <Icon name="chart" className="h-4.5 w-4.5" />
+                        </span>
+                        <h3 className="font-['Manrope'] text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#0F2E2B]">Measured business impact</h3>
+                      </div>
+                      <p className="mt-2.5 max-w-[54ch] text-[14px] leading-[1.65] text-[#4A5F5C]">Clear success metrics agreed upfront, with regular reviews of accuracy, cost, and time saved.</p>
+                      <div className="mt-5" aria-hidden="true">
+                        <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A5F5C]">
+                          <span>PROJECT PROGRESS</span>
+                          <span className="text-[#007A78]">ON TRACK</span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#D9E4E2]">
+                          <div className="h-full rounded-full bg-gradient-to-r from-[#007A78] to-[#12E6C8]" style={{ width: whySeen || reduceMotion ? '100%' : '0%', transition: reduceMotion ? 'none' : 'width 1400ms cubic-bezier(0.22,1,0.36,1) 450ms' }} />
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+
+                  <div className="flex flex-col gap-5">
+                    {/* Card 2: 100% Data privacy and ownership */}
+                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('right', 80) }}>
+                      <div className="flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#007A78]/10 text-[#007A78]">
+                            <Icon name="check-circle" className="h-4.5 w-4.5" />
+                          </span>
+                          <h3 className="font-['Manrope'] text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#0F2E2B]">Data privacy and ownership</h3>
+                        </div>
+                        <span className="font-['Manrope'] text-[34px] font-bold leading-none tracking-[-0.03em] text-[#007A78]">100%</span>
+                      </div>
+                      <p className="mt-2.5 max-w-[54ch] text-[14px] leading-[1.65] text-[#4A5F5C]">Your data stays yours. It is never used to train outside models without your approval, and you keep ownership of every workflow and model we build.</p>
+                    </article>
+
+                    {/* Card 3: Weeks + flow diagram + bars */}
+                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('right', 180) }}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#007A78]/10 text-[#007A78]">
+                            <Icon name="zap" className="h-4.5 w-4.5" />
+                          </span>
+                          <h3 className="font-['Manrope'] text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#0F2E2B]">Automation that saves real time</h3>
+                        </div>
+                        <span className="font-['Manrope'] text-[26px] font-bold leading-none tracking-[-0.02em] text-[#007A78]">Weeks</span>
+                      </div>
+                      <p className="mt-2.5 max-w-[54ch] text-[14px] leading-[1.65] text-[#4A5F5C]">Repetitive tasks such as data entry, document handling, and support triage move to automated workflows, so your team focuses on higher-value work.</p>
+                      <div className="mt-4" aria-label="Automation flow from input to action" role="img">
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          {[{ label: 'INPUT', value: 'Capture' }, { label: 'AI MODEL', value: 'Decide' }, { label: 'ACTION', value: 'Automate' }].map((node, i) => (
+                            <div key={node.label} className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+                              <div className="min-w-0 flex-1 rounded-[8px] border border-[#D7E3E1] bg-[#FBFCFA] px-2.5 py-2 text-center">
+                                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[#4A5F5C]">{node.label}</p>
+                                <p className="mt-0.5 font-['Manrope'] text-[14px] font-semibold leading-none text-[#0F2E2B]">{node.value}</p>
+                              </div>
+                              {i < 2 && (<div className="relative h-px w-4 shrink-0 overflow-hidden bg-[#CFE1DE] sm:w-6" aria-hidden="true"><span className="absolute inset-y-0 left-0 w-4 rounded-full bg-[#007A78]" style={{ opacity: whySeen && !reduceMotion ? 1 : 0, animation: whySeen && !reduceMotion ? `whyFlow 1.8s ease-in-out ${i * 0.25}s infinite` : 'none' }} /></div>)}
+                            </div>
+                          ))}
+                        </div>
+                        <div className="mt-3 flex h-7 items-end gap-1.5" aria-hidden="true">
+                          {[28, 44, 38, 58, 52, 74, 66, 90].map((h, i) => (
+                            <span key={i} className="flex-1 rounded-t-[3px] bg-[#007A78]" style={{ height: whySeen || reduceMotion ? `${h}%` : '10%', opacity: 0.25 + i * 0.08, transformOrigin: 'bottom', animation: whySeen && !reduceMotion ? `whyPulse 2.2s ease-in-out ${i * 0.12}s infinite` : 'none', transition: reduceMotion ? 'none' : `height 800ms cubic-bezier(0.22,1,0.36,1) ${i * 80}ms` }} />
+                          ))}
+                        </div>
+                      </div>
+                    </article>
+
+                    {/* Card 4: Proven AI toolkit + chips + AI CORE diagram */}
+                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('right', 280) }} className="flex flex-1 flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#007A78]/10 text-[#007A78]">
+                            <Icon name="cpu" className="h-4.5 w-4.5" />
+                          </span>
+                          <h3 className="font-['Manrope'] text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#0F2E2B]">Proven AI toolkit</h3>
+                        </div>
+                        <p className="mt-2.5 max-w-[54ch] text-[14px] leading-[1.65] text-[#4A5F5C]">Reliable models, automation platforms, and data tools chosen for accuracy, cost, and ease of maintenance.</p>
+                      </div>
+                      <div className="mt-4">
+                        <div className="flex flex-wrap gap-2">
+                          {stackItems.map((item, i) => (
+                            <span key={item} className="rounded-full border border-[#D7E3E1] bg-[#FBFCFA] px-3.5 py-1.5 text-[12px] font-semibold text-[#0F2E2B]" style={{ opacity: whySeen || reduceMotion ? 1 : 0, transform: whySeen || reduceMotion ? 'translateY(0)' : 'translateY(10px)', transition: reduceMotion ? 'none' : `opacity 450ms ease ${i * 70}ms, transform 450ms ease ${i * 70}ms` }}>{item}</span>
+                          ))}
+                        </div>
+                        <div className="mt-5 flex items-center gap-3" aria-hidden="true">
+                          <div className="flex flex-1 flex-col gap-1.5">
+                            {[0, 1, 2].map((line) => (<span key={line} className="relative h-px overflow-hidden bg-[#D7E3E1]"><span className="absolute inset-y-0 left-0 w-10 rounded-full bg-[#007A78]" style={{ opacity: whySeen && !reduceMotion ? 1 : 0, animation: whySeen && !reduceMotion ? `whyFlow 2.4s ease-in-out ${line * 0.35}s infinite` : 'none' }} /></span>))}
+                          </div>
+                          <span className="inline-flex h-9 min-w-[96px] items-center justify-center rounded-full border border-[#BFD8D5] bg-white px-4 text-[11px] font-bold uppercase tracking-[0.1em] text-[#007A78] shadow-sm">AI CORE</span>
+                          <div className="flex flex-1 flex-col gap-1.5">
+                            {[0, 1, 2].map((line) => (<span key={line} className="relative h-px overflow-hidden bg-[#D7E3E1]"><span className="absolute inset-y-0 left-0 w-10 rounded-full bg-[#007A78]" style={{ opacity: whySeen && !reduceMotion ? 1 : 0, animation: whySeen && !reduceMotion ? `whyFlow 2.4s ease-in-out ${line * 0.35}s infinite` : 'none' }} /></span>))}
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+                <style>{`@keyframes whyFlow{0%{transform:translateX(-20px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(220px);opacity:0}}@keyframes whyPulse{0%,100%{transform:scaleY(0.72);opacity:.45}50%{transform:scaleY(1);opacity:1}}`}</style>
+              </>
+            );
+          })()}
+        </div>
+      </section>
+
+      <section id="faq" className="border-b border-[#E7E7E7] bg-white py-16 lg:py-20" aria-labelledby="ai-faq-heading">
+        <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-12 xl:gap-16">
+            <div className="max-w-[680px]">
+              <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0F7B73]">
+                <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#0F7B73]" />
+                FAQ
+              </p>
+              <h2
+                id="ai-faq-heading"
+                className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#12332F] md:text-[42px]"
+              >
+                Frequently asked questions
+              </h2>
+            </div>
+
+            <div className="flex flex-col gap-[10px] lg:pt-[34px]" role="presentation">
               {faqList.slice(0, 5).map((item, idx) => {
                 const isOpen = !!openFaq[idx];
+                const panelId = `ai-faq-panel-${idx}`;
+                const buttonId = `ai-faq-button-${idx}`;
                 return (
-                  <div key={idx} className="bg-transparent">
-                    <button
-                      onClick={() => toggleFaq(idx)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-6 py-5 text-left"
+                  <div
+                    key={idx}
+                    className="border-b border-[#DCE6E3] last:border-b-0"
+                  >
+                    <h3 className="m-0">
+                      <button
+                        id={buttonId}
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggleFaq(idx)}
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2"
+                      >
+                        <span className="pr-2 font-heading text-[17px] font-medium leading-[1.45] text-[#12332F]">
+                          {item.q}
+                        </span>
+                        <svg
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          aria-hidden="true"
+                          className={`h-4 w-4 shrink-0 text-[#5F6F6C] transition-transform duration-200 motion-reduce:transition-none ${
+                            isOpen ? 'rotate-180' : 'rotate-0'
+                          }`}
+                        >
+                          <path
+                            d="M5 7.5 10 12.5 15 7.5"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </h3>
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      className="grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none"
+                      style={{ gridTemplateRows: isOpen ? '1fr' : '0fr', opacity: isOpen ? 1 : 0 }}
                     >
-                      <span className="font-heading text-[18px] font-semibold leading-[1.35] tracking-[-0.3px] text-[#1f3a37] md:text-[20px]">
-                        {item.q}
-                      </span>
-                      <span className={`shrink-0 text-accent transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
-                        <Icon name="chevron-down" className="h-5 w-5" />
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="pb-6 pr-10 text-[15px] leading-7 text-muted">
-                        {item.a}
+                      <div className="overflow-hidden">
+                        <p className="max-w-[640px] pb-5 pr-10 text-[15px] leading-[1.7] text-[#5F6F6C]">
+                          {item.a}
+                        </p>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
@@ -1421,9 +1567,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
             <h2 className="mt-5 max-w-[620px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-white md:text-[42px]">
               Turn Manual Work Into <span className="text-[#7ed9cb]">Systems That Run Smarter</span>
             </h2>
-            <p className="mt-6 max-w-[520px] text-[15px] leading-7 text-white/75 md:text-[16px]">
-              If your team is spending too much time copying data, chasing approvals, answering repetitive questions, or searching through documents, let's identify what can be automated safely and build it into your existing workflow.
-            </p>
+
 
             <button onClick={onBookCall} className="btn-shine mt-8 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[#2ea88d] px-6 text-sm font-semibold text-white transition hover:bg-[#28987f]">
               Start a Conversation
@@ -1470,7 +1614,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
                 Book your strategy call
                 <Icon name="arrow" className="h-4 w-4 -rotate-45" />
               </button>
-              <p className="text-xs text-muted">We?ll reply within one business day. No spam.</p>
+              <p className="text-xs text-muted">We'll reply within one business day. No spam.</p>
             </div>
           </form>
         </div>

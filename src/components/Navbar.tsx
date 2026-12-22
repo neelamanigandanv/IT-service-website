@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Icon } from './icons';
 import { PageId } from '../types';
 
@@ -58,10 +58,10 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
     'digital-growth',
   ].includes(currentPage);
   const isInsightsActive = ['blog', 'case-studies'].includes(currentPage);
-  const useLightHeaderContent = false;
-  const activeNavLink = 'text-accent';
-  const inactiveNavLink = 'text-ink hover:text-accent';
-  const headerBackground = scrolled ? 'border-line/70 bg-ivory/95 backdrop-blur-md shadow-[0_4px_20px_rgba(35,38,38,0.05)]' : 'border-transparent bg-ivory';
+  const useLightHeaderContent = (currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting') && !scrolled;
+  const activeNavLink = useLightHeaderContent ? 'text-[#12E6C8]' : 'text-accent';
+  const inactiveNavLink = useLightHeaderContent ? 'text-white/90 hover:text-[#12E6C8]' : 'text-ink hover:text-accent';
+  const headerBackground = useLightHeaderContent ? 'border-transparent bg-transparent' : scrolled ? 'border-line/70 bg-ivory/95 backdrop-blur-md shadow-[0_4px_20px_rgba(35,38,38,0.05)]' : 'border-transparent bg-ivory';
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${headerBackground}`}>
@@ -71,8 +71,8 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
           aria-label="Nexora home"
           className={`flex min-h-11 items-center gap-2.5 font-heading text-[27px] font-bold tracking-[-1.3px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${useLightHeaderContent ? 'text-white' : 'text-[#14403A]'}`}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-xl tracking-[-3px] text-white">n/</span>
-          nexora<span className="-ml-2 text-accent">.</span>
+          <span className={`flex h-8 w-8 items-center justify-center rounded-md text-xl tracking-[-3px] ${useLightHeaderContent ? 'bg-[#12E6C8] text-[#042522]' : 'bg-accent text-white'}`}>n/</span>
+          nexora<span className={`-ml-2 ${useLightHeaderContent ? 'text-[#12E6C8]' : 'text-accent'}`}>.</span>
         </button>
 
         <nav aria-label="Main navigation" className="hidden flex-1 items-center justify-center gap-6 xl:gap-8 lg:flex">
@@ -123,7 +123,7 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
                 <div className="overflow-hidden rounded-2xl border border-line bg-ivory p-3 shadow-xl ring-1 ring-ink/5">
                   <button onClick={() => handleLinkClick('blog')} className={`group flex w-full items-start gap-3.5 rounded-xl p-3 text-left transition-colors hover:bg-sage/70 ${currentPage === 'blog' ? 'bg-sage' : ''}`}>
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-white"><Icon name="pencil" className="h-4 w-4" /></span>
-                    <div><p className="text-sm font-semibold text-ink group-hover:text-accent">Engineering & AI Blog</p><p className="text-xs text-muted">Technical deep dives and thought leadership.</p></div>
+                    <div><p className="text-sm font-semibold text-ink group-hover:text-accent">Blog</p><p className="text-xs text-muted">Technical deep dives and thought leadership.</p></div>
                   </button>
                   <button onClick={() => handleLinkClick('case-studies')} className={`group mt-1 flex w-full items-start gap-3.5 rounded-xl p-3 text-left transition-colors hover:bg-sage/70 ${currentPage === 'case-studies' ? 'bg-sage' : ''}`}>
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-white"><Icon name="chart" className="h-4 w-4" /></span>
@@ -174,8 +174,8 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
               </button>
               {mobileInsightsOpen && (
                 <div className="mt-1 space-y-1 border-l-2 border-accent/20 pl-4">
-                  <button onClick={() => handleLinkClick('blog')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'blog' ? 'text-accent font-semibold' : 'text-muted'}`}>• Engineering & AI Blog</button>
-                  <button onClick={() => handleLinkClick('case-studies')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'case-studies' ? 'text-accent font-semibold' : 'text-muted'}`}>• Case Studies</button>
+                  <button onClick={() => handleLinkClick('blog')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'blog' ? 'text-accent font-semibold' : 'text-muted'}`}> Blog</button>
+                  <button onClick={() => handleLinkClick('case-studies')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'case-studies' ? 'text-accent font-semibold' : 'text-muted'}`}> Case Studies</button>
                 </div>
               )}
             </div>

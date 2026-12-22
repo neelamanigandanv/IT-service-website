@@ -583,22 +583,13 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       <section className="border-b border-line bg-canvas py-20 lg:py-32">
         <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left: Overlapping Photo Collage + Top-left Badge */}
-            <div className="lg:col-span-5 relative pb-10 pr-6">
+            {/* Left: Photo + Top-left Badge */}
+            <div className="lg:col-span-5 relative">
               <div className="relative rounded-2xl overflow-hidden shadow-xl border border-line bg-ivory">
                 <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
-                  alt="Nexora pod collaborating"
+                  src={`${import.meta.env.BASE_URL}images/${encodeURIComponent('Group of People Raising Hands Together Against a Clear Sky.jpg')}`}
+                  alt="Nexora team raising hands together"
                   className="w-full h-[420px] lg:h-[520px] object-cover"
-                />
-              </div>
-
-              {/* Overlapping bottom-right photo */}
-              <div className="absolute bottom-0 right-0 w-52 sm:w-64 rounded-2xl overflow-hidden border-4 border-canvas shadow-2xl">
-                <img
-                  src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=500&q=80"
-                  alt="Senior engineering review"
-                  className="w-full h-40 sm:h-44 object-cover"
                 />
               </div>
 

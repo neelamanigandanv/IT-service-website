@@ -824,14 +824,15 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
   .ai-bento .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,minmax(124px,auto));grid-template-areas:"a b c" "a b c" "a b c" "a f c" "d f c" "d f e" "d f e" "d f e"}
   .ai-bento .c-a{grid-area:a}.ai-bento .c-b{grid-area:b}.ai-bento .c-c{grid-area:c}.ai-bento .c-d{grid-area:d}.ai-bento .c-f{grid-area:f}.ai-bento .c-e{grid-area:e}
 }
-.ai-bento .card{position:relative;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;min-height:420px;padding:0;overflow:hidden;background:#071314;color:#F4FAF8;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -90px 120px -70px rgba(0,0,0,.45),0 18px 40px -28px rgba(10,24,22,.45);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.ai-bento .card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:420px;padding:0;overflow:hidden;background:#071314;color:#F4FAF8;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -90px 120px -70px rgba(0,0,0,.45),0 18px 40px -28px rgba(10,24,22,.45);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
 @media (min-width:1024px){.ai-bento .card{min-height:0}}
 .ai-bento .card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -110px 140px -70px rgba(0,0,0,.52),0 26px 55px -30px rgba(10,24,22,.55)}
-.ai-bento .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.ai-bento .card:hover img{transform:scale(1.03)}
-.ai-bento .card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,20,.65) 0%,rgba(8,22,20,.22) 48%,rgba(8,22,20,.45) 100%);z-index:1}
-.ai-bento .card .content{position:relative;z-index:2;padding:28px}
+.ai-bento .card img,.ai-bento .card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ai-bento .card:hover img,.ai-bento .card:hover video{transform:scale(1.03)}
+.ai-bento .card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,18,.62) 0%,rgba(6,20,18,.22) 38%,rgba(6,20,18,.78) 100%);z-index:1}
+.ai-bento .card .content{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;padding:28px;flex:1;min-height:0;justify-content:flex-start}
 .ai-bento .card h3{margin:0;font:600 clamp(20px,1.5vw,24px)/1.25 var(--font-body);letter-spacing:-.015em;color:#F4FAF8}
+.ai-bento .card p{margin:0;margin-top:auto;font-size:15px;line-height:24px;font-weight:400;color:rgba(244,250,248,.88);max-width:28em}
         `}</style>
         <div className="wrap">
           <div className="mb-12 max-w-[680px]">
@@ -845,22 +846,38 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
           </div>
 
           <div className="grid" aria-label="AI automation services">
-            {[
-              { area: 'c-a', title: (<>End-to-End Workflow &amp;<br />Process Automation</>), alt: 'End-to-End Workflow & Process Automation', image: `${import.meta.env.BASE_URL}images/automate/workflow-automation.jpg` },
-              { area: 'c-b', title: (<>AI Agents, Chatbots &amp;<br />Support Assistants</>), alt: 'AI Agents, Chatbots & Support Assistants', image: `${import.meta.env.BASE_URL}images/automate/ai-chatbot.jpg` },
-              { area: 'c-c', title: (<>CRM, Sales &amp;<br />Operations Automation</>), alt: 'CRM, Sales & Operations Automation', image: `${import.meta.env.BASE_URL}images/automate/crm-automation.jpg` },
-              { area: 'c-d', title: (<>Intelligent Document &amp;<br />Data Processing</>), alt: 'Intelligent Document & Data Processing', image: `${import.meta.env.BASE_URL}images/automate/document-ai.jpg` },
-              { area: 'c-f', title: (<>AI Knowledge Search &amp;<br />Internal Copilots</>), alt: 'AI Knowledge Search & Internal Copilots', image: `${import.meta.env.BASE_URL}images/automate/knowledge-search.jpg` },
-              { area: 'c-e', title: (<>Automated Reporting &amp;<br />Smart Decision Alerts</>), alt: 'Automated Reporting & Smart Decision Alerts', image: `${import.meta.env.BASE_URL}images/automate/smart-alerts.jpg` },
-            ].map((item) => (
-              <article key={item.alt} className={`card ${item.area}`}>
-                <img src={item.image} alt={item.alt} loading="lazy" />
-                <div className="shade" aria-hidden="true" />
-                <div className="content">
-                  <h3>{item.title}</h3>
-                </div>
-              </article>
-            ))}
+              {[
+                { area: 'c-a', title: (<>End-to-End Workflow &amp;<br />Process Automation</>), alt: 'End-to-End Workflow & Process Automation', desc: 'Connect approvals, handoffs, and routine tasks so work moves automatically across your tools.', type: 'image' as const, src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Digital workflow management using innovative technology to create processes_.jpg')}` },
+                { area: 'c-b', title: (<>AI Agents, Chatbots &amp;<br />Support Assistants</>), alt: 'AI Agents, Chatbots & Support Assistants', desc: 'Deploy assistants that answer questions, qualify leads, and route requests 24/7.', type: 'video' as const, src: `${import.meta.env.BASE_URL}images/run3o0.mp4`, videoPos: 'center 18%' },
+                { area: 'c-c', title: (<>CRM, Sales &amp;<br />Operations Automation</>), alt: 'CRM, Sales & Operations Automation', desc: 'Sync leads, follow-ups, and pipeline updates so your CRM stays accurate without manual entry.', type: 'image' as const, src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('5 Signs Your Business Processes Are Too Manual _ Capsitech.jpg')}` },
+                { area: 'c-d', title: (<>Intelligent Document &amp;<br />Data Processing</>), alt: 'Intelligent Document & Data Processing', desc: 'Extract and validate data from documents and push clean records into your systems.', type: 'image' as const, src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Upload Content_ Let AI Build Your Quiz Funnel_.jpg')}` },
+                { area: 'c-f', title: (<>AI Knowledge Search &amp;<br />Internal Copilots</>), alt: 'AI Knowledge Search & Internal Copilots', desc: 'Give teams instant answers from SOPs, docs, and knowledge bases.', type: 'image' as const, src: `${import.meta.env.BASE_URL}images/automate/knowledge-search.jpg` },
+                { area: 'c-e', title: (<>Automated Reporting &amp;<br />Smart Decision Alerts</>), alt: 'Automated Reporting & Smart Decision Alerts', desc: 'Get real-time reports and alerts when key metrics need attention.', type: 'image' as const, src: `${import.meta.env.BASE_URL}images/automate/smart-alerts.jpg` },
+              ].map((item) => (
+                <article key={item.alt} className={`card ${item.area}`}>
+                  {item.type === 'video' ? (
+                    <video
+                      className="absolute inset-0 z-0 h-full w-full object-cover"
+                      style={{ objectPosition: item.videoPos || 'center center' }}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={item.alt}
+                    >
+                      <source src={item.src} type="video/mp4" />
+                    </video>
+                  ) : (
+                    <img src={item.src} alt={item.alt} loading="lazy" />
+                  )}
+                  <div className="shade" aria-hidden="true" />
+                  <div className="content">
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                  </div>
+                </article>
+              ))}
           </div>
         </div>
       </section>

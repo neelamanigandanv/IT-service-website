@@ -22,6 +22,9 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
   const [reduceMotion, setReduceMotion] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
+  const [ctaScope, setCtaScope] = useState('Strategy & Roadmap');
+  const [ctaSubmitted, setCtaSubmitted] = useState(false);
+  const [ctaSaveError, setCtaSaveError] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -165,7 +168,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       title: 'Growth Strategy & Scaling Roadmaps',
       description:
         'Defining 90-day, 6-month, or annual growth priorities, target customer segments (ICPs), and revenue milestones tied to realistic execution capacity.',
-      image: `${import.meta.env.BASE_URL}images/business-strategy-corporation-enterprise-startup-concept.jpg`,
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('New Branding Design Creation Ideas Collection_.jpg')}`,
     },
     {
       id: 'analytics-kpi',
@@ -173,7 +176,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       title: 'Analytics, Funnel & KPI Advisory',
       description:
         'Evaluating performance data across web, CRM, marketing, and operations—turning metrics into clear decisions on what to optimize next.',
-      image: `${import.meta.env.BASE_URL}images/jensenartofficial-big-data-7644543.jpg`,
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('642044490665806398.jpg')}`,
     },
     {
       id: 'gtm-pricing',
@@ -181,7 +184,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       title: 'Go-To-Market (GTM) & Pricing Strategy',
       description:
         'Structuring service or product packaging, pricing tiers, positioning, and rollout steps for new launches or new markets.',
-      image: `${import.meta.env.BASE_URL}images/capability-strategy.jpg`,
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Homepage2.jpg')}`,
     },
     {
       id: 'build-vs-buy',
@@ -189,7 +192,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       title: 'Product & MVP Scoping Advisory',
       description:
         'Helping decide what to custom-build, what to configure, and how to scope an MVP or upgrade so budget and timelines stay protected.',
-      image: `${import.meta.env.BASE_URL}images/industrial-designers-working-office-medium-shot.jpg`,
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Idea to MVP in 2 weeks _ AstroMVP.jpg')}`,
     },
     {
       id: 'tech-stack-audit',
@@ -197,7 +200,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       title: 'Digital Maturity & Tech Stack Audit',
       description:
         'Assessing current tools, software licenses, integrations, and manual workarounds to eliminate wasted spend, gaps, and friction.',
-      image: `${import.meta.env.BASE_URL}images/tech-engineering-hero.jpg`,
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Power BI Erfolg beginnt unter der Oberfläche.jpg')}`,
     },
     {
       id: 'unit-economics',
@@ -1175,43 +1178,146 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          09. FOOTER CTA (NO FORM)
+          09. FINAL CTA (HOME PAGE STYLE)
          ========================================================= */}
-      <section className="relative isolate overflow-hidden border-t border-[#dec6a1] bg-[#112c29] py-20 lg:py-26 text-ivory">
+      <section
+        id="strategy-contact"
+        className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#303635] py-20 text-white lg:py-24"
+      >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-72 -left-60 -z-10 h-[700px] w-[700px] rounded-full border-[70px] border-[#224d47]/50 before:absolute before:inset-10 before:rounded-full before:border before:border-[#224d47]/50"
+          className="pointer-events-none absolute -bottom-72 -left-60 -z-10 h-[700px] w-[700px] rounded-full border-[70px] border-white/5 before:absolute before:inset-10 before:rounded-full before:border before:border-white/10"
         />
-
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12 text-center">
-          <div className="max-w-2xl mx-auto">
-            <p className="flex items-center justify-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-sand">
+        <div className="mx-auto grid w-full max-w-[1720px] items-center gap-12 px-6 lg:grid-cols-[1fr_0.85fr] lg:gap-24 lg:px-[5.7vw]">
+          <div>
+            <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.13em] text-sand">
               <span className="h-1.5 w-5 rounded-full bg-sand" />
               BUILD YOUR ROADMAP
             </p>
 
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-white md:text-4xl lg:text-[46px] lg:leading-[1.14]">
-              Turn Your Tech and Growth Plans Into Live Systems
+            <h2 className="mt-5 max-w-[600px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-white md:text-[42px]">
+              Turn Strategy Into a Clear{' '}
+              <span className="text-[#7ed9cb]">Execution Plan</span>
             </h2>
 
-            <p className="mt-5 text-base leading-relaxed text-[#c0d4c8] md:text-lg">
-              Connect directly with our engineers and growth specialists for clear guidance without pressure.
+            <p className="mt-6 max-w-[460px] text-sm leading-7 text-white/75">
+              Connect directly with our strategy team for clear guidance on your roadmap, priorities, and next moves without pressure.
             </p>
 
-            <div className="mt-9 flex justify-center">
-              <button
-                onClick={onBookCall}
-                className="inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-sand px-8 py-4 text-base font-semibold text-ink shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                Start a Conversation
-                <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-              </button>
+            <a
+              href="#strategy-conversation"
+              onClick={() => document.getElementById('strategy-contact-name')?.focus({ preventScroll: true })}
+              className="mt-8 inline-flex min-h-12 items-center justify-center gap-4 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#006969] hover:shadow-[0_6px_16px_#173b3812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+            >
+              Start a Conversation
+              <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+            </a>
+
+            <div className="mt-10 grid grid-cols-1 gap-3 border-t border-[#c9b99e] pt-6 sm:grid-cols-3 sm:gap-4">
+              <div className="flex items-start gap-2 text-xs leading-5 text-white/75">
+                <Icon name="check-circle" className="mt-0.5 h-4 w-4 shrink-0 text-[#7ed9cb]" />
+                <span>Clear, actionable roadmap</span>
+              </div>
+              <div className="flex items-start gap-2 text-xs leading-5 text-white/75">
+                <Icon name="check-circle" className="mt-0.5 h-4 w-4 shrink-0 text-[#7ed9cb]" />
+                <span>Direct senior strategist access</span>
+              </div>
+              <div className="flex items-start gap-2 text-xs leading-5 text-white/75">
+                <Icon name="check-circle" className="mt-0.5 h-4 w-4 shrink-0 text-[#7ed9cb]" />
+                <span>No obligation discovery call</span>
+              </div>
+            </div>
+          </div>
+
+          <form
+            id="strategy-conversation"
+            className="min-w-0 scroll-mt-28 rounded-[10px] border border-[#e2cfb1] bg-ivory p-6 text-ink shadow-[0_16px_40px_-20px_#61482530] md:p-8"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const data = new FormData(event.currentTarget);
+              try {
+                localStorage.setItem(
+                  'nexora-call-request',
+                  JSON.stringify({
+                    name: data.get('name'),
+                    email: data.get('email'),
+                    priority: ctaScope,
+                    source: 'business-growth-consulting',
+                    createdAt: new Date().toISOString(),
+                  })
+                );
+                setCtaSaveError(false);
+                setCtaSubmitted(true);
+              } catch {
+                setCtaSaveError(true);
+              }
+            }}
+          >
+            <p className="text-xs font-semibold tracking-widest text-accent">PLAN YOUR GROWTH ROADMAP</p>
+            <h3 className="mt-2 text-2xl font-bold tracking-tight text-ink">Book a Strategy Call</h3>
+
+            <div className="mt-6 grid gap-4">
+              <label className="grid gap-1.5 text-xs font-medium text-[#4a5a58]">
+                Full Name
+                <input
+                  id="strategy-contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="John Doe"
+                  className="min-h-11 w-full rounded-md border border-[#dfd3bf] bg-[#f7f3ea] px-3 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+                />
+              </label>
+              <label className="grid gap-1.5 text-xs font-medium text-[#4a5a58]">
+                Work Email
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="john@company.com"
+                  className="min-h-11 w-full rounded-md border border-[#dfd3bf] bg-[#f7f3ea] px-3 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+                />
+              </label>
+              <label className="grid gap-1.5 text-xs font-medium text-[#4a5a58]">
+                Primary Focus
+                <select
+                  name="priority"
+                  value={ctaScope}
+                  onChange={(event) => { setCtaScope(event.target.value); setCtaSubmitted(false); }}
+                  className="min-h-11 w-full appearance-none rounded-md border border-[#dfd3bf] bg-[#f7f3ea] px-3 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+                >
+                  <option>Strategy & Roadmap</option>
+                  <option>Process & Operations Optimization</option>
+                  <option>Market & Product Validation</option>
+                  <option>Team & Execution Alignment</option>
+                  <option>Other</option>
+                </select>
+              </label>
             </div>
 
-            <p className="mt-6 text-xs text-[#bad0c4]">
-              No obligation · 30-minute discovery call with our managing partners.
+            <button
+              type="submit"
+              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#006969] hover:shadow-[0_6px_16px_#173b3812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+            >
+              Book a Strategy Call
+              <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+            </button>
+
+            {ctaSaveError && (
+              <p className="mt-3 text-xs text-[#9a3d2f]" role="status" aria-live="polite">
+                We couldn&apos;t save your request in this browser. Please try again.
+              </p>
+            )}
+            {ctaSubmitted && (
+              <p className="mt-3 text-xs text-[#4a5a58]" role="status" aria-live="polite">
+                Thank you. We&apos;ll reach out within 1 business day.
+              </p>
+            )}
+
+            <p className="mt-3 text-center text-[11px] text-[#7a8785]">
+              No obligation 路 30-minute discovery call with our managing partners.
             </p>
-          </div>
+          </form>
         </div>
       </section>
     </div>

@@ -431,7 +431,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================================
           01 — HERO SECTION
           ========================================================================= */}
-      <section className="relative isolate flex min-h-[min(100svh,840px)] items-center overflow-hidden bg-[#06241F] text-white pt-[112px] pb-12 lg:pt-[118px] lg:pb-14">
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#06241F] text-white pt-[108px] pb-8 lg:pt-[120px] lg:pb-10">
         {/* Background gradient matching the hero visual palette */}
         <div
           aria-hidden="true"
@@ -452,8 +452,8 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
           />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw] lg:py-20">
-          <div className="max-w-[600px]">
+        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
+          <div className="max-w-[600px] py-4 lg:py-8">
             <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand">
               <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
               DIGITAL GROWTH &amp; EXPERIENCE
@@ -608,7 +608,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
                 'c-crm',
               ];
               const mediaMap = [
-                { type: 'video' as const, src: `${import.meta.env.BASE_URL}images/pinterest-363243526219082924-best.mp4` },
+                { type: 'image' as const, src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('🚀 Ready to elevate your gig game on BidCity_org_….jpg')}` },
                 {
                   type: 'image' as const,
                   src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Digital Marketing Services in Mohali for Better Business Growth.jpeg')}`,

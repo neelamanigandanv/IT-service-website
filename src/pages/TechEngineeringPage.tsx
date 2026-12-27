@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
 
@@ -332,7 +332,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
     {
       title: 'AI-Led Engineering Products',
       whatYouGet:
-        'Software features or products with AI capabilitiesâ€”such as smart assistants, search/recommendation flows, or data-driven toolsâ€”plus evaluation checks and safe fallback handling.',
+        'Software features or products with AI capabilities—such as smart assistants, search/recommendation flows, or data-driven tools—plus evaluation checks and safe fallback handling.',
       outcome:
         'You ship differentiated AI-powered product experiences that stay reliable and useful in real-world user scenarios.',
       badge: 'AI PRODUCT SUITE',
@@ -486,7 +486,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
     {
       question: 'Can you integrate with our existing ERP, CRM, or payment stack?',
       answer:
-        'We connect third-party tools, payment gateways, ERP/CRM platforms, and legacy databases via clean APIs and webhooksâ€”complete with retry logic, error logging, and sync monitoring so records stay reliable.',
+        'We connect third-party tools, payment gateways, ERP/CRM platforms, and legacy databases via clean APIs and webhooks—complete with retry logic, error logging, and sync monitoring so records stay reliable.',
     },
     {
       question: 'How do you handle testing, security, and launch readiness?',
@@ -855,10 +855,10 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
           <header className="mb-12 max-w-[680px]">
             <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0A8F84]">
               <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#0A8F84]" />
-              WHAT WE BUILD
+              ENGINEERING CAPABILITIES
             </p>
             <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#12383A] md:text-[42px]">
-              <AccentLastTwo text="Engineering Solutions Built Around Your Business" />
+              <AccentLastTwo text="Software Platforms Built Around Your Business" />
             </h2>
           </header>
           <div className="grid" aria-label="Engineering solutions">
@@ -1028,69 +1028,80 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
             {[
               {
                 title: 'Replacing Manual ERP Workflows with a Custom Web Platform',
+                summary: 'Unified order tracking, inventory updates, and finance approvals in one responsive web application.',
                 image: `${import.meta.env.BASE_URL}images/capability-engineering.jpg`,
                 imageAlt: 'Engineers reviewing a custom software architecture',
-                className: 'md:col-span-2 lg:col-span-4 min-h-[400px]',
-                titleClass: 'text-[24px] sm:text-[28px] tracking-[-0.6px]',
               },
               {
                 title: 'Multi-Channel Storefront & Inventory Sync',
+                summary: 'Real-time catalog, checkout, and warehouse sync across web and mobile shopping channels.',
                 image: `${import.meta.env.BASE_URL}images/case-study-mobile-commerce.png`,
                 imageAlt: 'Mobile commerce storefront connected via APIs',
-                className: 'md:col-span-2 lg:col-span-2 min-h-[400px]',
-                titleClass: 'text-[22px] tracking-[-0.4px]',
               },
               {
                 title: 'Zero-Downtime CI/CD & Infrastructure Hardening',
+                summary: 'Automated release pipelines, staging checks, and resilient cloud monitoring for 99.99% uptime.',
                 image: `${import.meta.env.BASE_URL}images/insight-server-operations.png`,
                 imageAlt: 'Engineers inspecting cloud server operations',
-                className: 'md:col-span-1 lg:col-span-3 min-h-[350px]',
-                titleClass: 'text-[22px] tracking-[-0.4px]',
               },
               {
                 title: 'Unified Customer & Operations CRM Hub',
+                summary: 'Connected customer records, billing, and support workflows into one reliable internal portal.',
                 image: `${import.meta.env.BASE_URL}images/annie-spratt-QckxruozjRg-unsplash.jpg`,
                 imageAlt: 'Product engineering team building an internal CRM platform',
-                className: 'md:col-span-1 lg:col-span-3 min-h-[350px]',
-                titleClass: 'text-[22px] tracking-[-0.4px]',
               },
-            ].map((item) => (
-              <article
-                key={item.title}
-                onClick={() => onNavigate('case-studies')}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onNavigate('case-studies');
-                  }
-                }}
-                role="link"
-                aria-label={`Open ${item.title} case study`}
-                tabIndex={0}
-                className={`group relative isolate flex cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#112624] ${item.className} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2`}
-              >
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  loading="lazy"
-                  className="absolute inset-0 z-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
-                />
-                <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-[#091918]/92 via-[#091918]/45 to-[#091918]/10" />
-                <div className="relative z-10 mt-auto p-6 sm:p-7">
-                  <h3 className={`font-heading font-semibold leading-tight text-white ${item.titleClass}`}>
-                    {item.title}
-                  </h3>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#CFEDEA]">
-                    View case study
-                    <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                  </span>
-                </div>
-              </article>
-            ))}
+            ].map((item, index) => {
+              const spanClass =
+                index === 0
+                  ? 'md:col-span-2 lg:col-span-4 min-h-[390px]'
+                  : index === 1
+                    ? 'md:col-span-2 lg:col-span-2 min-h-[390px]'
+                    : 'md:col-span-1 lg:col-span-3 min-h-[330px]';
+              const titleClass =
+                index === 0
+                  ? 'text-[26px] sm:text-[30px] tracking-[-0.8px]'
+                  : index === 1
+                    ? 'text-[23px] tracking-[-0.6px]'
+                    : 'text-[22px] tracking-[-0.6px]';
+              const padClass = index === 0 ? 'p-6 sm:p-8' : 'p-6 sm:p-7';
+
+              return (
+                <article
+                  key={item.title}
+                  onClick={() => onNavigate('case-studies')}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      onNavigate('case-studies');
+                    }
+                  }}
+                  role="link"
+                  aria-label={`Open ${item.title} case study`}
+                  tabIndex={0}
+                  className={`group relative isolate flex cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#1e302d] ${spanClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    className="absolute inset-0 z-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+                  />
+                  <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-[#111b1a]/95 via-[#111b1a]/40 to-[#111b1a]/10" />
+                  <div className={`relative z-10 mt-auto ${padClass}`}>
+                    <h3 className={`font-heading font-semibold leading-tight text-white ${titleClass}`}>
+                      {item.title}
+                    </h3>
+                    <p className={`mt-3 line-clamp-2 text-sm leading-6 text-white/90 ${index === 0 ? 'max-w-[520px]' : 'max-w-[52ch]'}`}>
+                      {item.summary}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1098,111 +1109,104 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================
           06. CLIENT TESTIMONIALS
          ========================================================= */}
-      <section className="scroll-mt-24 overflow-hidden border-t border-line bg-[#EAF2ED] py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div className="mx-auto mb-8 max-w-[960px] text-center sm:mb-10">
-            <p className="flex items-center justify-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
-              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-accent" />
-              CLIENT STORIES
-              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-accent" />
-            </p>
-            <h2 className="mt-3 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
-              <AccentLastTwo text="Real engineering outcomes, built together." />
-            </h2>
-          </div>
+      <section className="scroll-mt-24 overflow-hidden border-t border-line bg-[#eaf2ed] px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+        <div className="relative z-10 mx-auto mb-8 max-w-[960px] text-center sm:mb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+            CLIENT STORIES
+          </p>
+          <h2 className="mt-3 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+            Real engineering outcomes, built together.
+          </h2>
+        </div>
 
-          <div className="relative mx-auto flex max-w-[1400px] items-center justify-center">
+        <div className="relative mx-auto flex max-w-[1400px] items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="absolute left-[6%] right-[6%] top-1/2 z-0 hidden h-5 -translate-y-1/2 rounded-full bg-white shadow-sm min-[1440px]:block"
+          />
+          {testimonialSideCards.map((card) => (
             <div
+              key={card.id}
               aria-hidden="true"
-              className="absolute left-[6%] right-[6%] top-1/2 z-0 hidden h-5 -translate-y-1/2 rounded-full bg-white shadow-sm min-[1440px]:block"
-            />
-            {testimonialSideCards.map((card) => (
-              <div
-                key={card.id}
-                aria-hidden="true"
-                className={`absolute top-1/2 z-10 hidden -translate-y-1/2 overflow-hidden border-[9px] border-white bg-white shadow-[0_16px_38px_rgba(35,38,38,0.14)] min-[1440px]:block ${
-                  card.side === 'left'
-                    ? card.size === 'small'
-                      ? 'left-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
-                      : 'left-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
-                    : card.size === 'small'
-                      ? 'right-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
-                      : 'right-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
-                }`}
-              >
-                <img
-                  src={testimonials[(activeTestimonial + card.offset) % testimonials.length].image}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-            ))}
+              className={`absolute top-1/2 z-10 hidden -translate-y-1/2 overflow-hidden border-[9px] border-white bg-white shadow-[0_16px_38px_rgba(35,38,38,0.14)] min-[1440px]:block ${
+                card.side === 'left'
+                  ? card.size === 'small'
+                    ? 'left-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                    : 'left-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+                  : card.size === 'small'
+                    ? 'right-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                    : 'right-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+              }`}
+            >
+              <img
+                src={testimonials[(activeTestimonial + card.offset) % testimonials.length].image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          ))}
 
-            <article className="relative z-20 grid w-full max-w-[900px] overflow-hidden rounded-[8px] bg-white p-3 shadow-[0_24px_70px_rgba(35,38,38,0.14)] sm:p-4 lg:min-h-[440px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-2">
-              <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-7 lg:py-5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-accent">{activeTestimonialItem.category}</p>
-                <h3 className="mt-3 max-w-[380px] font-heading text-[27px] font-semibold leading-[1.12] tracking-[-1.2px] text-[#12243a] sm:text-[32px]">
-                  {activeTestimonialItem.heading}
-                </h3>
-                <blockquote className="mt-5 max-w-[410px] font-sans text-[18px] leading-[1.6] text-[#172a42] sm:mt-6 sm:text-[19px] lg:text-[20px]">
-                  &ldquo;{activeTestimonialItem.quote}&rdquo;
-                </blockquote>
-                <p className="mt-5 inline-flex w-fit rounded-full border border-accent/15 bg-accent/[0.06] px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-accent">
-                  {activeTestimonialItem.outcome}
-                </p>
+          <article className="relative z-20 grid w-full max-w-[900px] overflow-hidden rounded-[8px] bg-white p-3 shadow-[0_24px_70px_rgba(35,38,38,0.14)] sm:p-4 lg:min-h-[440px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-2">
+            <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-7 lg:py-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-accent">{activeTestimonialItem.category}</p>
+              <h3 className="mt-3 max-w-[380px] font-heading text-[27px] font-semibold leading-[1.12] tracking-[-1.2px] text-[#12243a] sm:text-[32px]">
+                {activeTestimonialItem.heading}
+              </h3>
+              <blockquote className="mt-5 max-w-[410px] font-sans text-[18px] leading-[1.6] text-[#172a42] sm:mt-6 sm:text-[19px] lg:text-[20px]">
+                &ldquo;{activeTestimonialItem.quote}&rdquo;
+              </blockquote>
 
-                <footer className="mt-5 flex flex-wrap gap-2 sm:mt-auto sm:pt-5">
-                  <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs font-semibold text-[#27384b]">
-                    {activeTestimonialItem.name}
+              <footer className="mt-5 flex flex-wrap gap-2 sm:mt-auto sm:pt-5">
+                <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs font-semibold text-[#27384b]">
+                  {activeTestimonialItem.name}
+                </span>
+                <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs text-[#52606d]">
+                  {activeTestimonialItem.role}
+                </span>
+              </footer>
+
+              <div className="mt-4 flex items-center justify-between border-t border-[#edf0f2] pt-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Client story</span>
+                <div className="flex items-center gap-2" role="group" aria-label="Client story navigation">
+                  <span className="mr-1 font-mono text-xs font-medium text-muted" aria-live="polite">
+                    0{activeTestimonial + 1} / 0{testimonials.length}
                   </span>
-                  <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs text-[#52606d]">
-                    {activeTestimonialItem.role}
-                  </span>
-                </footer>
-
-                <div className="mt-4 flex items-center justify-between border-t border-[#edf0f2] pt-3">
-                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Client story</span>
-                  <div className="flex items-center gap-2" role="group" aria-label="Client story navigation">
-                    <span className="mr-1 font-mono text-xs font-medium text-muted" aria-live="polite">
-                      0{activeTestimonial + 1} / 0{testimonials.length}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label="Previous client story"
-                      onClick={() => setActiveTestimonial((index) => (index - 1 + testimonials.length) % testimonials.length)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                    >
-                      <Icon name="chevron-right" className="h-4 w-4 rotate-180" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next client story"
-                      onClick={() => setActiveTestimonial((index) => (index + 1) % testimonials.length)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                    >
-                      <Icon name="chevron-right" className="h-4 w-4" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    aria-label="Previous client story"
+                    onClick={() => setActiveTestimonial((index) => (index - 1 + testimonials.length) % testimonials.length)}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    <Icon name="chevron-right" className="h-4 w-4 rotate-180" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next client story"
+                    onClick={() => setActiveTestimonial((index) => (index + 1) % testimonials.length)}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    <Icon name="chevron-right" className="h-4 w-4" />
+                  </button>
                 </div>
               </div>
+            </div>
 
-              <div className="relative min-h-[300px] overflow-hidden rounded-[8px] bg-sage sm:min-h-[390px] lg:min-h-[408px]">
-                <img
-                  src={activeTestimonialItem.image}
-                  alt={activeTestimonialItem.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover object-center"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-5 pt-16 sm:px-7 sm:pb-7">
-                  <p className="font-heading text-lg font-semibold text-white sm:text-xl">{activeTestimonialItem.name}</p>
-                  <p className="mt-1 text-sm text-white/85">{activeTestimonialItem.role}</p>
-                </div>
+            <div className="relative min-h-[300px] overflow-hidden rounded-[8px] bg-sage sm:min-h-[390px] lg:min-h-[408px]">
+              <img
+                src={activeTestimonialItem.image}
+                alt={activeTestimonialItem.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-5 pt-16 sm:px-7 sm:pb-7">
+                <p className="font-heading text-lg font-semibold text-white sm:text-xl">{activeTestimonialItem.name}</p>
+                <p className="mt-1 text-sm text-white/85">{activeTestimonialItem.role}</p>
               </div>
-            </article>
-          </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -1394,7 +1398,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
                     <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('left', 300) }}>
                       <h3 className="font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">On-time delivery</h3>
                       <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        Milestone-driven sprints, regular staging demos, and predictable release schedules for every projectâ€”no delays, no black-box surprises.
+                        Milestone-driven sprints, regular staging demos, and predictable release schedules for every project—no delays, no black-box surprises.
                       </p>
                       <div className="mt-7" aria-hidden="true">
                         <div className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A5F5C]">
@@ -1420,7 +1424,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
                       <p className="font-['Manrope'] text-[52px] font-semibold leading-none tracking-[-0.04em] text-[#0F2E2B] sm:text-[60px]">100%</p>
                       <h3 className="mt-4 font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">Full code &amp; IP ownership</h3>
                       <p className="mt-4 max-w-[50ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        100% source-code repository access, clean architecture documentation, and practical handoff guides included at deliveryâ€”zero vendor lock-in.
+                        100% source-code repository access, clean architecture documentation, and practical handoff guides included at delivery—zero vendor lock-in.
                       </p>
                     </article>
 
@@ -1540,7 +1544,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          08. FAQ (MATCHING SOLUTIONS PAGE LAYOUT â€” NO BUTTON, NO TOP LINE)
+          08. FAQ (MATCHING SOLUTIONS PAGE LAYOUT — NO BUTTON, NO TOP LINE)
          ========================================================= */}
       <section id="faq" className="border-b border-[#E7E7E7] bg-white py-16 lg:py-20" aria-labelledby="tech-faq-heading">
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">

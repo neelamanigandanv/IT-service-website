@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
 
@@ -81,7 +81,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       category: 'AI SUPPORT & ROUTING',
       heading: 'Instant answers and qualified demos without extra headcount',
       quote:
-        'The AI assistant handles routine product questions instantly and books qualified demos directly onto our account executivesâ€™ calendars without dropping leads.',
+        'The AI assistant handles routine product questions instantly and books qualified demos directly onto our account executives’ calendars without dropping leads.',
       outcome: '<15s first response Â· 3.4x qualified demos',
       image: `${import.meta.env.BASE_URL}images/young-employee-enjoying-sunny-day.jpg`,
       imageAlt: 'Sarah Jenkins, VP of Customer Success',
@@ -386,7 +386,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
   const workStages = [
     {
       number: '01',
-      title: '01 â€” MAP WORKFLOWS, SYSTEMS & AUTOMATION FIT',
+      title: '01 — MAP WORKFLOWS, SYSTEMS & AUTOMATION FIT',
       subtitle: 'Identify High-Fit Automation & Remove Immediate Bottlenecks',
       description:
         'We walk through your actual day-to-day workflows, tools, data sources, and manual handoffs. This can include approvals, lead routing, document processing, internal SOP search, or reporting. Instead of forcing AI everywhere, we identify which steps are genuinely ready for automation, where clean data or human approval is needed, and which changes can remove friction fastest.',
@@ -396,11 +396,11 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
         'Automation readiness scorecard & prioritization matrix',
         'High-impact quick-win pilot definition',
       ],
-      timeframe: 'Weeks 1â€“2',
+      timeframe: 'Weeks 1–2',
     },
     {
       number: '02',
-      title: '02 â€” ARCHITECT AUTOMATIONS, AGENTS & GUARDRAILS',
+      title: '02 — ARCHITECT AUTOMATIONS, AGENTS & GUARDRAILS',
       subtitle: 'Design Exact System Logic, Fallbacks & Data Privacy',
       description:
         'We design the exact system behavior before building. This includes trigger-to-action logic, API/CRM/operations connections, assistant prompts, escalation rules, document extraction fields, and alert thresholds. We also establish data privacy, permission boundaries, and fallback paths upfront so the automation stays predictable and safe.',
@@ -410,11 +410,11 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
         'Human-in-the-loop escalation criteria & exception flows',
         'Zero-retention data privacy & security compliance specifications',
       ],
-      timeframe: 'Weeks 3â€“4',
+      timeframe: 'Weeks 3–4',
     },
     {
       number: '03',
-      title: '03 â€” BUILD, INTEGRATE & STRESS-TEST ON REAL CASES',
+      title: '03 — BUILD, INTEGRATE & STRESS-TEST ON REAL CASES',
       subtitle: 'Connect Tools & Stress-Test With Edge Cases',
       description:
         'We build workflows, AI agents and assistants, knowledge-search systems, data pipelines, or reporting automations and connect them to your existing stack. Then we test against messy real-world inputs, edge cases, and failure scenarios so your team can review and refine behavior before anything goes live.',
@@ -428,7 +428,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
     },
     {
       number: '04',
-      title: '04 â€” LAUNCH SAFELY, MONITOR & EXPAND',
+      title: '04 — LAUNCH SAFELY, MONITOR & EXPAND',
       subtitle: 'Phased Rollout With Real-Time Telemetry & Scaling',
       description:
         'We roll out automations in controlled stages with clear runbooks, error/retry alerts, human-review queues where needed, and visibility into time saved or operational impact. Once the first workflows prove reliable in production, we tune them using live feedback and expand into the next high-value processes.',
@@ -576,7 +576,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       name: 'AUTOMATION DISCOVERY',
       tagline: 'Pinpoint Where AI Creates the Highest Operational ROI',
       bestFor:
-        'Teams that know manual work is slowing them down but arenâ€™t sure where AI or automation will create the most value.',
+        'Teams that know manual work is slowing them down but aren’t sure where AI or automation will create the most value.',
       typicalFlow:
         'Workflow Audit â†’ Opportunity Mapping â†’ Prioritization â†’ Automation Roadmap',
       features: [
@@ -657,7 +657,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       a: 'Yes. Internal knowledge-search and copilot systems can work across SOPs, manuals, product documents, and team knowledge bases with access permissions and source-aware answers.',
     },
     {
-      q: 'How do you make sure AI doesnâ€™t create problems in production?',
+      q: 'How do you make sure AI doesn’t create problems in production?',
       a: 'We use controlled rollout, testing against real-world inputs and edge cases, permission boundaries, fallback paths, human review where required, and monitoring after launch.',
     },
     {
@@ -687,14 +687,21 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
 
   return (
     <div className="bg-canvas text-ink">
-      <section
-        className="relative isolate flex min-h-[min(100svh,840px)] items-center overflow-hidden bg-[#002B2B] text-white pt-[112px] pb-12 lg:pt-[118px] lg:pb-14"
-        style={{
-          backgroundImage: 'linear-gradient(180deg, #002A2A 0%, #002E2D 65%, #00302F 100%)',
-        }}
-      >
-        {/* Full-height right-side robot visual, scaled large and blended seamlessly into #002A2A-#00302F */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[58%] overflow-hidden lg:block xl:w-[56%]">
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#06241F] text-white pt-[96px] pb-10 lg:h-[100svh] lg:min-h-[640px] lg:max-h-[820px] lg:pt-[96px] lg:pb-10">
+        {/* Background gradient matching the Tech & Engineering dark emerald palette */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_75%_65%_at_18%_28%,rgba(22,86,72,0.55)_0%,rgba(6,36,31,0)_70%),linear-gradient(125deg,#0C312A_0%,#082620_48%,#051A17_100%)]"
+        />
+
+        {/* Right-side robot visual blended seamlessly into dark emerald */}
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[58%] overflow-hidden lg:block"
+          style={{
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 18%, rgba(0,0,0,0.85) 36%, #000 54%)',
+            maskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 18%, rgba(0,0,0,0.85) 36%, #000 54%)',
+          }}
+        >
           <img
             src={`${import.meta.env.BASE_URL}images/ai-auto-banner-iamge.png`}
             alt="AI automation robot hand flow"
@@ -702,40 +709,40 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(90deg, #002D2C 0%, rgba(0,45,44,0.88) 14%, rgba(0,45,44,0.42) 30%, rgba(0,45,44,0) 52%), linear-gradient(180deg, #002A2A 0%, rgba(0,42,42,0) 14%, rgba(0,48,47,0) 86%, #00302F 100%)',
-            }}
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,36,31,0.35)_0%,rgba(6,36,31,0)_18%,rgba(6,36,31,0)_82%,rgba(5,26,23,0.45)_100%)]"
           />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw] lg:py-20">
-          <div className="max-w-[620px]">
+        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
+          <div className="max-w-[680px]">
             <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand">
               <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
               AI AUTOMATION &amp; INTELLIGENT SOLUTIONS
             </p>
 
-            <h1 className="mt-5 font-heading text-[42px] font-semibold leading-[1.06] tracking-[-0.03em] text-white sm:text-[54px] lg:text-[64px]">
-              Build Intelligent Systems That{' '}
-              <span
-                className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
-                style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-              >
-                Connect
-              </span>{' '}
-              Your Data, Your Tools, and Your Team
+            <h1 className="mt-5 font-heading text-[34px] font-medium leading-[1.18] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[46px] xl:text-[50px]">
+              <span className="block lg:whitespace-nowrap">Build Intelligent Systems</span>
+              <span className="block lg:whitespace-nowrap">
+                That{' '}
+                <span
+                  className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
+                  style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+                >
+                  Connect
+                </span>{' '}
+                Your Data,
+              </span>
+              <span className="block lg:whitespace-nowrap">Your Tools, and Your Team</span>
             </h1>
 
-            <p className="mt-6 max-w-[520px] text-[16px] leading-[1.7] text-[#C5DBD6] sm:text-[17px]">
+            <p className="mt-6 max-w-[560px] text-[16px] font-normal leading-[1.75] text-[#C5DBD6] sm:text-[17px]">
               Custom assistants, predictive tools, and automated workflows that reduce errors and speed up decisions across your business.
             </p>
 
             <div className="mt-9">
               <button
                 onClick={onBookCall}
-                className="inline-flex min-h-[52px] items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#002B2B]"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F]"
               >
                 Start a Conversation
               </button>
@@ -838,10 +845,10 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
           <div className="mb-12 max-w-[680px]">
             <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0A8F84]">
               <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#0A8F84]" />
-              WHAT WE AUTOMATE
+              AI AUTOMATION SERVICES
             </p>
             <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#12383A] md:text-[42px]">
-              <AccentLastTwo text="Practical AI Systems That Take Work Off Your Team's Plate" />
+              <AccentLastTwo text="Intelligent Systems That Eliminate Manual Work" />
             </h2>
           </div>
 
@@ -1007,7 +1014,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       )}
 
       {/* =========================================================================
-          05 â€” HOW WE WORK (MATCHING TECH & ENG LAYOUT WITH 1-LINE SUMMARY)
+          05 — HOW WE WORK (MATCHING TECH & ENG LAYOUT WITH 1-LINE SUMMARY)
           ========================================================================= */}
       <section
         className="how-we-work-ai relative overflow-hidden bg-[#06403f] py-16 lg:py-20 text-[#eef2ff]"
@@ -1017,15 +1024,14 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       >
         <style>{`
 .how-we-work-ai .body{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:stretch}
-.how-we-work-ai ul{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:0;margin:0;height:100%}
-.how-we-work-ai li{display:flex;gap:16px;align-items:flex-start}
+.how-we-work-ai .how-list{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:0;margin:0;height:100%}
+.how-we-work-ai .how-item{display:flex;gap:16px;font-size:clamp(18px,1.6vw,23px);font-weight:600;line-height:1.4;color:#ffffff;opacity:0;transform:translateY(16px)}
 .how-we-work-ai .art{position:relative;width:100%;height:100%;min-height:460px;justify-self:start;margin-left:-12px}
 .how-we-work-ai .cut{position:absolute;overflow:hidden;border:1px solid #12e6c844}
-.how-we-work-ai .cut img{position:absolute;object-fit:cover;object-position:50% 45%;max-width:none}
-.how-we-work-ai .back{left:18%;top:0;width:82%;height:74%}.how-we-work-ai .back img{left:-21.95%;top:0;width:121.95%;height:135.14%;filter:brightness(.55)}
+.how-we-work-ai .cut img{position:absolute;object-fit:cover;object-position:50% 55%;max-width:none;filter:hue-rotate(-36deg) saturate(0.9) contrast(1.05)}
+.how-we-work-ai .back{left:18%;top:0;width:82%;height:74%}.how-we-work-ai .back img{left:-21.95%;top:0;width:121.95%;height:135.14%;filter:hue-rotate(-36deg) saturate(0.9) contrast(1.05) brightness(.55)}
 .how-we-work-ai .front{left:0;top:18%;width:84%;height:82%;box-shadow:0 0 0 8px #06403f}.how-we-work-ai .front img{left:0;top:-21.95%;width:119.05%;height:121.95%}
 @keyframes howUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.how-we-work-ai .how-item{opacity:0;transform:translateY(16px)}
 .how-we-work-ai .how-item.is-visible{animation:howUp .6s var(--d) both}
 @media(max-width:860px){.how-we-work-ai .body{grid-template-columns:1fr;gap:28px}.how-we-work-ai .art{width:100%;height:auto;aspect-ratio:1.3;min-height:0;margin-left:0}}
 @media(prefers-reduced-motion:reduce){.how-we-work-ai .how-item{opacity:1;transform:none;animation:none !important}}
@@ -1042,23 +1048,23 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
           </div>
 
           <div className="body">
-            <ul aria-label="AI automation delivery stages">
+            <ul className="how-list" aria-label="AI automation delivery stages">
               {workStages.map((stage, index) => {
                 const stageIcons = ['compass', 'shield', 'code', 'check-circle'] as const;
                 return (
                   <li
                     key={stage.number}
-                    className={`how-item group py-2 transition-opacity${howSeen ? ' is-visible' : ''}`}
+                    className={`how-item group items-start py-2 transition-opacity${howSeen ? ' is-visible' : ''}`}
                     style={{ ['--d' as string]: `${index * 0.12}s` }}
                   >
                     <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] bg-[#12e6c8]/12 text-[#7ff5e3] transition-colors group-hover:bg-[#12e6c8]/22">
                       <Icon name={stageIcons[index] || 'code'} className="h-5 w-5" />
                     </span>
-                    <div>
-                      <h3 className="font-heading text-[20px] font-semibold leading-[1.3] text-white sm:text-[22px]">
-                        {toTitleCase(stage.title.replace(/^\d+\s*[â€”â€“-]+\s*/, ''))}
-                      </h3>
-                      <p className="mt-1.5 max-w-[46ch] text-[14px] leading-[1.6] text-[#c7e4df]">
+                    <div className="min-w-0">
+                      <p className="font-heading text-[20px] font-semibold leading-[1.3] text-white sm:text-[22px]">
+                        {toTitleCase(stage.title.replace(/^\d+\s*[—–-]+\s*/, ''))}
+                      </p>
+                      <p className="mt-2 max-w-[560px] text-[13px] font-normal leading-6 text-[#D4E7E4] sm:text-[14px]">
                         {stage.subtitle}
                       </p>
                     </div>
@@ -1068,10 +1074,10 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
             </ul>
             <div className="art">
               <div className="cut back">
-                <img src={`${import.meta.env.BASE_URL}images/reference/_AI-Powered Marketing_ The Future Is Now ðŸ¤–âœ¨_.jpg`} alt="" />
+                <img src={`${import.meta.env.BASE_URL}images/ai-how-we-work.jpg`} alt="" />
               </div>
               <div className="cut front">
-                <img src={`${import.meta.env.BASE_URL}images/reference/_AI-Powered Marketing_ The Future Is Now ðŸ¤–âœ¨_.jpg`} alt="AI-powered marketing future concept visual" />
+                <img src={`${import.meta.env.BASE_URL}images/ai-how-we-work.jpg`} alt="Hand holding a glowing holographic automation interface" />
               </div>
             </div>
           </div>
@@ -1091,15 +1097,22 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
 
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-6 lg:mt-12">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
             {caseStudies.map((cs, index) => {
-              const span =
+              const spanClass =
                 index === 0
-                  ? 'md:col-span-2 lg:col-span-4'
+                  ? 'md:col-span-2 lg:col-span-4 min-h-[390px]'
                   : index === 1
-                    ? 'md:col-span-1 lg:col-span-2'
-                    : 'md:col-span-1 lg:col-span-3';
-              const minH = index === 0 ? 'min-h-[390px]' : index === 1 ? 'min-h-[390px]' : 'min-h-[360px]';
+                    ? 'md:col-span-2 lg:col-span-2 min-h-[390px]'
+                    : 'md:col-span-1 lg:col-span-3 min-h-[330px]';
+              const titleClass =
+                index === 0
+                  ? 'text-[26px] sm:text-[30px] tracking-[-0.8px]'
+                  : index === 1
+                    ? 'text-[23px] tracking-[-0.6px]'
+                    : 'text-[22px] tracking-[-0.6px]';
+              const padClass = index === 0 ? 'p-6 sm:p-8' : 'p-6 sm:p-7';
+
               return (
                 <article
                   key={cs.id}
@@ -1112,8 +1125,8 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
                   }}
                   role="link"
                   tabIndex={0}
-                  aria-label={`Open ${cs.title}`}
-                  className={`group relative isolate flex ${minH} cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#1e302d] ${span} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2`}
+                  aria-label={`Open ${cs.title} case study`}
+                  className={`group relative isolate flex cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#1e302d] ${spanClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2`}
                 >
                   <img
                     src={cs.image}
@@ -1123,12 +1136,11 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
                     className="absolute inset-0 z-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
                   />
                   <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-[#111b1a]/95 via-[#111b1a]/40 to-[#111b1a]/10" />
-                  <div className="relative z-10 mt-auto p-6 sm:p-8">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/72">{cs.client}</p>
-                    <h3 className={`mt-3 max-w-[560px] font-heading font-semibold leading-tight tracking-[-0.8px] text-white ${index === 0 ? 'text-[26px] sm:text-[30px]' : 'text-[22px] sm:text-[24px]'}`}>
-                      {cs.title.replace(/^CASE STUDY\s*\d+:\s*/i, '')}
+                  <div className={`relative z-10 mt-auto ${padClass}`}>
+                    <h3 className={`font-heading font-semibold leading-tight text-white ${titleClass}`}>
+                      {cs.client} — {cs.title.replace(/^CASE STUDY\s*\d+:\s*/i, '')}
                     </h3>
-                    <p className={`mt-3 text-sm leading-6 text-white/88 ${index === 0 ? 'max-w-[560px]' : 'max-w-[46ch]'}`}>
+                    <p className={`mt-3 line-clamp-2 text-sm leading-6 text-white/90 ${index === 0 ? 'max-w-[520px]' : 'max-w-[52ch]'}`}>
                       {cs.whatChanges}
                     </p>
                   </div>

@@ -1,5 +1,6 @@
-﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '../components/icons';
+import { ServicesHeroArt } from '../components/ServicesHeroArt';
 import { PageId } from '../types';
 import { caseStudies } from '../data/content';
 import { practiceOptions, stats, whyItems, industries, formats, faqs, practiceCards } from '../components/services/servicesData';
@@ -108,6 +109,7 @@ export function WhatWeDoOverview({ onNavigate, onBookCall }: OverviewPageProps) 
         email={email} setEmail={setEmail}
         message={message} setMessage={setMessage}
         errors={errors} submitted={submitted} onSubmit={handleSubmit}
+        onNavigate={onNavigate}
       />
     </div>
   );
@@ -115,58 +117,50 @@ export function WhatWeDoOverview({ onNavigate, onBookCall }: OverviewPageProps) 
 
 function Hero({ onBookCall }: { onBookCall: () => void }) {
   return (
-    <section className="relative isolate flex min-h-[90vh] w-full items-center overflow-hidden bg-[#02090B]">
-      <div aria-hidden="true" className="pointer-events-none absolute right-[2%] top-1/2 h-[72%] w-[52%] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(18,214,197,0.22),rgba(18,214,197,0.06)_38%,transparent_70%)] blur-2xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_45%_55%_at_74%_50%,rgba(11,189,176,0.10),transparent_68%)]" />
+    <section className="relative isolate flex min-h-[min(100svh,820px)] w-full items-center overflow-hidden bg-[#06241F] pt-[96px] pb-10 lg:h-[100svh] lg:min-h-[640px] lg:max-h-[860px] lg:pt-[96px] lg:pb-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_75%_65%_at_18%_28%,rgba(22,86,72,0.55)_0%,rgba(6,36,31,0)_70%),linear-gradient(125deg,#0C312A_0%,#082620_48%,#051A17_100%)]"
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute right-[2%] top-1/2 h-[72%] w-[52%] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,128,128,0.22),rgba(0,128,128,0.06)_42%,transparent_72%)] blur-2xl" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1680px] grid-cols-1 items-center gap-10 px-6 pb-14 pt-[120px] min-[1024px]:grid-cols-[52%_48%] min-[1024px]:gap-10 min-[1024px]:px-[6%] min-[1024px]:pb-24 min-[1024px]:pt-[140px]">
-        <div className="max-w-[760px]">
-          <p className="flex items-center gap-4 font-sans text-[15px] font-bold uppercase tracking-[2px] text-[#12D6C5]">
-            <span aria-hidden="true" className="inline-block h-[2px] w-[28px] shrink-0 rounded-full bg-[#12D6C5]" />
+      <div className="relative z-10 mx-auto grid w-full max-w-[1680px] grid-cols-1 items-center gap-8 px-6 min-[1024px]:grid-cols-[50%_50%] min-[1024px]:gap-8 min-[1024px]:px-[6%]">
+        <div className="max-w-[700px]">
+          <p className="flex items-center gap-3 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-sand">
+            <span aria-hidden="true" className="inline-block h-[2px] w-6 shrink-0 rounded-full bg-sand" />
             SERVICES OVERVIEW
           </p>
 
-          <h1 className="mt-7 max-w-[760px] font-['Space_Grotesk'] text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-white min-[600px]:text-[48px] min-[1024px]:text-[64px]">
-            Software, AI and growth, run by <span className="text-[#12D6C5]">one team</span> accountable for the outcome.
+          <h1 className="mt-5 max-w-[700px] font-heading text-[36px] font-bold leading-[1.1] tracking-[-0.03em] text-white min-[600px]:text-[46px] min-[1024px]:text-[58px]">
+            Software, AI and growth, run by{' '}
+            <span
+              className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
+              style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+            >
+              one team
+            </span>{' '}
+            accountable for the outcome.
           </h1>
 
-          <p className="mt-7 max-w-[620px] text-[19px] leading-[1.65] text-[#C3CBCD]">
+          <p className="mt-5 max-w-[580px] text-[16px] leading-[1.68] text-[#C5DBD6] sm:text-[17px]">
             Software engineering, AI automation, digital growth and strategy, planned, built and measured together, so a fix in one place doesn&apos;t create a bottleneck in another.
           </p>
 
-          <div className="mt-9 flex flex-col gap-5 min-[600px]:flex-row min-[600px]:items-center min-[600px]:gap-5">
+          <div className="mt-8 flex flex-col gap-4 min-[600px]:flex-row min-[600px]:items-center min-[600px]:gap-4">
             <button
               onClick={onBookCall}
-              className="group inline-flex h-[60px] w-full items-center justify-center gap-3 rounded-[12px] bg-[#0BBDB0] px-8 text-[16px] font-semibold text-white transition duration-300 hover:bg-[#0AA89D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12D6C5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#02090B] min-[600px]:w-auto"
+              className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[8px] bg-sand px-7 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F] min-[600px]:w-auto"
             >
               <span>Book a strategy call</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none" />
             </button>
             <button
               onClick={() => scrollToId('explore-services')}
-              className="group inline-flex h-[60px] w-full items-center justify-center gap-3 rounded-[12px] border border-white/30 bg-transparent px-8 text-[16px] font-semibold text-white transition duration-300 hover:border-white/60 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12D6C5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#02090B] min-[600px]:w-auto"
+              className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[8px] border border-white/35 bg-transparent px-7 py-3.5 text-[15px] font-semibold text-white transition duration-200 hover:border-white/65 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F] min-[600px]:w-auto"
             >
               <span>Explore the practices</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none" />
             </button>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 min-[600px]:grid-cols-3 min-[600px]:gap-0">
-            {[
-              { title: 'Four Core Practices', sub: 'Engineering, AI, growth & strategy' },
-              { title: 'One Accountable Team', sub: 'Shared roadmap and ownership' },
-              { title: 'Built Around Outcomes', sub: 'Measured by business impact' },
-            ].map((item, i) => (
-              <div key={item.title} className={`flex min-w-0 items-start gap-3 ${i > 0 ? 'min-[600px]:border-l min-[600px]:border-white/15 min-[600px]:pl-8' : ''} ${i < 2 ? 'min-[600px]:pr-8' : ''}`}>
-                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#12D6C5]/70 text-[#12D6C5]">
-                  <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-['Space_Grotesk'] text-[18px] font-semibold leading-[1.25] text-white">{item.title}</span>
-                  <span className="mt-1.5 block text-[14px] leading-[1.55] text-[#AEBABD]">{item.sub}</span>
-                </span>
-              </div>
-            ))}
           </div>
         </div>
 
@@ -178,95 +172,129 @@ function Hero({ onBookCall }: { onBookCall: () => void }) {
   );
 }
 
-function Explore({ selected, onNavigate }: { selected: PracticeKey; onNavigate: (p: PageId) => void }) {
+function Explore({ onNavigate }: { selected: PracticeKey; onNavigate: (p: PageId) => void }) {
   const items = practiceCards;
-  const [missing, setMissing] = useState<Record<string, boolean>>({});
-
-  const img = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
-  const meta: Record<PracticeKey, { image: string; alt: string; description: string }> = {
-    engineering: {
-      image: img('jensenartofficial-big-data-7644543.jpg'),
-      alt: 'Custom software engineering workspace representing web applications and systems',
-      description: "Ship dependable software without the rewrite risk. We build web applications, custom marketplaces, CRM and ERP systems, and modernize legacy stacks and APIs, with cloud and DevOps support backed by a 99.9% SLA.",
-    },
-    ai: {
-      image: img('geralt-artificial-intelligence-8945821.png'),
-      alt: 'AI automation workflow representing agents and process automation',
-      description: "Take repeatable work off your team's plate. We automate operational processes, build web and WhatsApp customer agents, process documents and data, and roll out AI safely with audit trails and smart alerts.",
-    },
-    growth: {
-      image: img('Untitled%20Design.png'),
-      alt: 'Digital growth analytics representing marketing and conversion performance',
-      description: "Turn traffic into pipeline you can measure. We handle technical SEO, performance marketing, conversion optimization, landing pages and nurture automation, with GA4 and HubSpot revenue attribution.",
-    },
-    consulting: {
-      image: img('Untitled%20Design%20(1).png'),
-      alt: 'Business strategy session representing consulting and growth planning',
-      description: "Decide what to do first, and price it right. We shape growth strategy and 90-day roadmaps, find workflow bottlenecks, plan go-to-market and pricing, and advise on build-versus-buy choices.",
-    },
+  const imgBase = `${import.meta.env.BASE_URL}image/`;
+  const descriptions: Record<PracticeKey, string> = {
+    engineering:
+      'Ship dependable software without the rewrite risk. Web applications, custom portals, APIs, and cloud infrastructure backed by a 99.9% SLA.',
+    ai:
+      "Take repeatable work off your team's plate. Operational automations, AI assistants, and document pipelines with audit trails.",
+    growth:
+      'Turn traffic into measurable pipeline. Technical SEO, paid media, conversion optimization, and closed-loop revenue attribution.',
+    consulting:
+      'Decide what to do first, and price it right. Growth strategy, 90-day roadmaps, bottleneck audits, and build-vs-buy advisory.',
   };
 
   return (
-    <section id="explore-services" className="scroll-mt-24 bg-white py-14 sm:py-24">
+    <section id="explore-services" className="scroll-mt-24 border-b border-[#ddd6c8] bg-[#fbf9f4] py-16 sm:py-24">
       <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
-        <div>
-          <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F7B73]">
-            <span className="inline-block h-[3px] w-6 rounded-full bg-[#0F7B73]" />
+        <div className="max-w-[680px]">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+            <span className="h-1.5 w-5 rounded-full bg-accent" />
             WHAT WE DO
           </p>
-
-          <h2 className="mt-4 font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-[#071B1A] md:text-[42px]">Services built <span className="text-[#096D65]">around your</span> goals</h2>
-          <p className="mt-5 max-w-[760px] text-[16px] leading-[1.7] text-[#5F6F6C]">
-            Four practices you can use on their own or combine as one team. Start with the area slowing you down most.
-          </p>
+          <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-0.02em] text-[#1b1a17] md:text-[42px]">
+            Services built <span className="text-accent">around your goals.</span>
+          </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-5 gap-y-12 md:grid-cols-2 xl:grid-cols-4">
-          {items.map((card) => {
-            const m = meta[card.key];
-            const isSelected = selected === card.key;
-            const showFallback = !!missing[card.key];
+        <div className="mt-12 grid grid-cols-1 gap-[30px] md:grid-cols-2 lg:grid-cols-4">
+          {items.map((card, index) => {
+            const isFeatured = index === 0;
+            const isTeal = index === 1;
+            const isLight = index === 3;
+            const bgImage =
+              index === 0 ? `${imgBase}hero.png` : index === 2 ? `${imgBase}home-hero.png` : '';
             return (
-              <a
+              <button
                 key={card.key}
                 id={card.id}
-                href={`#${card.id}`}
-                onClick={(e) => { e.preventDefault(); onNavigate(card.page); }}
-                className="group flex h-full min-w-0 flex-col rounded-[10px] border border-[#DCE8E6] bg-[#F7FAFA] p-4 text-left transition-colors duration-200 hover:border-[#9FCFCC] hover:bg-[#F3F8F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65] focus-visible:ring-offset-4"
+                type="button"
+                onClick={() => onNavigate(card.page)}
+                className={`about-service-card group relative flex h-[430px] w-full min-w-0 flex-col overflow-hidden rounded-[14px] border border-[#d6dede] text-left transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-[#fbf9f4] ${
+                  isFeatured
+                    ? 'shadow-[0_26px_44px_rgba(10,38,36,0.22)] hover:shadow-[0_34px_56px_rgba(10,38,36,0.28)]'
+                    : 'shadow-[0_8px_20px_rgba(10,38,36,0.06)] hover:shadow-[0_24px_44px_rgba(10,38,36,0.18)]'
+                }`}
               >
-                <h3 className={`pt-1 text-[20px] font-semibold leading-[1.3] md:min-h-[52px] ${isSelected ? 'text-[#096D65]' : 'text-[#12383A]'}`}>
-                  {card.title}
-                </h3>
-
-                <div className="mt-4 aspect-[4/3] w-full overflow-hidden rounded-[6px] bg-[#DCEFEA]">
-                  {showFallback ? (
-                    <div className="flex h-full w-full items-end bg-[#DCEFEA] p-4" aria-label={`${card.title} image placeholder`}>
-                      <span className="font-['IBM_Plex_Mono'] text-[11px] uppercase tracking-[0.08em] text-[#096D65]">Image needed</span>
+                {bgImage ? (
+                  <>
+                    <div className="absolute inset-0 overflow-hidden">
+                      <img
+                        src={bgImage}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                        style={{ objectPosition: index === 0 ? '40% center' : '76% center' }}
+                      />
                     </div>
-                  ) : (
-                    <img
-                      src={m.image}
-                      alt={m.alt}
-                      loading="lazy"
-                      onError={() => setMissing((prev) => ({ ...prev, [card.key]: true }))}
-                      className="h-full w-full object-cover transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0"
+                      style={{ background: 'linear-gradient(180deg, rgba(6,18,20,0.55) 0%, rgba(6,18,20,0.35) 40%, rgba(6,18,20,0.8) 100%)' }}
                     />
-                  )}
-                </div>
-
-                <p className="mt-[26px] text-[17px] leading-[1.45] text-[#5B6464]">
-                  {m.description}
-                </p>
-
-                <div className="mt-auto flex items-center gap-4 pt-10">
-                  <span className="text-[17px] font-bold leading-none text-[#071B1A]">{card.cta}</span>
-                  <span className="inline-flex h-8 w-10 items-center justify-center rounded-full bg-[#096D65] text-white transition-transform duration-200 ease-out motion-reduce:transition-none group-hover:translate-x-1 group-focus-visible:translate-x-1" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4">
-                      <path d="M5 12h14m-7-5 7 5-7 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </>
+                ) : isTeal ? (
+                  <>
+                    <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #0d5e5a 0%, #0a2624 100%)' }} />
+                    <div
+                      aria-hidden="true"
+                      className="absolute -right-10 -top-8 h-[180px] w-[180px] rounded-full opacity-25"
+                      style={{ background: 'repeating-linear-gradient(135deg, #27c4b5 0px, #27c4b5 10px, #073f3c 10px, #073f3c 20px)' }}
+                    />
+                    <svg aria-hidden="true" viewBox="0 0 600 320" className="absolute inset-x-0 bottom-0 h-[72%] w-full" preserveAspectRatio="none">
+                      <defs>
+                        <pattern id="overview-card-stripes" patternUnits="userSpaceOnUse" width="20" height="20" patternTransform="rotate(135)">
+                          <rect width="10" height="20" fill="#27c4b5" />
+                          <rect x="10" width="10" height="20" fill="#073f3c" />
+                        </pattern>
+                      </defs>
+                      <path d="M0,320 L0,150 C80,130 150,210 260,170 C360,132 420,40 600,70 L600,320 Z" fill="url(#overview-card-stripes)" />
+                      <path d="M0,320 L0,190 C110,175 170,245 290,210 C390,180 470,110 600,130 L600,320 Z" fill="rgba(10,38,36,0.18)" />
                     </svg>
-                  </span>
+                  </>
+                ) : (
+                  <>
+                    <div aria-hidden="true" className="absolute inset-0 bg-[#c9e6e0]" />
+                    <div className="absolute inset-x-0 bottom-0 h-[300px] overflow-hidden rounded-tl-[120px]">
+                      <img
+                        src={`${imgBase}team.jpg`}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-[center_20%] transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                      />
+                      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(201,230,224,0.18)_0%,rgba(201,230,224,0.0)_35%)]" />
+                    </div>
+                  </>
+                )}
+
+                <div className="relative z-10 flex h-full flex-col p-[26px]">
+                  <h3
+                    className="max-w-[320px] font-heading text-[28px] font-bold leading-[1.22] tracking-[-0.01em]"
+                    style={{ color: isLight ? '#0a2624' : '#ffffff' }}
+                  >
+                    {card.title}
+                  </h3>
+
+                  <div className="mt-auto">
+                    <p
+                      className="about-service-card__desc mb-5 max-w-[290px] text-[15px] leading-[1.65] transition-all duration-300 ease-out min-[900px]:translate-y-2 min-[900px]:opacity-0 min-[900px]:group-hover:translate-y-0 min-[900px]:group-hover:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
+                      style={{ color: isLight ? 'rgba(10,38,36,0.78)' : 'rgba(255,255,255,0.88)' }}
+                    >
+                      {descriptions[card.key]}
+                    </p>
+                    <span className="inline-flex items-center gap-3 rounded-[10px] bg-white px-6 py-[17px] text-[16px] font-semibold text-[#102524] shadow-[0_8px_20px_rgba(10,38,36,0.12)] transition-[box-shadow,transform] duration-300 group-hover:shadow-[0_12px_28px_rgba(10,38,36,0.18)]">
+                      <span>{card.cta}</span>
+                      <span aria-hidden="true" className="inline-flex w-[22px] justify-center text-[22px] leading-none transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">→</span>
+                    </span>
+                  </div>
                 </div>
-              </a>
+              </button>
             );
           })}
         </div>
@@ -320,13 +348,13 @@ function WhyNexora() {
   ];
 
   return (
-    <section id="why-nexora" className="scroll-mt-24 overflow-visible bg-[#096D65] py-24" style={{ backgroundImage: 'radial-gradient(ellipse at center, #0A7A71 0%, #075E57 100%)' }}>
+    <section id="why-nexora" className="scroll-mt-24 overflow-visible bg-[#061314] py-24" style={{ backgroundImage: 'radial-gradient(ellipse 75% 65% at 28% 45%, #0C2A28 0%, #061314 60%, #040B0C 100%)' }}>
       <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-start lg:gap-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-center lg:gap-12">
           <div className="min-w-0">
-            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#BFEDEA]"><span className="inline-block h-[3px] w-6 rounded-full bg-[#BFEDEA]" />WHY NEXORA</p>
-            <h2 className="mt-4 max-w-[760px] font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-white md:text-[42px]">
-              Built to work <span className="text-[#D7F6F2]">across disciplines</span>, <span className="block">not around them</span>
+            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-sand"><span className="inline-block h-[3px] w-6 rounded-full bg-sand" />WHY NEXORA</p>
+            <h2 className="mt-4 max-w-[760px] font-heading text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-white md:text-[42px]">
+              Built to work <span className="text-[#F4E1C1]">across disciplines</span>, <span className="block">not around them</span>
             </h2>
 
             <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6" onMouseLeave={() => setActiveCol(null)}>
@@ -335,22 +363,28 @@ function WhyNexora() {
                 return (
                   <div
                     key={item.title}
-                    className="group flex flex-col items-center rounded-sm text-center outline-none focus-visible:ring-2 focus-visible:ring-[#D7F6F2] focus-visible:ring-offset-4 focus-visible:ring-offset-[#096D65]"
+                    className="group flex flex-col items-center rounded-sm text-center outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-4 focus-visible:ring-offset-[#062F2B]"
                     tabIndex={0}
                     onMouseEnter={() => setActiveCol(i)}
                     onFocus={() => setActiveCol(i)}
                     onBlur={(e) => { if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) setActiveCol(null); }}
                   >
                     <div
-                      className={`flex h-[120px] w-[120px] items-center justify-center rounded-full text-white shadow-[0_14px_28px_rgba(0,0,0,0.22)] transition-all duration-300 ease-out motion-reduce:transition-none ${highlighted ? '-translate-y-1' : 'translate-y-0'}`}
-                      style={{ background: highlighted ? 'linear-gradient(135deg, #BFEDEA 0%, #7FD5C8 100%)' : 'linear-gradient(135deg, #0B8279 0%, #075E57 100%)', color: highlighted ? '#064B46' : '#ECFAF8' }}
+                      className={`flex h-[120px] w-[120px] items-center justify-center rounded-full shadow-[0_14px_28px_rgba(0,0,0,0.22)] transition-all duration-300 ease-out motion-reduce:transition-none ${highlighted ? '-translate-y-1.5' : 'translate-y-0'}`}
+                      style={{
+                        background: highlighted
+                          ? 'linear-gradient(135deg, #F4E1C1 0%, #DFC394 100%)'
+                          : 'rgba(255, 255, 255, 0.08)',
+                        border: highlighted ? '1px solid rgba(244, 225, 193, 0.6)' : '1px solid rgba(255, 255, 255, 0.16)',
+                        color: highlighted ? '#082523' : '#9FE3D6',
+                      }}
                     >
                       {icons[i]}
                     </div>
-                    <h3 className="mt-6 max-w-[220px] font-['Space_Grotesk'] text-[17px] font-semibold leading-[1.3] text-white">
+                    <h3 className="mt-6 max-w-[220px] font-heading text-[17px] font-semibold leading-[1.3] text-white">
                       {item.title === 'Hire one capability or several' ? (<><span className="block">Hire one capability</span><span className="block">or several</span></>) : item.title}
                     </h3>
-                    <p className="mt-3 max-w-[280px] text-[14px] leading-[1.6] text-[#D7ECEA]">{item.text}</p>
+                    <p className="mt-3 max-w-[280px] text-[14px] leading-[1.6] text-[#C5DBD6]">{item.text}</p>
                   </div>
                 );
               })}
@@ -359,25 +393,33 @@ function WhyNexora() {
 
           </div>
 
-          <div ref={imgWrapRef} className="relative mx-auto w-full max-w-[520px] lg:mx-0 lg:ml-auto lg:pt-16">
+          <div ref={imgWrapRef} className="relative mx-auto w-full max-w-[500px] lg:mx-0 lg:ml-auto">
             <div
-              className={`relative z-20 transition-all duration-700 ease-out motion-reduce:transition-none lg:-mb-[56px] ${imgInView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100'}`}
+              className={`relative z-20 transition-all duration-700 ease-out motion-reduce:transition-none ${imgInView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100'}`}
             >
-              <div className="relative h-[380px] w-full overflow-hidden rounded-[8px] bg-white/[0.85] p-[6px] shadow-[0_28px_70px_rgba(0,0,0,0.34)] sm:h-[440px] lg:h-[500px] lg:w-[520px] lg:max-w-full">
+              <div className="relative h-[380px] w-full overflow-hidden rounded-[14px] border border-[#F4E1C1]/18 bg-[#050E10] shadow-[0_28px_70px_rgba(0,0,0,0.45)] sm:h-[440px] lg:h-[480px] lg:w-[500px] lg:max-w-full">
                 {!imgError ? (
-                  <img
-                    src={`${import.meta.env.BASE_URL}images/Untitled%20Design%20(2).png`}
-                    alt="Nexora team collaborating across engineering, AI, growth, and strategy disciplines"
-                    className="h-full w-full object-cover"
-                    loading="lazy"
-                    onError={() => setImgError(true)}
-                  />
+                  <>
+                    <img
+                      src={`${import.meta.env.BASE_URL}images/why-nexora-growth.jpg`}
+                      alt="Integrated growth, strategy, engineering, and analytics capabilities held in balance"
+                      className="h-full w-full object-cover object-center"
+                      loading="lazy"
+                      onError={() => setImgError(true)}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        boxShadow: 'inset 0 0 48px 12px rgba(5,14,16,0.75)',
+                      }}
+                    />
+                  </>
                 ) : (
-                  <div className="flex h-full w-full items-end bg-[linear-gradient(135deg,#22384A_0%,#1F5C63_100%)] p-6">
-                    <p className="font-['IBM_Plex_Mono'] text-[12px] uppercase tracking-[0.12em] text-[#B7C5CF]">Add image at public/images/why-nexora.jpg</p>
+                  <div className="flex h-full w-full items-end bg-[linear-gradient(135deg,#0C312A_0%,#082620_100%)] p-6">
+                    <p className="font-['IBM_Plex_Mono'] text-[12px] uppercase tracking-[0.12em] text-[#C5DBD6]">Add image at public/images/why-nexora.jpg</p>
                   </div>
                 )}
-                {!imgError && <div aria-hidden="true" className="pointer-events-none absolute inset-[6px] bg-[linear-gradient(180deg,rgba(63,143,144,0.12)_0%,rgba(28,47,62,0.18)_100%)] mix-blend-multiply" />}
               </div>
             </div>
           </div>
@@ -420,10 +462,9 @@ function Industries() {
       const sticky = stickyRef.current;
       if (!track || !sticky) return;
       const vw = window.innerWidth;
-      const leftOffset = vw >= 1024 ? 96 : 24; // 6rem first card
+      const leftOffset = vw >= 1024 ? 96 : 24;
       const rightPad = vw >= 1024 ? 96 : 24;
       const gap = vw >= 1024 ? 36 : 20;
-      // narrower cards so 3 full + half visible; keep height within viewport
       const w = vw >= 1024
         ? Math.max(220, (vw - leftOffset - gap * 3 - 110) / 3.75)
         : Math.max(240, (vw - 48 - gap) / 1.15);
@@ -462,7 +503,6 @@ function Industries() {
         if (!section) return;
         const rect = section.getBoundingClientRect();
         const total = Math.max(1, section.offsetHeight - window.innerHeight);
-        // only start moving once the section is pinned at top; release only after full travel
         const progressed = Math.min(Math.max(-rect.top, 0), total);
         setX((progressed / total) * maxX);
       });
@@ -538,12 +578,9 @@ function Industries() {
     <section ref={sectionRef} className="bg-white" style={scrollHeight ? { height: `${scrollHeight}px` } : undefined}>
       <div ref={stickyRef} className={pinned ? 'sticky top-0 flex h-[100svh] flex-col overflow-hidden pb-16 pt-[96px] sm:pb-20 sm:pt-[108px]' : 'overflow-hidden pb-28 pt-24 sm:pb-32 sm:pt-28'}>
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-[760px]">
-              <Eyebrow>INDUSTRIES</Eyebrow>
-              <h2 className="mt-4 font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-so-ink md:text-[42px]">Where this <span className="text-[#096D65]">work gets</span> applied</h2>
-            </div>
-            <p className="max-w-[440px] text-[15px] leading-7 text-so-text">The same practices, tuned to each sector&apos;s systems and rules. Examples of what we build in each.</p>
+          <div className="max-w-[760px]">
+            <Eyebrow>INDUSTRIES</Eyebrow>
+            <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-0.02em] text-so-ink md:text-[42px]">Where this <span className="text-[#096D65]">work gets</span> applied</h2>
           </div>
         </div>
 
@@ -567,7 +604,7 @@ function Industries() {
                   onFocus={() => ensureVisible(index)}
                 >
                   <div
-                    className={`relative overflow-hidden rounded-[8px] border border-[#D8E3E1] transition-transform duration-[400ms] ease-out ${pinned ? 'group-hover:z-20 group-hover:scale-[1.08] group-focus-within:z-20 group-focus-within:scale-[1.08]' : ''}`}
+                    className={`relative overflow-hidden rounded-[12px] border border-[#D8E3E1] shadow-[0_14px_34px_rgba(8,37,35,0.10)] transition-[transform,box-shadow] duration-[400ms] ease-out ${pinned ? 'group-hover:z-20 group-hover:scale-[1.06] group-hover:shadow-[0_26px_54px_rgba(8,37,35,0.22)] group-focus-within:z-20 group-focus-within:scale-[1.06]' : ''}`}
                     style={{ height: mounted ? `${cardH}px` : 'min(72vw, 560px)' }}
                   >
                     <div className="absolute inset-0 bg-[linear-gradient(135deg,#082523_0%,#096D65_100%)]" />
@@ -576,26 +613,16 @@ function Industries() {
                       alt={ind.title}
                       loading="lazy"
                       onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                      className={`absolute inset-0 h-full w-full object-cover transition-[filter,transform] duration-[400ms] ease-out ${pinned ? 'brightness-[0.4] saturate-[0.6] group-hover:scale-[1.02] group-hover:brightness-100 group-hover:saturate-100 group-focus-within:scale-[1.02] group-focus-within:brightness-100 group-focus-within:saturate-100' : (highlighted ? 'brightness-100 saturate-100' : 'brightness-[0.55] saturate-[0.7]')}`}
+                      className={`absolute inset-0 h-full w-full object-cover transition-[filter,transform] duration-[400ms] ease-out ${pinned ? 'brightness-[0.82] group-hover:scale-[1.04] group-hover:brightness-100 group-focus-within:scale-[1.04] group-focus-within:brightness-100' : (highlighted ? 'brightness-100' : 'brightness-[0.85]')}`}
                     />
-                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[60%] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.72)_42%,rgba(0,0,0,1)_100%)]" />
-                    <div aria-hidden="true" className="absolute inset-x-0 bottom-[22%] h-[28%] opacity-90">
-                      <svg viewBox="0 0 600 180" preserveAspectRatio="none" className="h-full w-full">
-                        <g fill="none" strokeWidth="1">
-                          {Array.from({ length: 18 }).map((_, i) => (
-                            <path key={i} d={`M-10 ${140 - i * 6} C 90 ${110 - i * 6}, 150 ${170 - i * 6}, 260 ${120 - i * 6} S 430 ${40 - i * 3}, 620 ${90 - i * 4}`} stroke="#096D65" strokeOpacity={0.18 + (i % 5) * 0.03} />
-                          ))}
-                          <path d="M-10 132 C 90 98, 150 160, 260 112 S 430 44, 620 88" stroke="#7FD5C8" strokeOpacity="0.75" strokeWidth="1.5" />
-                        </g>
-                      </svg>
-                    </div>
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(180deg,rgba(6,26,24,0)_0%,rgba(6,26,24,0.78)_48%,rgba(5,20,18,0.96)_100%)]" />
 
-                    <div className="absolute inset-x-0 bottom-0 px-6 pb-8 pt-6 sm:px-7 sm:pb-10 sm:pt-7">
-                      <h3 className={`font-['Space_Grotesk'] text-[30px] font-normal leading-[1.1] tracking-[-0.02em] transition-[color,transform] duration-[400ms] ease-out ${pinned ? 'translate-y-0 text-[#A3A3A3] group-hover:-translate-y-3 group-hover:text-white group-focus-within:-translate-y-3 group-focus-within:text-white' : (highlighted ? '-translate-y-3 text-white' : 'text-[#CFCFCF]')}`}>
+                    <div className="absolute inset-x-0 bottom-0 px-6 pb-8 pt-6 sm:px-7 sm:pb-9 sm:pt-7">
+                      <h3 className={`font-heading text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-white transition-transform duration-[400ms] ease-out ${pinned ? 'translate-y-0 group-hover:-translate-y-2 group-focus-within:-translate-y-2' : (highlighted ? '-translate-y-2' : '')}`}>
                         {ind.title}
                       </h3>
                       <div className={`mt-3 overflow-hidden transition-all duration-[400ms] ease-out ${pinned ? 'max-h-0 opacity-0 group-hover:max-h-24 group-hover:opacity-100 group-focus-within:max-h-24 group-focus-within:opacity-100' : (highlighted ? 'max-h-24 opacity-100' : 'max-h-0 opacity-0')}`}>
-                        <div className="space-y-1.5 text-[16px] leading-7 text-white/92">
+                        <div className="space-y-1.5 text-[15px] leading-6 text-[#D6ECE9]">
                           {ind.bullets.map((b) => <p key={b}>{b}</p>)}
                         </div>
                       </div>
@@ -782,18 +809,21 @@ function Results({ onNavigate }: { onNavigate: (p: PageId) => void }) {
 
 function Faq({ openFaq, setOpenFaq }: { openFaq: number; setOpenFaq: (n: number) => void }) {
   return (
-    <section id="faq" className="scroll-mt-24 bg-white py-16 sm:py-[100px]">
+    <section id="faq" className="scroll-mt-24 border-b border-[#E7E7E7] bg-white py-16 lg:py-20" aria-labelledby="overview-faq-heading">
       <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-12 xl:gap-16">
           <div className="max-w-[620px]">
-            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F7B73]">
-              <span className="inline-block h-[3px] w-6 rounded-full bg-[#0F7B73]" />
+            <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F7B73]">
+              <span className="inline-block h-[3px] w-5 rounded-full bg-[#0F7B73]" />
               FAQ
             </p>
-            <h2 className="mt-4 font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.16] tracking-[-0.02em] text-so-ink md:text-[42px]">
-              Questions about <span className="text-so-teal">navigating our</span> services
+            <h2
+              id="overview-faq-heading"
+              className="mt-4 font-heading text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#12332F] md:text-[44px]"
+            >
+              Frequently asked questions
             </h2>
-            <p className="mt-4 max-w-[520px] text-[16px] leading-[1.7] text-so-text">
+            <p className="mt-4 max-w-[520px] text-[16px] leading-[1.7] text-[#5F6F6C]">
               Explore answers to the most common questions from our trusted partners and clients.
             </p>
           </div>
@@ -804,28 +834,50 @@ function Faq({ openFaq, setOpenFaq }: { openFaq: number; setOpenFaq: (n: number)
               const panelId = `faq-panel-${i}`;
               const buttonId = `faq-button-${i}`;
               return (
-                <div key={faq.q} className="border-b border-so-border last:border-b-0">
+                <div key={faq.q} className="border-b border-[#DCE6E3] last:border-b-0">
                   <h3 className="m-0">
                     <button
                       id={buttonId}
+                      type="button"
                       aria-expanded={open}
                       aria-controls={panelId}
                       onClick={() => setOpenFaq(open ? -1 : i)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-so-teal focus-visible:ring-offset-2"
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2"
                     >
-                      <span className="pr-2 font-['Space_Grotesk'] text-[17px] font-medium leading-[1.45] text-so-ink sm:text-[20px]">
+                      <span className="pr-2 font-heading text-[17px] font-medium leading-[1.45] text-[#12332F]">
                         {faq.q}
                       </span>
-                      <span
-                        className="inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center text-[28px] font-light leading-none text-so-teal"
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="none"
                         aria-hidden="true"
+                        className={`h-4 w-4 shrink-0 text-[#5F6F6C] transition-transform duration-200 motion-reduce:transition-none ${
+                          open ? 'rotate-180' : 'rotate-0'
+                        }`}
                       >
-                        {open ? '?' : '+'}
-                      </span>
+                        <path
+                          d="M5 7.5 10 12.5 15 7.5"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
                     </button>
                   </h3>
-                  <div id={panelId} role="region" aria-labelledby={buttonId} className={open ? 'pb-5' : 'hidden'}>
-                    <p className="max-w-[680px] text-[15px] leading-[1.7] text-so-text">{faq.a}</p>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className="grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none"
+                    style={{
+                      gridTemplateRows: open ? '1fr' : '0fr',
+                      opacity: open ? 1 : 0,
+                    }}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="max-w-[640px] pb-5 pr-10 text-[15px] leading-[1.7] text-[#5F6F6C]">{faq.a}</p>
+                    </div>
                   </div>
                 </div>
               );
@@ -838,7 +890,7 @@ function Faq({ openFaq, setOpenFaq }: { openFaq: number; setOpenFaq: (n: number)
 }
 
 function NextStep({
-  need, setNeed, name, setName, email, setEmail, message, setMessage, errors, submitted, onSubmit,
+  need, setNeed, name, setName, email, setEmail, message, setMessage, errors, submitted, onSubmit, onNavigate,
 }: {
   need: string; setNeed: (v: string) => void;
   name: string; setName: (v: string) => void;
@@ -847,6 +899,7 @@ function NextStep({
   errors: {name?: string; email?: string};
   submitted: boolean;
   onSubmit: (e: FormEvent) => void;
+  onNavigate: (page: PageId) => void;
 }) {
   const needs = ['Engineering', 'AI automation', 'Digital growth', 'Consulting', 'Not sure yet'];
   const field = 'mt-2 w-full rounded-[5px] border border-[#dfd3be] bg-white px-4 py-3 text-sm text-[#232626] outline-none transition-[border-color,box-shadow] placeholder:text-[#a5a09a] focus:border-[#096D65] focus:ring-2 focus:ring-[#096D65]/10';

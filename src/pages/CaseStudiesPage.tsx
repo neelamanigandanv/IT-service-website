@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../components/icons';
 import { PageId, CaseStudy } from '../types';
 import { caseStudies } from '../data/content';
@@ -9,7 +9,7 @@ interface PageProps {
   onBookCall: () => void;
 }
 
-const heroImg = `${import.meta.env.BASE_URL}images/case-studies-hero-professional-v2.jpg`;
+const heroImg = `${import.meta.env.BASE_URL}images/case-study-ai-partnership.jpg`;
 
 function Img({ src, alt, className, eager }: { src: string; alt: string; className?: string; eager?: boolean }) {
   const [broken, setBroken] = useState(false);
@@ -57,7 +57,7 @@ function CaseStudyDetail({ study, onNavigate, onBookCall }: { study: CaseStudy; 
           <div className="absolute bottom-0 left-[10%] h-56 w-56 rounded-full bg-[#9fe3d6]/10 blur-3xl" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
         </div>
-        <div className="relative mx-auto w-full max-w-[1240px] py-14 sm:py-16 lg:py-20">
+        <div className="relative mx-auto w-full max-w-[1240px] pb-14 pt-[112px] sm:pb-16 sm:pt-[120px] lg:pb-20 lg:pt-[128px]">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#b9d8d3]">
             <button onClick={() => onNavigate('case-studies')} className="rounded-sm transition hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fe3d6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f3d39]">Case Studies</button>
             <span aria-hidden="true" className="text-[#7fb5ad]">/</span>
@@ -233,51 +233,69 @@ export function CaseStudiesPage({ slug, onNavigate, onBookCall }: PageProps) {
 
   return (
     <div className="bg-[#f7f6f2] text-[#102a28]">
-      <section aria-label="Case studies hero" className="relative overflow-hidden bg-[#f7f6f2] px-6 pb-10 pt-16 sm:pb-14 sm:pt-20 lg:pt-24">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <svg className="absolute -top-10 left-0 h-[420px] w-full text-[#0f7a73]/[0.10]" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none">
-            <path d="M-20 120C140 40 280 30 420 110C560 190 640 250 790 210C940 170 1020 60 1180 80C1300 95 1400 150 1480 130" stroke="currentColor" strokeWidth="1.2" />
-            <path d="M-20 190C160 110 300 120 430 180C560 240 660 300 820 250C980 200 1080 110 1220 130C1320 145 1410 190 1480 175" stroke="currentColor" strokeWidth="1.2" />
-            <path d="M-20 260C170 190 320 210 450 255C590 300 700 340 860 300C1020 260 1120 190 1240 205C1340 218 1415 250 1480 240" stroke="currentColor" strokeWidth="1.2" />
-            <path d="M-20 330C180 280 340 300 470 330C620 365 740 390 900 355C1060 320 1140 270 1260 280C1360 288 1420 315 1480 305" stroke="currentColor" strokeWidth="1.2" />
-          </svg>
-          <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#dcefeb]/70 blur-3xl" />
-          <div className="absolute right-[-6%] top-24 h-80 w-80 rounded-full bg-[#efe6cf]/70 blur-3xl" />
+      <section aria-label="Case studies hero" className="relative isolate overflow-hidden bg-[#06241F] px-6 pb-14 pt-[108px] text-white sm:pb-16 sm:pt-[118px] lg:pb-20 lg:pt-[128px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_75%_65%_at_18%_28%,rgba(22,86,72,0.55)_0%,rgba(6,36,31,0)_70%),linear-gradient(125deg,#0C312A_0%,#082620_48%,#051A17_100%)]"
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[52%] overflow-hidden lg:block"
+          style={{
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.4) 22%, #000 56%)',
+            maskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.4) 22%, #000 56%)',
+          }}
+        >
+          <img src={heroImg} alt="" aria-hidden="true" className="h-full w-full object-cover object-center opacity-55" />
         </div>
-        <div className="relative mx-auto flex w-full max-w-[1240px] flex-col items-center text-center">
-          <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 rounded-full border border-[#d9e6e1] bg-white/80 px-4 py-2 text-[13px] font-medium text-[#4f615e] shadow-[0_6px_20px_rgba(16,42,40,0.04)] backdrop-blur-sm">
-            <button onClick={() => onNavigate('home')} className="rounded-sm transition hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Home</button>
-            <span aria-hidden="true" className="text-[#8fa3a0]">→</span>
-            <span className="text-[#102a28]" aria-current="page">Case Study</span>
-          </nav>
-          <h1 className="mt-8 max-w-[980px] font-heading text-[42px] font-bold leading-[1.06] tracking-[-0.035em] text-[#102a28] sm:text-[58px] lg:text-[72px]">
-            Proven outcomes across <span className="text-accent">software, AI &amp; growth.</span>
-          </h1>
-          <p className="mt-7 max-w-[760px] text-[17px] leading-[1.85] text-[#4f615e] sm:text-[19px]">
-            Real projects, measurable impact. See how we help businesses modernize systems, automate work, and grow with confidence.
-          </p>
-        </div>
-      </section>
-
-      <section className="px-6">
-        <div className="mx-auto w-full max-w-[1360px]">
-          <div className="rounded-[22px] bg-[#173b38] px-4 py-4 shadow-[0_14px_34px_rgba(16,42,40,0.10)] sm:px-6 sm:py-5">
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              {filters.map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setSelectedFilter(f)}
-                  className={`rounded-full px-4 py-2.5 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fe3d6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#173b38] motion-reduce:transition-none ${selectedFilter === f ? 'bg-[#e7f3f1] text-[#102a28] shadow-sm' : 'bg-white/[0.06] text-[#d7e7e4] ring-1 ring-white/10 hover:-translate-y-0.5 hover:bg-white/[0.12] hover:text-white motion-reduce:hover:translate-y-0'}`}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+        <div className="relative mx-auto w-full max-w-[1720px] lg:px-[5.7vw]">
+          <div className="max-w-[700px]">
+            <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand">
+              <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
+              CASE STUDIES
+            </p>
+            <h1 className="mt-5 font-heading text-[38px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[50px] lg:text-[60px]">
+              Proven outcomes across{' '}
+              <span
+                className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
+                style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+              >
+                software, AI &amp; growth.
+              </span>
+            </h1>
+            <p className="mt-5 max-w-[580px] text-[16px] leading-[1.7] text-[#C5DBD6] sm:text-[17px]">
+              Real projects, measurable impact. See how we help businesses modernize systems, automate work, and grow with confidence.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1360px] px-6 pb-20 pt-12 lg:pb-24 lg:pt-16">
+      <section className="border-b border-[#e5e2d9] bg-[#f7f6f2]">
+        <div className="mx-auto w-full max-w-[1720px] px-6 py-6 lg:px-[5.7vw]">
+          <div className="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filter case studies by service">
+            {filters.map((f) => {
+              const isActive = selectedFilter === f;
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedFilter(f)}
+                  className={`rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f3d39] focus-visible:ring-offset-2 motion-reduce:transition-none ${
+                    isActive
+                      ? 'bg-[#0f3d39] text-white shadow-[0_6px_16px_rgba(15,61,57,0.18)]'
+                      : 'border border-[#dce4e0] bg-white text-[#4f615e] hover:border-[#0f3d39]/40 hover:text-[#102a28]'
+                  }`}
+                >
+                  {f}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-[1720px] px-6 pb-20 pt-12 lg:px-[5.7vw] lg:pb-24 lg:pt-14">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((study, index) => (
             <Reveal key={study.id} delay={(index % 3) * 90} className="h-full">
@@ -294,9 +312,10 @@ export function CaseStudiesPage({ slug, onNavigate, onBookCall }: PageProps) {
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-accent ring-1 ring-[#d4e5e1]">
                         <Icon name={serviceIcon(study.service)} className="h-[18px] w-[18px]" />
                       </span>
-                      <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#5f726f]">{study.service}</p>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5f726f]">{study.service}</p>
                     </div>
-                    <h2 className="mt-5 font-heading text-[28px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#102a28]">{study.title}</h2>
+                    <h2 className="mt-4 font-heading text-[20px] font-medium leading-[1.34] tracking-[-0.015em] text-[#102a28]">{study.title}</h2>
+                    <p className="mt-2.5 line-clamp-2 text-[14px] leading-6 text-[#5f726f]">{study.challenge}</p>
                   </div>
                 </button>
               </article>
@@ -305,15 +324,38 @@ export function CaseStudiesPage({ slug, onNavigate, onBookCall }: PageProps) {
         </div>
       </section>
 
-      <section className="bg-[#0f3d39] py-16 text-center text-white">
-        <div className="mx-auto max-w-[720px] px-6">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#9fe3d6]">Ready to start?</p>
-          <h2 className="mt-4 font-heading text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[40px]">Ready to build your own success story?</h2>
-          <p className="mx-auto mt-4 max-w-[560px] text-[16px] leading-[1.85] text-[#d3e7e3]">Let&apos;s evaluate your systems and map a clear plan with measurable outcomes.</p>
-          <button onClick={onBookCall} className="mt-8 inline-flex items-center gap-2 rounded-[10px] bg-[#e3c88f] px-7 py-3.5 text-[14px] font-semibold text-[#1f2a1f] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ead59f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3c88f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f3d39] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-            Start your project conversation
-            <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-          </button>
+      <section className="relative isolate overflow-hidden border-t border-white/10 bg-[#303635] py-20 text-white lg:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-72 -left-60 -z-10 h-[700px] w-[700px] rounded-full border-[70px] border-white/5 before:absolute before:inset-10 before:rounded-full before:border before:border-white/10"
+        />
+        <div className="mx-auto grid w-full max-w-[1720px] items-center gap-12 px-6 lg:grid-cols-[1fr_0.85fr] lg:gap-24 lg:px-[5.7vw]">
+          <div>
+            <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.13em] text-sand">
+              <span className="h-1.5 w-5 rounded-full bg-sand" />
+              BUILD YOUR ROADMAP
+            </p>
+            <h2 className="mt-5 max-w-[600px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-white md:text-[42px]">
+              Ready to build your own{' '}
+              <span className="text-[#7ed9cb]">success story?</span>
+            </h2>
+            <p className="mt-6 max-w-[440px] text-sm leading-7 text-white/75">
+              Connect directly with our engineers, AI specialists, and growth leads for clear guidance without pressure.
+            </p>
+          </div>
+          <div className="rounded-[14px] border border-white/12 bg-white/[0.06] p-7 backdrop-blur-sm sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9fe3d6]">Start a project conversation</p>
+            <p className="mt-3 text-[15px] leading-7 text-white/85">
+              Let&apos;s evaluate your current systems and map a practical plan with measurable outcomes.
+            </p>
+            <button
+              onClick={onBookCall}
+              className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[8px] bg-sand px-7 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#303635] sm:w-auto"
+            >
+              Start a Conversation
+              <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+            </button>
+          </div>
         </div>
       </section>
     </div>

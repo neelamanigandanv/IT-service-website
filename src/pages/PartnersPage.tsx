@@ -21,7 +21,7 @@ export function PartnersPage({ onNavigate }: PageProps) {
               TECHNOLOGY & ALLIANCE NETWORK
             </span>
             <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-ink md:text-5xl lg:text-6xl">
-              Collaborating with the Worldâ€™s <span className="text-accent">Leading Platforms.</span>
+              Collaborating with the World’s <span className="text-accent">Leading Platforms.</span>
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">
               Nexora partners with industry-defining cloud infrastructure providers, AI research institutes, and CRM leaders to engineer seamless, best-of-breed enterprise solutions.

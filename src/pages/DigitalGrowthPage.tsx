@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
 
@@ -188,7 +188,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       number: '03',
       title: 'Performance Marketing',
       description:
-        'Run targeted paid acquisition campaigns across search, social, and display channels focused on measurable leads, sign-ups, or revenueâ€”with close attention to CPL and ROAS.',
+        'Run targeted paid acquisition campaigns across search, social, and display channels focused on measurable leads, sign-ups, or revenue—with close attention to CPL and ROAS.',
       cta: 'Explore Performance Marketing',
       tag: 'Paid Acquisition',
       icon: 'chart' as const,
@@ -229,7 +229,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
   const workStages = [
     {
       number: '01',
-      title: '01 â€” AUDIT CHANNELS, FUNNELS & TRACKING',
+      title: '01 — AUDIT CHANNELS, FUNNELS & TRACKING',
       subtitle: 'Identify Growth Leaks & Immediate Quick Wins',
       description:
         'We review search health, active campaigns, page drop-offs, and analytics tracking to spot where traffic is lost and where the easiest gains are.',
@@ -239,11 +239,11 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
         'Paid ad account spend & keyword waste review',
         'Baseline benchmark across CAC, CPL, and ROAS',
       ],
-      duration: 'Week 1â€“2',
+      duration: 'Week 1–2',
     },
     {
       number: '02',
-      title: '02 â€” MAP THE GROWTH & CONVERSION PLAN',
+      title: '02 — MAP THE GROWTH & CONVERSION PLAN',
       subtitle: 'Prioritize High-Intent Acquisition & Funnel Fixes',
       description:
         'We build a prioritized 90-day plan focused on high-intent search, ad efficiency, key landing pages, and proper conversion instrumentation.',
@@ -253,14 +253,14 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
         'Wireframes & copy outlines for dedicated conversion funnels',
         'Custom multi-touch attribution architecture blueprint',
       ],
-      duration: 'Week 3â€“4',
+      duration: 'Week 3–4',
     },
     {
       number: '03',
-      title: '03 â€” LAUNCH, OPTIMIZE & TEST IN CYCLES',
+      title: '03 — LAUNCH, OPTIMIZE & TEST IN CYCLES',
       subtitle: '2-Week Agile Sprints With Rapid Feedback',
       description:
-        'We roll out campaign adjustments, page refinements, and messaging improvements in focused 2-week sprintsâ€”measuring impact after each release.',
+        'We roll out campaign adjustments, page refinements, and messaging improvements in focused 2-week sprints—measuring impact after each release.',
       outputs: [
         'Live deployment of intent-matched landing pages',
         'A/B testing on value proposition headlines, forms, and CTAs',
@@ -271,7 +271,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
     },
     {
       number: '04',
-      title: '04 â€” MEASURE ATTRIBUTION, REPORT & SCALE',
+      title: '04 — MEASURE ATTRIBUTION, REPORT & SCALE',
       subtitle: 'Scale Profitable Channels With Full Pipeline Clarity',
       description:
         'We review real pipeline numbers, assess channel-by-channel ROAS and CPL, and double down on the channels and funnels delivering the highest return.',
@@ -356,6 +356,29 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
         '"Our visitors now enjoy an effortless consultation booking flow that converts like clockwork."',
       author: 'Julian Thorne, Managing Partner at Aegis Advisory',
     },
+    {
+      id: 'cs-04',
+      title: 'CASE STUDY 04: CRM & Lifecycle Automation',
+      client: 'Velocity Commerce',
+      industry: 'B2B SaaS & Retail Tech',
+      image:
+        'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80',
+      badge: 'Lifecycle & Revenue Ops',
+      stats: [
+        { label: 'MQL-to-SQL Rate', value: '+52%' },
+        { label: 'Pipeline Attribution', value: '100%' },
+        { label: 'Sales Cycle Speed', value: '-28%' },
+      ],
+      focus:
+        'Automated HubSpot lead scoring, instant sales routing, and multi-touch attribution dashboards.',
+      whatWeSolve:
+        'Leads sitting unworked for days and disconnected reporting between ad platforms and sales.',
+      whatChanges:
+        '+52% lift in MQL-to-SQL conversion and 100% closed-loop visibility across all paid and organic channels.',
+      testimonial:
+        '"Marketing and sales now operate from the same live pipeline numbers every single day."',
+      author: 'Nadia Patel, Head of Growth at Velocity Commerce',
+    },
   ];
 
   // Section 06: Client Testimonials Data
@@ -429,9 +452,9 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
   return (
     <div className="bg-canvas text-ink">
       {/* =========================================================================
-          01 â€” HERO SECTION
+          01 — HERO SECTION
           ========================================================================= */}
-      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#06241F] text-white pt-[108px] pb-8 lg:pt-[120px] lg:pb-10">
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#06241F] text-white pt-[96px] pb-10 lg:h-[100svh] lg:min-h-[640px] lg:max-h-[820px] lg:pt-[96px] lg:pb-10">
         {/* Background gradient matching the hero visual palette */}
         <div
           aria-hidden="true"
@@ -439,45 +462,50 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
         />
 
         {/* Desktop right-aligned full-bleed hero growth visual */}
-        <div className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden lg:block">
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[62%] overflow-hidden lg:block"
+          style={{
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 16%, rgba(0,0,0,0.85) 34%, #000 50%)',
+            maskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 16%, rgba(0,0,0,0.85) 34%, #000 50%)',
+          }}
+        >
           <img
             src={`${import.meta.env.BASE_URL}images/digital-growth-hero.jpg`}
             alt=""
             aria-hidden="true"
-            className="h-full w-full object-cover object-[78%_center]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(90deg,#082822_0%,rgba(8,40,34,0.92)_34%,rgba(8,40,34,0.45)_56%,rgba(8,40,34,0)_76%)]"
+            className="h-full w-full object-cover object-right"
           />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div className="max-w-[600px] py-4 lg:py-8">
+          <div className="max-w-[660px]">
             <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand">
               <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
               DIGITAL GROWTH &amp; EXPERIENCE
             </p>
 
-            <h1 className="mt-5 font-heading text-[42px] font-semibold leading-[1.06] tracking-[-0.03em] text-white sm:text-[54px] lg:text-[66px]">
-              Turn high-intent traffic into{' '}
-              <span
-                className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
-                style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-              >
-                qualified leads
-              </span>{' '}
-              and higher ROAS
+            <h1 className="mt-5 font-heading text-[34px] font-medium leading-[1.18] tracking-[-0.025em] text-white sm:text-[44px] lg:text-[48px] xl:text-[52px]">
+              <span className="block lg:whitespace-nowrap">Turn high-intent traffic</span>
+              <span className="block lg:whitespace-nowrap">
+                into{' '}
+                <span
+                  className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
+                  style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+                >
+                  qualified leads
+                </span>
+              </span>
+              <span className="block lg:whitespace-nowrap">and higher ROAS</span>
             </h1>
 
-            <p className="mt-6 max-w-[500px] text-[16px] leading-[1.7] text-[#C5DBD6] sm:text-[17px]">
+            <p className="mt-6 max-w-[540px] text-[16px] font-normal leading-[1.75] text-[#C5DBD6] sm:text-[17px]">
               Convert more search and paid visitors into qualified leads through focused conversion optimization and connected analytics.
             </p>
 
             <div className="mt-9">
               <button
                 onClick={onBookCall}
-                className="inline-flex min-h-[52px] items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#082822]"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F]"
               >
                 Start a Conversation
               </button>
@@ -496,7 +524,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          02 â€” WHERE THE FRICTION STARTS
+          02 — WHERE THE FRICTION STARTS
           ========================================================================= */}
       <section id="growth-leaks" className="relative overflow-hidden bg-[#F4F9F9] py-16 lg:py-24 scroll-mt-20">
         <div ref={frictionRef} className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
@@ -552,7 +580,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          03 â€” DIGITAL GROWTH SERVICES (6-card Bento matching Tech & Engineering)
+          03 — DIGITAL GROWTH SERVICES (6-card Bento matching Tech & Engineering)
           ========================================================================= */}
       <section id="growth-services" className="dg-bento scroll-mt-20">
         <style>{`
@@ -590,10 +618,10 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
           <header className="head max-w-[680px]">
             <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0A8F84]">
               <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#0A8F84]" />
-              WHAT WE DO
+              DIGITAL GROWTH SERVICES
             </p>
             <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#12383A] md:text-[42px]">
-              <AccentLastTwo text="Build a Growth System That Turns Attention Into Action" />
+              <AccentLastTwo text="Growth Systems That Turn Attention Into Pipeline" />
             </h2>
           </header>
 
@@ -608,7 +636,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
                 'c-crm',
               ];
               const mediaMap = [
-                { type: 'image' as const, src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('ðŸš€ Ready to elevate your gig game on BidCity_org_â€¦.jpg')}` },
+                { type: 'image' as const, src: `${import.meta.env.BASE_URL}images/dg-seo-card.jpg` },
                 {
                   type: 'image' as const,
                   src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Digital Marketing Services in Mohali for Better Business Growth.jpeg')}`,
@@ -656,7 +684,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          04 â€” HOW WE WORK (matching Tech & Engineering layout)
+          04 — HOW WE WORK (matching Tech & Engineering layout)
           ========================================================================= */}
       <section
         className="how-we-work-ai relative overflow-hidden bg-[#06403f] py-16 lg:py-20 text-[#eef2ff]"
@@ -694,7 +722,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
               {workStages.map((stage, index) => {
                 const stageIcons = ['search', 'compass', 'zap', 'chart'] as const;
                 const cleanTitle = stage.title
-                  .replace(/^\d+\s*[â€”-]\s*/, '')
+                  .replace(/^\d+\s*[—-]\s*/, '')
                   .toLowerCase()
                   .replace(/\b\w/g, (c) => c.toUpperCase());
                 return (
@@ -734,7 +762,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          06 â€” SELECTED GROWTH WORK
+          06 — SELECTED GROWTH WORK
           ========================================================================= */}
       <section id="work" className="scroll-mt-20 bg-white py-20 lg:py-24 border-b border-line">
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
@@ -748,157 +776,166 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {caseStudies.map((cs) => (
-              <article
-                key={cs.id}
-                onClick={() => onNavigate('case-studies')}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onNavigate('case-studies');
-                  }
-                }}
-                role="link"
-                aria-label={`Open ${cs.title} case study`}
-                tabIndex={0}
-                className="group relative isolate flex min-h-[390px] cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#1e302d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-              >
-                <img
-                  src={cs.image}
-                  alt={cs.title}
-                  loading="lazy"
-                  className="absolute inset-0 z-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
-                />
-                <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-[#111b1a]/95 via-[#111b1a]/40 to-[#111b1a]/10" />
-                <div className="relative z-10 mt-auto p-6 sm:p-7">
-                  <h3 className="font-heading text-[23px] font-semibold leading-tight tracking-[-0.6px] text-white">
-                    {cs.client} â€” {cs.title.replace(/^CASE STUDY 0\d:\s*/i, '')}
-                  </h3>
-                  <p className="mt-3 line-clamp-2 max-w-[52ch] text-sm leading-6 text-white/90">
-                    {cs.focus}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+            {caseStudies.map((cs, index) => {
+              const spanClass =
+                index === 0
+                  ? 'md:col-span-2 lg:col-span-4 min-h-[390px]'
+                  : index === 1
+                    ? 'md:col-span-2 lg:col-span-2 min-h-[390px]'
+                    : 'md:col-span-1 lg:col-span-3 min-h-[330px]';
+              const titleClass =
+                index === 0
+                  ? 'text-[26px] sm:text-[30px] tracking-[-0.8px]'
+                  : index === 1
+                    ? 'text-[23px] tracking-[-0.6px]'
+                    : 'text-[22px] tracking-[-0.6px]';
+              const padClass = index === 0 ? 'p-6 sm:p-8' : 'p-6 sm:p-7';
 
-
-      {/* =========================================================================
-          06 â€” CLIENT TESTIMONIALS
-          ========================================================================= */}
-      <section className="scroll-mt-24 overflow-hidden border-t border-line bg-[#EAF2ED] py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div className="mx-auto mb-8 max-w-[960px] text-center sm:mb-10">
-            <p className="flex items-center justify-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
-              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-accent" />
-              CLIENT STORIES
-              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-accent" />
-            </p>
-            <h2 className="mt-3 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
-              <AccentLastTwo text="Real growth outcomes, measured together." />
-            </h2>
-          </div>
-
-          <div className="relative mx-auto flex max-w-[1400px] items-center justify-center">
-            <div
-              aria-hidden="true"
-              className="absolute left-[6%] right-[6%] top-1/2 z-0 hidden h-5 -translate-y-1/2 rounded-full bg-white shadow-sm min-[1440px]:block"
-            />
-            {testimonialSideCards.map((card) => (
-              <div
-                key={card.id}
-                aria-hidden="true"
-                className={`absolute top-1/2 z-10 hidden -translate-y-1/2 overflow-hidden border-[9px] border-white bg-white shadow-[0_16px_38px_rgba(35,38,38,0.14)] min-[1440px]:block ${
-                  card.side === 'left'
-                    ? card.size === 'small'
-                      ? 'left-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
-                      : 'left-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
-                    : card.size === 'small'
-                      ? 'right-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
-                      : 'right-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
-                }`}
-              >
-                <img
-                  src={testimonials[(activeTestimonial + card.offset) % testimonials.length].image}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-            ))}
-
-            <article className="relative z-20 grid w-full max-w-[900px] overflow-hidden rounded-[8px] bg-white p-3 shadow-[0_24px_70px_rgba(35,38,38,0.14)] sm:p-4 lg:min-h-[440px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-2">
-              <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-7 lg:py-5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-accent">{activeTestimonialItem.category}</p>
-                <h3 className="mt-3 max-w-[380px] font-heading text-[27px] font-semibold leading-[1.12] tracking-[-1.2px] text-[#12243a] sm:text-[32px]">
-                  {activeTestimonialItem.heading}
-                </h3>
-                <blockquote className="mt-5 max-w-[410px] font-sans text-[18px] leading-[1.6] text-[#172a42] sm:mt-6 sm:text-[19px] lg:text-[20px]">
-                  &ldquo;{activeTestimonialItem.quote}&rdquo;
-                </blockquote>
-                <p className="mt-5 inline-flex w-fit rounded-full border border-accent/15 bg-accent/[0.06] px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-accent">
-                  {activeTestimonialItem.outcome}
-                </p>
-
-                <footer className="mt-5 flex flex-wrap gap-2 sm:mt-auto sm:pt-5">
-                  <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs font-semibold text-[#27384b]">
-                    {activeTestimonialItem.name}
-                  </span>
-                  <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs text-[#52606d]">
-                    {activeTestimonialItem.role}
-                  </span>
-                </footer>
-
-                <div className="mt-4 flex items-center justify-between border-t border-[#edf0f2] pt-3">
-                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Client story</span>
-                  <div className="flex items-center gap-2" role="group" aria-label="Client story navigation">
-                    <span className="mr-1 font-mono text-xs font-medium text-muted" aria-live="polite">
-                      0{activeTestimonial + 1} / 0{testimonials.length}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label="Previous client story"
-                      onClick={() => setActiveTestimonial((index) => (index - 1 + testimonials.length) % testimonials.length)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                    >
-                      <Icon name="chevron-right" className="h-4 w-4 rotate-180" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next client story"
-                      onClick={() => setActiveTestimonial((index) => (index + 1) % testimonials.length)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                    >
-                      <Icon name="chevron-right" className="h-4 w-4" />
-                    </button>
+              return (
+                <article
+                  key={cs.id}
+                  onClick={() => onNavigate('case-studies')}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      onNavigate('case-studies');
+                    }
+                  }}
+                  role="link"
+                  aria-label={`Open ${cs.title} case study`}
+                  tabIndex={0}
+                  className={`group relative isolate flex cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#1e302d] ${spanClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2`}
+                >
+                  <img
+                    src={cs.image}
+                    alt={cs.title}
+                    loading="lazy"
+                    className="absolute inset-0 z-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+                  />
+                  <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-[#111b1a]/95 via-[#111b1a]/40 to-[#111b1a]/10" />
+                  <div className={`relative z-10 mt-auto ${padClass}`}>
+                    <h3 className={`font-heading font-semibold leading-tight text-white ${titleClass}`}>
+                      {cs.client} — {cs.title.replace(/^CASE STUDY 0\d:\s*/i, '')}
+                    </h3>
+                    <p className={`mt-3 line-clamp-2 text-sm leading-6 text-white/90 ${index === 0 ? 'max-w-[520px]' : 'max-w-[52ch]'}`}>
+                      {cs.focus}
+                    </p>
                   </div>
-                </div>
-              </div>
-
-              <div className="relative min-h-[300px] overflow-hidden rounded-[8px] bg-sage sm:min-h-[390px] lg:min-h-[408px]">
-                <img
-                  src={activeTestimonialItem.image}
-                  alt={activeTestimonialItem.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover object-center"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-5 pt-16 sm:px-7 sm:pb-7">
-                  <p className="font-heading text-lg font-semibold text-white sm:text-xl">{activeTestimonialItem.name}</p>
-                  <p className="mt-1 text-sm text-white/85">{activeTestimonialItem.role}</p>
-                </div>
-              </div>
-            </article>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
+
       {/* =========================================================================
-          07 â€” WHY CHOOSE US
+          06 — CLIENT TESTIMONIALS
+          ========================================================================= */}
+      <section className="scroll-mt-24 overflow-hidden border-t border-line bg-[#eaf2ed] px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+        <div className="relative z-10 mx-auto mb-8 max-w-[960px] text-center sm:mb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+            CLIENT STORIES
+          </p>
+          <h2 className="mt-3 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+            Real growth outcomes, measured together.
+          </h2>
+        </div>
+
+        <div className="relative mx-auto flex max-w-[1400px] items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="absolute left-[6%] right-[6%] top-1/2 z-0 hidden h-5 -translate-y-1/2 rounded-full bg-white shadow-sm min-[1440px]:block"
+          />
+          {testimonialSideCards.map((card) => (
+            <div
+              key={card.id}
+              aria-hidden="true"
+              className={`absolute top-1/2 z-10 hidden -translate-y-1/2 overflow-hidden border-[9px] border-white bg-white shadow-[0_16px_38px_rgba(35,38,38,0.14)] min-[1440px]:block ${
+                card.side === 'left'
+                  ? card.size === 'small'
+                    ? 'left-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                    : 'left-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+                  : card.size === 'small'
+                    ? 'right-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                    : 'right-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+              }`}
+            >
+              <img
+                src={testimonials[(activeTestimonial + card.offset) % testimonials.length].image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          ))}
+
+          <article className="relative z-20 grid w-full max-w-[900px] overflow-hidden rounded-[8px] bg-white p-3 shadow-[0_24px_70px_rgba(35,38,38,0.14)] sm:p-4 lg:min-h-[440px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-2">
+            <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-7 lg:py-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-accent">{activeTestimonialItem.category}</p>
+              <h3 className="mt-3 max-w-[380px] font-heading text-[27px] font-semibold leading-[1.12] tracking-[-1.2px] text-[#12243a] sm:text-[32px]">
+                {activeTestimonialItem.heading}
+              </h3>
+              <blockquote className="mt-5 max-w-[410px] font-sans text-[18px] leading-[1.6] text-[#172a42] sm:mt-6 sm:text-[19px] lg:text-[20px]">
+                &ldquo;{activeTestimonialItem.quote}&rdquo;
+              </blockquote>
+
+              <footer className="mt-5 flex flex-wrap gap-2 sm:mt-auto sm:pt-5">
+                <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs font-semibold text-[#27384b]">
+                  {activeTestimonialItem.name}
+                </span>
+                <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs text-[#52606d]">
+                  {activeTestimonialItem.role}
+                </span>
+              </footer>
+
+              <div className="mt-4 flex items-center justify-between border-t border-[#edf0f2] pt-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Client story</span>
+                <div className="flex items-center gap-2" role="group" aria-label="Client story navigation">
+                  <span className="mr-1 font-mono text-xs font-medium text-muted" aria-live="polite">
+                    0{activeTestimonial + 1} / 0{testimonials.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Previous client story"
+                    onClick={() => setActiveTestimonial((index) => (index - 1 + testimonials.length) % testimonials.length)}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    <Icon name="chevron-right" className="h-4 w-4 rotate-180" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next client story"
+                    onClick={() => setActiveTestimonial((index) => (index + 1) % testimonials.length)}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    <Icon name="chevron-right" className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative min-h-[300px] overflow-hidden rounded-[8px] bg-sage sm:min-h-[390px] lg:min-h-[408px]">
+              <img
+                src={activeTestimonialItem.image}
+                alt={activeTestimonialItem.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-5 pt-16 sm:px-7 sm:pb-7">
+                <p className="font-heading text-lg font-semibold text-white sm:text-xl">{activeTestimonialItem.name}</p>
+                <p className="mt-1 text-sm text-white/85">{activeTestimonialItem.role}</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          07 — WHY CHOOSE US
           ========================================================================= */}
       <section
         id="why-digital-growth"
@@ -1231,7 +1268,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          08 â€” FAQ
+          08 — FAQ
           ========================================================================= */}
       <section id="faq" className="border-b border-[#E7E7E7] bg-white py-16 lg:py-20" aria-labelledby="dg-faq-heading">
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
@@ -1298,7 +1335,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          09 â€” FINAL CTA
+          09 — FINAL CTA
           ========================================================================= */}
       <section
         id="growth-contact"

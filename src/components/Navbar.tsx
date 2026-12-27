@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Icon } from './icons';
 import { PageId } from '../types';
 
@@ -6,9 +6,10 @@ interface NavbarProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
   onBookCall: () => void;
+  hasDarkHero?: boolean;
 }
 
-export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
+export function Navbar({ currentPage, onNavigate, onBookCall, hasDarkHero = false }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [whatWeDoOpen, setWhatWeDoOpen] = useState(false);
   const [insightsOpen, setInsightsOpen] = useState(false);
@@ -58,7 +59,7 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
     'digital-growth',
   ].includes(currentPage);
   const isInsightsActive = ['blog', 'case-studies'].includes(currentPage);
-  const useLightHeaderContent = (currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting' || currentPage === 'careers' || currentPage === 'about-us') && !scrolled;
+  const useLightHeaderContent = (hasDarkHero || currentPage === 'home' || currentPage === 'what-we-do-overview' || currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting' || currentPage === 'case-studies' || currentPage === 'careers' || currentPage === 'about-us') && !scrolled;
   const isAboutHero = currentPage === 'about-us' && !scrolled;
   const activeNavLink = isAboutHero ? 'text-[#2de0c4]' : useLightHeaderContent ? 'text-[#12E6C8]' : 'text-accent';
   const inactiveNavLink = isAboutHero ? 'text-white hover:text-[#2de0c4]' : useLightHeaderContent ? 'text-white/90 hover:text-[#12E6C8]' : 'text-ink hover:text-accent';
@@ -168,11 +169,11 @@ export function Navbar({ currentPage, onNavigate, onBookCall }: NavbarProps) {
               </button>
               {mobileWhatWeDoOpen && (
                 <div className="mt-1 space-y-1 border-l-2 border-accent/20 pl-4">
-                  <button onClick={() => handleLinkClick('what-we-do-overview')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'what-we-do-overview' ? 'text-accent font-semibold' : 'text-muted'}`}>â€¢ View All Overview</button>
-                  <button onClick={() => handleLinkClick('business-growth-consulting')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'business-growth-consulting' ? 'text-accent font-semibold' : 'text-muted'}`}>â€¢ Business Growth & Consulting</button>
-                  <button onClick={() => handleLinkClick('tech-engineering')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'tech-engineering' ? 'text-accent font-semibold' : 'text-muted'}`}>â€¢ Tech & Engineering</button>
-                  <button onClick={() => handleLinkClick('ai-automation')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'ai-automation' ? 'text-accent font-semibold' : 'text-muted'}`}>â€¢ AI Automation & Intelligent Solutions</button>
-                  <button onClick={() => handleLinkClick('digital-growth')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'digital-growth' ? 'text-accent font-semibold' : 'text-muted'}`}>â€¢ Digital Growth & Experience</button>
+                  <button onClick={() => handleLinkClick('what-we-do-overview')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'what-we-do-overview' ? 'text-accent font-semibold' : 'text-muted'}`}>• View All Overview</button>
+                  <button onClick={() => handleLinkClick('business-growth-consulting')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'business-growth-consulting' ? 'text-accent font-semibold' : 'text-muted'}`}>• Business Growth & Consulting</button>
+                  <button onClick={() => handleLinkClick('tech-engineering')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'tech-engineering' ? 'text-accent font-semibold' : 'text-muted'}`}>• Tech & Engineering</button>
+                  <button onClick={() => handleLinkClick('ai-automation')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'ai-automation' ? 'text-accent font-semibold' : 'text-muted'}`}>• AI Automation & Intelligent Solutions</button>
+                  <button onClick={() => handleLinkClick('digital-growth')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'digital-growth' ? 'text-accent font-semibold' : 'text-muted'}`}>• Digital Growth & Experience</button>
                 </div>
               )}
             </div>

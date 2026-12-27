@@ -4,8 +4,6 @@ import { PageId, CookiePreferences } from './types';
 
 import { Icon } from './components/icons';
 
-import heroBackgroundVideo from '../motionsites-background-df5b9d17.mp4';
-
 import { Navbar } from './components/Navbar';
 
 import { Footer } from './components/Footer';
@@ -695,13 +693,13 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
     const descriptions: Record<string, string> = {
 
-      engineering: 'Digital foundations that move your business forward, built for performance and scale.',
+      engineering: 'Digital foundations built for performance, reliability, and scale.',
 
-      ai: 'Less repetitive work, more room to move, with practical AI built into your workflows.',
+      ai: 'Practical AI built into daily workflows to cut repetitive work.',
 
-      growth: 'Make every touchpoint work harder and turn traffic into measurable revenue.',
+      growth: 'Turn high-intent traffic into measurable pipeline and revenue.',
 
-      strategy: 'A clearer view of what comes next across growth, operations and technology.',
+      strategy: 'Clear roadmaps across your growth, operations, and technology.',
 
     };
 
@@ -910,11 +908,11 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
                   <img
 
-                    src={p.image}
+                    src={p.id === 'ai' ? publicAsset('/images/ai%20operation.jpg') : p.image}
 
                     alt={
                       p.id === 'ai'
-                        ? 'Businesswoman interacting with an AI hologram in an office'
+                        ? 'AI automation and operations visual'
                         : p.title
                     }
 
@@ -938,7 +936,7 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
                   </h3>
 
-                  <p className="mt-2 text-[15px] font-normal leading-[1.5] text-[#6B6B6B] transition-colors group-hover:text-white/90 [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden">
+                  <p className="mt-2 min-h-[45px] text-[15px] font-normal leading-[1.5] text-[#6B6B6B] transition-colors group-hover:text-white/90">
 
                     {p.description}
 
@@ -1782,6 +1780,8 @@ export function App() {
         '/terms-and-conditions': 'terms',
         '/privacy': 'privacy',
         '/privacy-policy': 'privacy',
+        '/cookies': 'cookies',
+        '/cookies-policy': 'cookies',
       };
       const page = map[path] || 'home';
       setCurrentPage(page);
@@ -1816,6 +1816,7 @@ export function App() {
       contact: '/contact',
       terms: '/terms-and-conditions',
       privacy: '/privacy-policy',
+      cookies: '/cookies-policy',
     };
     const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
     const next = base + (pathMap[page] || '/');
@@ -1862,6 +1863,7 @@ export function App() {
         onNavigate={handleNavigate}
 
         onBookCall={currentPage === 'what-we-do-overview' ? () => scrollTo('services-contact') : handleBookCall}
+        hasDarkHero={currentPage === 'blog' && !blogSlug}
 
 
       />
@@ -1870,65 +1872,69 @@ export function App() {
 
       {/* Main View Router */}
 
-      <main className={currentPage === 'home' || currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting' || currentPage === 'about-us' || currentPage === 'contact' || currentPage === 'what-we-do-overview' ? '' : 'pt-[84px]'}>
+      <main className={currentPage === 'home' || currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting' || currentPage === 'case-studies' || (currentPage === 'blog' && !blogSlug) || currentPage === 'about-us' || currentPage === 'contact' || currentPage === 'what-we-do-overview' ? '' : 'pt-[84px]'}>
 
         {currentPage === 'home' && (
 
           <>
 
-                                                {/* HERO */}
-            <section className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden border-b border-[#ecdcb8] bg-[linear-gradient(112deg,#fdf3e4_0%,#fbefdd_100%)] pb-6 pt-[92px] lg:pb-8 lg:pt-[100px]">
-              <video
-                className="hero-background-video"
-                src={heroBackgroundVideo}
-                autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-                muted
-                loop
-                playsInline
-                preload="metadata"
+            {/* HERO */}
+            <section className="relative isolate flex min-h-[min(100svh,820px)] items-center overflow-hidden bg-[#031516] text-white pt-[96px] pb-10 lg:h-[100svh] lg:min-h-[640px] lg:max-h-[860px] lg:pt-[96px] lg:pb-10">
+              <img
+                src={publicAsset('/images/home-hero-vision.jpg')}
+                alt=""
                 aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right"
               />
-              <div className="hero-background-video-wash" aria-hidden="true" />
-              <div className="relative z-10 mx-auto flex w-full max-w-[1720px] items-center px-6 lg:px-[5.7vw]">
-                <div className="relative z-10 w-full max-w-[1040px] origin-left lg:scale-[0.92] xl:max-w-[1120px]">
-                  <p className="hero-reveal mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B8577] sm:text-xs" style={{ animationDelay: '0ms' }}>
-                    <span aria-hidden="true">✦</span>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10"
+                style={{
+                  background:
+                    'linear-gradient(90deg, rgba(3,21,22,0.58) 0%, rgba(3,21,22,0.22) 45%, rgba(3,21,22,0) 72%)',
+                }}
+              />
+              <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
+                <div className="max-w-[820px] xl:max-w-[880px]">
+                  <p className="hero-reveal flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand" style={{ animationDelay: '0ms' }}>
+                    <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
                     <span>STRATEGY · ENGINEERING · AUTOMATION · GROWTH</span>
-                    <span aria-hidden="true">✦</span>
                   </p>
-                  <h1 className="max-w-[1180px] font-heading text-[clamp(36px,4vw,64px)] font-bold leading-[1.14] tracking-[-0.035em] text-[#12403A] [font-style:normal]">
-                    <span className="hero-reveal block xl:whitespace-nowrap" style={{ animationDelay: '120ms' }}>Integrated Growth Systems for</span>
-                    <span className="hero-reveal block xl:whitespace-nowrap" style={{ animationDelay: '240ms' }}>Forward-Looking Companies</span>
-                    <span className="hero-reveal block text-[#0B8577] xl:whitespace-nowrap" style={{ animationDelay: '360ms' }}>To Accelerate Execution.</span>
+                  <h1 className="mt-6 font-heading text-[34px] font-medium leading-[1.15] tracking-[-0.025em] text-white sm:text-[44px] lg:text-[48px] xl:text-[54px]">
+                    <span className="hero-reveal block" style={{ animationDelay: '120ms' }}>Integrated Growth Systems for Forward-Looking Companies{' '}</span>
+                    <span
+                      className="hero-reveal inline-block font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
+                      style={{ animationDelay: '260ms', fontFamily: "'Instrument Serif', Georgia, serif" }}
+                    >
+                      To Accelerate Execution.
+                    </span>
                   </h1>
-                  <p className="hero-reveal mt-6 max-w-[660px] text-[16px] font-normal leading-[1.75] text-[#5F6B68] lg:text-[18px]" style={{ animationDelay: '480ms' }}>
-                    <span className="block">Bridge strategic direction with hands-on build execution,</span>
-                    <span className="block">stronger demand capture, and dependable systems engineered to grow</span>
-                    <span className="block">alongside your business.</span>
+                  <p className="hero-reveal mt-7 max-w-[640px] text-[16px] font-normal leading-[1.8] text-[#C5DBD6]/90 sm:text-[17px]" style={{ animationDelay: '400ms' }}>
+                    Bridge strategic direction with hands-on build execution, stronger demand capture, and dependable systems engineered to grow alongside your business.
                   </p>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                     <button
                       onClick={handleBookCall}
-                      className="hero-reveal group inline-flex w-full items-center justify-center gap-3 rounded-[12px] bg-[#0B8577] px-6 py-3.5 text-[16px] font-semibold text-white shadow-[0_8px_24px_rgba(11,133,119,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#086B60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B8577] focus-visible:ring-offset-2 sm:w-auto"
-                      style={{ animationDelay: '620ms' }}
+                      className="hero-reveal group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[8px] bg-sand px-7 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#031516] sm:w-auto"
+                      style={{ animationDelay: '520ms' }}
                     >
                       <span>Book a Strategy Call</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-[3px] group-hover:translate-x-[3px]" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-[2px] group-hover:translate-x-[2px]" aria-hidden="true">
                         <path d="M7 17 17 7M7 7h10v10" />
                       </svg>
                     </button>
                     <button
                       onClick={() => handleNavigate('what-we-do-overview')}
-                      className="hero-reveal hero-reveal--right group inline-flex w-full items-center justify-center gap-3 rounded-[12px] border border-[#E5DCCB] bg-[rgba(255,255,255,0.6)] px-6 py-3.5 text-[16px] font-medium text-[#12403A] transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B8577] focus-visible:ring-offset-2 sm:w-auto"
-                      style={{ animationDelay: '760ms' }}
+                      className="hero-reveal hero-reveal--right group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[8px] border border-white/35 bg-transparent px-7 py-3.5 text-[15px] font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:border-white/65 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#031516] sm:w-auto"
+                      style={{ animationDelay: '640ms' }}
                     >
                       <span>Explore What We Do</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-[3px]" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-[3px]" aria-hidden="true">
                         <path d="M5 12h14m-6-6 6 6-6 6" />
                       </svg>
                     </button>
                   </div>
-                  <div className="mt-9 grid gap-4 sm:grid-cols-[max-content_max-content_max-content] sm:gap-x-6 lg:gap-x-8 sm:gap-y-4">
+                  <div className="mt-9 grid max-w-[760px] gap-4 sm:grid-cols-[max-content_max-content_max-content] sm:gap-x-6 lg:gap-x-8 sm:gap-y-4">
                     {[
                       { icon: 'code' as const, title: 'Zero Technical Debt', sub: '99.99% uptime, sub-second speed' },
                       { icon: 'spark' as const, title: 'AI-First Operations', sub: 'Custom agents & workflows' },
@@ -1937,14 +1943,14 @@ export function App() {
                       <div
                         key={item.title}
                         className={`hero-value-enter flex items-start gap-3 min-w-0 ${index % 2 ? 'hero-value-enter--right' : ''}`}
-                        style={{ animationDelay: `${900 + index * 140}ms` }}
+                        style={{ animationDelay: `${760 + index * 120}ms` }}
                       >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#D5EBE6] text-[#0B8577]">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-[#7ed9cb]">
                           <Icon name={item.icon} className="h-5 w-5" />
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-[15px] font-medium leading-[1.25] text-[#12403A] sm:whitespace-nowrap">{item.title}</span>
-                          <span className="mt-0.5 block text-[12.5px] font-normal leading-[1.45] text-[#5F6B68] sm:whitespace-nowrap">{item.sub}</span>
+                          <span className="block text-[15px] font-medium leading-[1.25] text-white sm:whitespace-nowrap">{item.title}</span>
+                          <span className="mt-0.5 block text-[12.5px] font-normal leading-[1.45] text-[#C5DBD6]/85 sm:whitespace-nowrap">{item.sub}</span>
                         </span>
                       </div>
                     ))}
@@ -2566,7 +2572,7 @@ export function App() {
                         </div>
                         <div className="px-1 pb-3 pt-7 sm:px-2 sm:pt-8">
                           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{post.category}</p>
-                          <h3 className="mt-3 font-heading text-[25px] font-semibold leading-[1.32] tracking-[-0.5px] text-[#39382f] sm:text-[28px]">
+                          <h3 className="mt-3 font-heading text-[20px] font-medium leading-[1.36] tracking-[-0.015em] text-[#111111] sm:text-[22px]">
                             {post.title}
                           </h3>
                           <p className="mt-3 line-clamp-2 max-w-[560px] text-[15px] leading-7 text-muted">{post.excerpt}</p>

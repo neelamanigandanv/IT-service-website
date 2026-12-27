@@ -122,7 +122,7 @@ export const servicePillars: ServicePillar[] = [
     audience: 'COOs, Head of Operations & Digital Transformation Directors',
     quote: 'We want to eliminate manual operational friction with practical, secure AI agents and end-to-end automation.',
     summary:
-      'Less repetitive work. More room to move. Practical, production-grade AI that connects your human teams, institutional knowledge, and operational toolsÃ¢â‚¬â€with safe guardrails and measurable ROI.',
+      'Less repetitive work. More room to move. Practical, production-grade AI that connects your human teams, institutional knowledge, and operational tools—with safe guardrails and measurable ROI.',
     icon: 'spark',
     tags: ['AI Agents', 'Document Processing', 'Internal Copilots', 'RAG Knowledge Bases', 'Automated Workflows'],
     services: [

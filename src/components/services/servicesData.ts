@@ -1,4 +1,4 @@
-﻿import type { PracticeKey, PracticeOption } from './types';
+import type { PracticeKey, PracticeOption } from './types';
 
 export const practiceOptions: PracticeOption[] = [
   { key: 'engineering', title: 'Slow releases or fragile code', description: 'Deploys are risky and the same bugs keep coming back', startWith: 'Tech & Custom Software Engineering', recommendation: 'Begin with a targeted tech audit: architecture, release pipeline and a prioritized fix list, with clear build-versus-buy options.', cardId: 'practice-engineering' },
@@ -47,11 +47,26 @@ export const formats = [
 ];
 
 export const faqs = [
-  { q: 'Can we hire you for just one capability instead of an end-to-end bundle?', a: 'Yes. Each practice area and capability can be scoped on its own or combined when your goals cross disciplines.' },
-  { q: "Which service should we pick if we're not sure where our biggest bottleneck is?", a: 'Use the finder at the top of this page, or book a strategy call and we will recommend a starting practice.' },
-  { q: 'Can we start small and expand into another service later?', a: 'Yes. You can start with a 14-day diagnostic or a single project and expand when you are ready.' },
-  { q: 'How do we go from this overview to a concrete plan?', a: 'Tell us your stack, goals and priorities. We recommend a practice and format, then give you a scoped plan.' },
-  { q: 'Who will we work with day to day?', a: 'You work with a dedicated project lead plus the specialists your scope needs, with one clear point of contact throughout the engagement.' },
+  {
+    q: 'Can we engage you for one service area instead of all four?',
+    a: 'Yes. Each practice—Tech & Engineering, AI Automation, Digital Growth, or Business Consulting—can be engaged independently or combined when your goals span multiple disciplines.',
+  },
+  {
+    q: "How do we know which service to start with if we aren't sure?",
+    a: 'Book a strategy call and share your current bottlenecks. We will audit where growth or operations are slowing down and recommend the highest-impact starting point.',
+  },
+  {
+    q: 'Can we start with a small scope and expand into other practices later?',
+    a: 'Yes. Many clients begin with a focused 14-day diagnostic or a single priority build, then add AI automation, engineering, or growth retainers once the first milestone proves value.',
+  },
+  {
+    q: 'How do your different teams avoid handoff gaps between strategy and build?',
+    a: 'Strategists, engineers, AI specialists, and growth leads work from one shared roadmap and sprint cadence, so technical decisions and marketing execution stay aligned.',
+  },
+  {
+    q: 'What does day-to-day collaboration and ownership look like?',
+    a: 'You work with a dedicated project lead and senior specialists with transparent weekly updates, and you retain 100% ownership of your code, data, and ad accounts.',
+  },
 ];
 
 export const platforms = ['Cloud & DevOps','Google Ads','LinkedIn Ads','Meta Ads','GA4','HubSpot'];

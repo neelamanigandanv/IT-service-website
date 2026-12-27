@@ -321,7 +321,7 @@
 
 .about-hero {
   min-height: 100svh;
-  background: #5e7f9a;
+  background: linear-gradient(135deg, #084B56 0%, #07434D 52%, #05333B 100%);
 }
 
 .about-hero__photo {
@@ -339,7 +339,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 30% 0%;
+  object-position: center 22%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%), linear-gradient(to right, transparent 0%, #000 42%);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 24%), linear-gradient(to right, transparent 0%, #000 42%);
@@ -351,7 +351,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, #5e7f9a 0%, rgba(94, 127, 154, 0.8) 38%, rgba(94, 127, 154, 0) 60%);
+  background: linear-gradient(90deg, #07434D 0%, rgba(7, 67, 77, 0.84) 38%, rgba(7, 67, 77, 0) 62%);
 }
 
 .about-hero__photo-mobile {
@@ -368,7 +368,7 @@
   }
 
   .about-hero__overlay {
-    background: linear-gradient(180deg, rgba(94, 127, 154, 0.22) 0%, rgba(94, 127, 154, 0.06) 100%);
+    background: linear-gradient(180deg, rgba(7, 67, 77, 0.25) 0%, rgba(7, 67, 77, 0.06) 100%);
   }
 
   .about-hero__photo-mobile {
@@ -520,9 +520,9 @@
   }
 }
 /* Services Overview hero art (from hero-animated.html) */
-.so-art{position:relative;width:100%;max-width:802px;aspect-ratio:802/610;overflow:hidden}
-.so-art__bg{display:block;width:100%;height:auto}
-.so-art__layer{position:absolute;animation:soArtFloat 5s ease-in-out infinite}
+.so-art{position:relative;width:100%;max-width:720px;aspect-ratio:802/610;overflow:visible}
+.so-art__bg{display:block;width:100%;height:auto;filter:hue-rotate(-16deg) saturate(0.9) contrast(1.12) brightness(0.9);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 38%,rgba(0,0,0,.55) 66%,transparent 92%);mask-image:radial-gradient(closest-side,#000 38%,rgba(0,0,0,.55) 66%,transparent 92%)}
+.so-art__layer{position:absolute;animation:soArtFloat 5s ease-in-out infinite;filter:hue-rotate(-16deg) saturate(0.9)}
 .so-art__cube{animation-duration:4s}.so-art__code{animation-delay:-1s}.so-art__chart{animation-delay:-2.2s}.so-art__map{animation-delay:-3.3s}.so-art__donut{animation-delay:-4.1s}
 .so-art__glow{position:absolute;left:36%;top:44%;width:36%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(90,255,240,.55),transparent);mix-blend-mode:screen;animation:soArtPulse 2s ease-in-out infinite alternate}
 .so-art__shine{position:absolute;inset:0;clip-path:polygon(41.14713216957606% 27.86885245901639%,53.86533665835411% 21.639344262295083%,68.20448877805487% 27.86885245901639%,68.20448877805487% 52.78688524590164%,54.738154613466335% 58.852459016393446%,41.14713216957606% 52.78688524590164%);animation:soArtFloat 4s ease-in-out infinite;mix-blend-mode:screen}

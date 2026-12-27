@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
 
@@ -123,7 +123,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       icon: 'chart',
       title: 'Measurable Growth & Attribution',
       description:
-        'Conversion funnels, GA4/HubSpot tracking, and campaigns tied to real pipeline and ROAS.',
+        'Conversion funnels, GA4 and HubSpot tracking, and targeted campaigns tied directly to pipeline.',
       tagLine: 'FUNNELS · GA4 · HUBSPOT',
       illustration: 'growth',
       image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80',
@@ -134,7 +134,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       icon: 'shield',
       title: 'End-to-End Ownership',
       description:
-        'Clear scoping and delivery from initial audit and roadmap to launch and ongoing support.',
+        'Clear scoping, transparent milestones, and dedicated delivery from initial audit through launch.',
       tagLine: 'SCOPING · DELIVERY · SUPPORT',
       illustration: 'accountability',
       image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
@@ -570,7 +570,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================
           01 - HERO
           ========================================================= */}
-      <section className="about-hero relative isolate overflow-hidden bg-[#5e7f9a] text-white">
+      <section className="about-hero relative isolate flex items-center overflow-hidden bg-[#07434D] text-white lg:h-[100svh] lg:min-h-[640px] lg:max-h-[860px]">
         <div className="about-hero__photo" aria-hidden="true">
           <img
             src={heroImage}
@@ -583,34 +583,34 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
         <div className="about-hero__overlay" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 min-[900px]:px-[104px]">
-          <div className="about-hero__content max-w-[800px] pb-16 pt-[132px] min-[900px]:pb-[120px] min-[900px]:pt-[150px]">
+          <div className="about-hero__content max-w-[700px] pb-12 pt-[104px] min-[900px]:py-10 min-[900px]:pt-[96px]">
             <p className="about-hero__reveal flex items-center gap-4 text-[14px] font-bold uppercase tracking-[0.3em] text-white" style={{ animationDelay: '120ms' }}>
               <span aria-hidden="true" className="h-px w-10 bg-white/85" />
               WHO WE ARE
               <span aria-hidden="true" className="h-px w-10 bg-white/85" />
             </p>
 
-            <h1 className="about-hero__reveal mt-7 max-w-[800px] font-heading text-[40px] font-bold leading-[1.14] tracking-[-0.035em] text-white min-[900px]:text-[66px]" style={{ animationDelay: '220ms' }}>
+            <h1 className="about-hero__reveal mt-5 max-w-[700px] font-heading text-[36px] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[46px] min-[900px]:text-[52px] xl:text-[58px]" style={{ animationDelay: '220ms' }}>
               <span className="block">A technology partner</span>
               <span className="block">that understands the business</span>
               <span className="block text-[#ffc9b5]">behind the brief.</span>
             </h1>
 
-            <p className="about-hero__reveal mt-8 max-w-[660px] text-[19px] leading-[1.75] text-white/95" style={{ animationDelay: '340ms' }}>
+            <p className="about-hero__reveal mt-5 max-w-[600px] text-[16px] leading-[1.68] text-white/90 sm:text-[17px] min-[900px]:text-[18px]" style={{ animationDelay: '340ms' }}>
               Nexora brings senior strategists, software engineers, AI specialists, and growth experts together as one accountable team &mdash; no siloed agencies, no junior hand-offs.
             </p>
 
-            <div className="about-hero__reveal mt-10 flex flex-wrap gap-4" style={{ animationDelay: '460ms' }}>
+            <div className="about-hero__reveal mt-8 flex flex-wrap gap-4" style={{ animationDelay: '460ms' }}>
               <button
                 onClick={onBookCall}
-                className="inline-flex min-h-[60px] items-center justify-center gap-3 rounded-[10px] bg-[#fdfcf7] px-[34px] py-5 text-[16px] font-semibold text-[#21323d] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(21,18,15,0.16)] motion-reduce:transform-none motion-reduce:transition-none"
+                className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-[10px] bg-[#fdfcf7] px-7 py-3.5 text-[15px] font-semibold text-[#07434D] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(21,18,15,0.16)] motion-reduce:transform-none motion-reduce:transition-none"
               >
                 Start a Conversation
                 <Icon name="arrow" className="h-4 w-4 -rotate-45" />
               </button>
               <button
                 onClick={() => onNavigate('case-studies')}
-                className="inline-flex min-h-[60px] items-center justify-center gap-3 rounded-[10px] border border-white/85 bg-transparent px-[34px] py-5 text-[16px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 motion-reduce:transform-none motion-reduce:transition-none"
+                className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-[10px] border border-white/85 bg-transparent px-7 py-3.5 text-[15px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 motion-reduce:transform-none motion-reduce:transition-none"
               >
                 Explore Our Work
                 <Icon name="arrow" className="h-4 w-4" />
@@ -661,7 +661,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                 <span className="h-1.5 w-5 rounded-full bg-accent" />
                 ONE TEAM
               </p>
-              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px] leading-tight">
+              <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-0.02em] text-ink md:text-[42px]">
                 One team, turning business challenges into <span className="text-accent">lasting solutions.</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted">
@@ -712,29 +712,14 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
           ========================================================= */}
       <section className="border-b border-[#ddd6c8] bg-[#fbf9f4] py-20 text-[#1b1a17] lg:py-28">
         <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-              <div className="lg:col-span-6">
-                <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-accent">What We Do</p>
-                <h2 className="mt-5 max-w-[860px] font-heading text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-[#1b1a17] sm:text-[44px] lg:text-[52px]">
-                  <span className="block">Four connected practices</span>
-                  <span className="block">under one</span>
-                  <span className="block">accountable team.</span>
-                </h2>
-              </div>
-              <div className="lg:col-span-5 lg:col-start-8">
-                <p className="max-w-[520px] font-sans text-[16px] leading-[1.85] text-[#4f4a42] sm:text-[17px]">
-                  We cover the full spectrum from business strategy and software engineering to AI automation and digital growth - so you work with one partner instead of four disconnected vendors.
-                </p>
-                <button
-                  onClick={() => onNavigate('what-we-do-overview')}
-                  className="group mt-8 inline-flex items-center gap-3 border-b border-accent pb-1 font-sans text-[15px] font-medium text-accent transition-colors duration-300 hover:text-[#006a6a] hover:border-[#006a6a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-[#fbf9f4]"
-                >
-                  <span>Explore What We Do</span>
-                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">→</span>
-                </button>
-              </div>
-            </div>
+          <div className="max-w-[680px]">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+              <span className="h-1.5 w-5 rounded-full bg-accent" />
+              WHAT WE DO
+            </p>
+            <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-0.02em] text-[#1b1a17] md:text-[42px]">
+              Four connected practices <span className="text-accent">under one team.</span>
+            </h2>
           </div>
 
           <WhatWeDoCards items={serviceAreas} onNavigate={onNavigate} />
@@ -745,43 +730,43 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
           04 - HOW WE THINK
           ========================================================= */}
       <section className="border-b border-[#e6ddd1] bg-[#F7F3ED]">
-        <div className="mx-auto w-full max-w-[1720px]">
-          <div className="grid grid-cols-1 lg:grid-cols-[47%_53%]">
-            <div className="flex flex-col justify-center px-6 py-14 md:px-10 lg:py-16 lg:pl-[96px] lg:pr-10">
-              <p className="flex items-center gap-3 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-[#006D6D]">
+        <div className="mx-auto w-full max-w-[1720px] px-6 py-16 lg:px-[5.7vw] lg:py-24">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+            <div className="flex flex-col justify-start">
+              <p className="flex items-center gap-3 font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-[#006D6D]">
                 <span aria-hidden="true" className="h-px w-10 bg-[#006D6D]" />
                 HOW WE THINK
               </p>
-              <h2 className="mt-6 max-w-[620px] font-heading text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0F1B2B] md:text-[44px] lg:text-[52px]">
+              <h2 className="mt-4 max-w-[600px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-0.02em] text-[#0F1B2B] md:text-[42px]">
                 Principles behind <span className="text-[#006D6D]">every build</span> and campaign
               </h2>
-              <p className="mt-8 max-w-[620px] font-sans text-[19px] leading-[1.75] text-[#475262]">
-                Good work starts with clear thinking. We untangle the problem first, agree on what success looks like, then build and market with practical standards that keep systems maintainable and partnerships transparent.
+              <p className="mt-5 max-w-[580px] font-sans text-[15px] leading-[1.78] text-[#475262] sm:text-[16px]">
+                Good work starts with clear thinking. Before writing a single line of code or launching a campaign, we untangle the core operational bottleneck and agree on what measurable success looks like. Every system, workflow, and growth channel is then built with practical engineering standards that keep your platforms maintainable and your partnerships transparent.
               </p>
             </div>
 
-            <div className="px-6 pb-10 md:px-10 lg:box-border lg:h-[640px] lg:pb-0 lg:pl-6 lg:pr-[96px] lg:pt-12">
+            <div>
               <img
                 src={`${import.meta.env.BASE_URL}images/${encodeURIComponent('how-thing- image.jpg')}`}
                 alt="A man thinking at a desk, with a tangled line turning into a rising arrow beside a checklist"
                 loading="lazy"
                 decoding="async"
-                className="h-[340px] w-full rounded-[20px] object-cover object-[50%_20%] md:h-[460px] lg:h-full"
+                className="aspect-[16/10] w-full rounded-[16px] object-cover object-[50%_20%] lg:h-[400px] lg:aspect-auto"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-10 px-6 pb-16 pt-10 md:grid-cols-2 md:px-10 lg:grid-cols-4 lg:gap-12 lg:px-[96px] lg:pb-16 lg:pt-14">
+          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
             {principles.map((p) => (
-              <article key={p.number} className="border-t-2 border-[#006D6D] pt-6">
+              <article key={p.number} className="flex h-full flex-col border-t-2 border-[#006D6D] pt-6">
                 <p className="font-heading text-[32px] font-semibold leading-none text-[#006D6D]">{p.number}</p>
-                <h3 className="mt-6 font-heading text-[22px] font-bold leading-[1.3] tracking-[-0.01em] text-[#0F1B2B]">
+                <h3 className="mt-6 min-h-[58px] font-heading text-[22px] font-bold leading-[1.3] tracking-[-0.01em] text-[#0F1B2B]">
                   {p.title}
                 </h3>
                 <p className="mt-4 font-sans text-[16px] leading-[1.75] text-[#475262]">
                   {p.description}
                 </p>
-                <p className="mt-6 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#006D6D]">
+                <p className="mt-auto pt-6 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#006D6D]">
                   {p.tagLine}
                 </p>
               </article>
@@ -800,10 +785,10 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
               <span className="h-1.5 w-5 rounded-full bg-accent" />
               OUR LEADERSHIP
             </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl">
+            <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-0.02em] text-ink md:text-[42px]">
               The <span className="text-accent">people behind</span> the platform
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-muted">
+            <p className="mx-auto mt-3 max-w-xl text-[15px] leading-[1.75] text-muted">
               Senior practitioners who stay hands-on through architecture, sprint reviews, and strategic roadmaps.
             </p>
           </div>
@@ -878,11 +863,11 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                 <span className="h-1.5 w-5 rounded-full bg-accent" />
                 LOOKING AHEAD
               </p>
-              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-[36px] leading-tight">
+              <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-0.02em] text-ink md:text-[42px]">
                 Beyond Technology. <span className="text-accent">Into Possibilities.</span>
               </h2>
 
-              <p className="mt-4 max-w-[560px] text-sm leading-relaxed text-muted">
+              <p className="mt-4 max-w-[560px] text-[15px] leading-[1.75] text-muted">
                 We look beyond today's technology to explore what tomorrow can achieve. By embracing emerging technologies, intelligent systems, and new ways of thinking, we create solutions that help businesses stay ready for the future.
               </p>
 
@@ -941,10 +926,10 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
               <span className="h-1.5 w-5 rounded-full bg-accent" />
               EXPLORE NEXORA
             </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl">
+            <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-0.02em] text-ink md:text-[42px]">
               Discover what we can <span className="text-accent">build together</span>
             </h2>
-            <p className="mt-3 text-sm text-muted max-w-xl mx-auto">
+            <p className="mt-3 text-[15px] leading-[1.75] text-muted max-w-xl mx-auto">
               Whether you need a system built, a process automated, or a channel scaled - start here.
             </p>
           </div>
@@ -995,7 +980,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7ed9cb]">
               READY TO START?
             </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-white md:text-4xl">
+            <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-0.02em] text-white md:text-[42px]">
               Partner with an <span className="text-[#7ed9cb]">accountable team</span>
             </h2>
             <p className="mt-4 max-w-[520px] text-base leading-relaxed text-white/75">

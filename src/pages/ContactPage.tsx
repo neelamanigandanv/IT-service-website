@@ -25,7 +25,7 @@ const field = `mt-2 ${fieldControl}`;
 const selectField = `${fieldControl} contact-form-select cursor-pointer appearance-none pr-11`;
 
 export function ContactPage({ onNavigate }: PageProps) {
-  const [engagement, setEngagement] = useState('Letâ€™s explore together');
+  const [engagement, setEngagement] = useState('Let’s explore together');
   const [submitted, setSubmitted] = useState(false);
   const [saveError, setSaveError] = useState(false);
 
@@ -53,11 +53,11 @@ export function ContactPage({ onNavigate }: PageProps) {
         <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 pb-12 pt-32 lg:px-[5.7vw] lg:pb-16">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">CONTACT US</p>
           <h1 className="mt-3 font-heading text-[clamp(52px,7vw,84px)] font-bold leading-[0.95] tracking-[-0.06em] text-white">
-            LETâ€™S TALK
+            LET’S TALK
           </h1>
           <p className="mt-5 max-w-[540px] text-sm leading-6 text-white/80 sm:text-base">
-            Weâ€™re here to help and answer any questions you might have.
-            <br className="hidden sm:block" /> Feel free to reach out â€” weâ€™d love to hear from you.
+            We’re here to help and answer any questions you might have.
+            <br className="hidden sm:block" /> Feel free to reach out — we’d love to hear from you.
           </p>
         </div>
       </section>
@@ -102,7 +102,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                 Tell us about your project
               </h2>
               <p className="mt-2 max-w-[460px] text-sm leading-6 text-muted">
-                Share a few details and weâ€™ll come prepared with practical next steps.
+                Share a few details and we’ll come prepared with practical next steps.
               </p>
 
               <div className="mt-7 grid gap-x-4 gap-y-4 sm:grid-cols-2">
@@ -144,7 +144,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                       }}
                       className={selectField}
                     >
-                      <option>Letâ€™s explore together</option>
+                      <option>Let’s explore together</option>
                       {engagementOptions.map((option) => (
                         <option key={option.value}>{option.value}</option>
                       ))}
@@ -210,7 +210,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                   <div className="flex items-center justify-between gap-4">
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/70 px-4 py-2 text-sm font-medium">
                       <span className="h-2 w-2 rounded-full bg-[#82e0d1]" />
-                      Letâ€™s create a plan
+                      Let’s create a plan
                     </span>
                     <span aria-hidden="true" className="flex gap-2">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/35 text-white/75">
@@ -222,7 +222,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                     </span>
                   </div>
                   <p className="mt-5 max-w-[440px] text-sm leading-6 text-white/85 sm:text-base">
-                    Tell us what youâ€™re working toward. Weâ€™ll help connect the right people, systems, and next steps.
+                    Tell us what you’re working toward. We’ll help connect the right people, systems, and next steps.
                   </p>
                   <button
                     type="button"

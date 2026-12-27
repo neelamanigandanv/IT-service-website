@@ -207,24 +207,80 @@ function BlogListing({ onOpen, onBookCall }: { onOpen: (slug: string) => void; o
   usePageMeta({ title: `Engineering & Growth Insights | ${SITE}`, description: 'Practical articles on business growth, engineering, AI automation and digital marketing from the Nexora team.', canonical: `${window.location.origin}/blog`, type: 'website', image: featured ? `${window.location.origin}${featured.image}` : undefined });
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
   return (
-    <div className="bg-white text-[#0F2233]">
-      <section aria-label="Blog hero" className="relative overflow-hidden bg-[#0f3d39] px-6">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#1a6a63]/40 blur-3xl" />
-          <div className="absolute bottom-0 right-[10%] h-56 w-56 rounded-full bg-[#7fd9c8]/10 blur-3xl" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
+    <div className="bg-[#f7f6f2] text-[#0F2233]">
+      <section aria-label="Blog hero" className="relative isolate overflow-hidden bg-[#06241F] px-6 pb-14 pt-[108px] text-white sm:pb-16 sm:pt-[118px] lg:pb-20 lg:pt-[128px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_75%_65%_at_18%_28%,rgba(22,86,72,0.55)_0%,rgba(6,36,31,0)_70%),linear-gradient(125deg,#0C312A_0%,#082620_48%,#051A17_100%)]"
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[52%] overflow-hidden lg:block"
+          style={{
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.4) 22%, #000 56%)',
+            maskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.4) 22%, #000 56%)',
+          }}
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}images/capability-growth.jpg`}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center opacity-50"
+          />
         </div>
-        <div className="relative mx-auto flex min-h-[340px] max-w-[860px] flex-col items-center justify-center py-20 text-center sm:min-h-[400px] sm:py-24">
-          <p className="inline-flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#9fe3d6]">
-            <span className="inline-block h-[2px] w-5 rounded-full bg-[#9fe3d6]" aria-hidden="true" />
-            Our blog
-          </p>
-          <h1 className="mt-5 font-['Space_Grotesk'] text-[40px] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-[56px] lg:text-[64px]">
-            Ideas for <span className="text-[#9fe3d6]">Growing Businesses</span>
-          </h1>
-          <p className="mt-6 max-w-[640px] text-[16px] leading-[1.85] text-[#cfe5e1] sm:text-[18px]">
-            Practical insights on growth, technology and consulting to help your team plan smarter and build better.
-          </p>
+        <div className="relative mx-auto w-full max-w-[1720px] lg:px-[5.7vw]">
+          <div className="max-w-[700px]">
+            <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand">
+              <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
+              OUR BLOG
+            </p>
+            <h1 className="mt-5 font-heading text-[38px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[50px] lg:text-[60px]">
+              Ideas for{' '}
+              <span
+                className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
+                style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+              >
+                Growing Businesses
+              </span>
+            </h1>
+            <p className="mt-5 max-w-[580px] text-[16px] leading-[1.7] text-[#C5DBD6] sm:text-[17px]">
+              Practical insights on growth, technology and consulting to help your team plan smarter and build better.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[#e5e2d9] bg-[#f7f6f2]">
+        <div className="mx-auto flex w-full max-w-[1720px] flex-col gap-4 px-6 py-6 lg:flex-row lg:items-center lg:justify-between lg:px-[5.7vw]">
+          <div className="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filter by category">
+            {CATEGORIES.map((c) => {
+              const isActive = category === c;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setCategory(c)}
+                  className={`rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f3d39] focus-visible:ring-offset-2 motion-reduce:transition-none ${
+                    isActive
+                      ? 'bg-[#0f3d39] text-white shadow-[0_6px_16px_rgba(15,61,57,0.18)]'
+                      : 'border border-[#dce4e0] bg-white text-[#4f615e] hover:border-[#0f3d39]/40 hover:text-[#102a28]'
+                  }`}
+                >
+                  {c}
+                </button>
+              );
+            })}
+          </div>
+          <label className="w-full lg:max-w-[300px]">
+            <span className="sr-only">Search articles</span>
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search articles..."
+              className="w-full rounded-full border border-[#dce4e0] bg-white px-5 py-2.5 text-[13px] text-[#0F2233] placeholder:text-[#7c8c89] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f3d39]"
+            />
+          </label>
         </div>
       </section>
 
@@ -244,15 +300,44 @@ function BlogListing({ onOpen, onBookCall }: { onOpen: (slug: string) => void; o
           </button>
         )}
       </section>
-      <section id="article-grid" className="mx-auto w-full max-w-[1720px] scroll-mt-24 px-6 lg:px-[5.7vw] pb-[100px] pt-16 sm:pt-20">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div><h2 className="font-['Space_Grotesk'] text-[38px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#0F2233] sm:text-[46px]">All articles</h2><p className="mt-4 max-w-[760px] text-[15px] leading-8 text-[#6B7280]">Browse by topic or search for what you need.</p></div>
-          <label className="hidden w-full lg:max-w-[320px]"><span className="sr-only">Search articles</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search articles" className="w-full rounded-xl border border-[#D7DFE2] bg-white px-4 py-3 text-sm text-[#0F2233] placeholder:text-[#9CA3AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008080]" /></label>
-        </div>
-        <div className="mt-8 hidden flex-wrap gap-2" aria-label="Filter by category">{CATEGORIES.map((c) => (<button key={c} onClick={() => setCategory(c)} className={`rounded-full px-4 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008080] focus-visible:ring-offset-2 ${category === c ? 'bg-[#008080] text-white' : 'border border-[#D7DFE2] bg-white text-[#5F6B6B] hover:border-[#008080] hover:text-[#0F2233]'}`}>{c}</button>))}</div>
-        {filtered.length === 0 ? <p className="mt-12 rounded-2xl border border-[#E5E7EB] bg-[#FAFBFB] p-8 text-sm text-[#6B7280]">No articles match your search. Try a different keyword or category.</p> : <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">{filtered.map((post) => <ArticleCard key={post.slug} post={post} onOpen={onOpen} />)}</div>}
+      <section id="article-grid" className="mx-auto w-full max-w-[1720px] scroll-mt-24 px-6 lg:px-[5.7vw] pb-[100px] pt-14 sm:pt-16">
+        <div><h2 className="font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#0F2233] sm:text-[42px]">All articles</h2></div>
+        {filtered.length === 0 ? <p className="mt-10 rounded-2xl border border-[#E5E7EB] bg-white p-8 text-sm text-[#6B7280]">No articles match your search. Try a different keyword or category.</p> : <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">{filtered.map((post) => <ArticleCard key={post.slug} post={post} onOpen={onOpen} />)}</div>}
       </section>
-      <section className="bg-sand py-16 text-center"><div className="mx-auto max-w-2xl px-6"><h3 className="font-heading text-3xl font-bold text-ink">Want to apply these insights to your systems?</h3><p className="mt-3 text-sm text-muted">Book a strategy discussion with the authors and architects behind our work.</p><button onClick={onBookCall} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#006969] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008080] focus-visible:ring-offset-2">Schedule Discussion Call <Icon name="arrow" className="h-4 w-4 -rotate-45" /></button></div></section>
+      <section className="relative isolate overflow-hidden border-t border-white/10 bg-[#303635] py-20 text-white lg:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-72 -left-60 -z-10 h-[700px] w-[700px] rounded-full border-[70px] border-white/5 before:absolute before:inset-10 before:rounded-full before:border before:border-white/10"
+        />
+        <div className="mx-auto grid w-full max-w-[1720px] items-center gap-12 px-6 lg:grid-cols-[1fr_0.85fr] lg:gap-24 lg:px-[5.7vw]">
+          <div>
+            <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.13em] text-sand">
+              <span className="h-1.5 w-5 rounded-full bg-sand" />
+              BUILD YOUR ROADMAP
+            </p>
+            <h2 className="mt-5 max-w-[600px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-white md:text-[42px]">
+              Want to apply these insights to{' '}
+              <span className="text-[#7ed9cb]">your systems?</span>
+            </h2>
+            <p className="mt-6 max-w-[440px] text-sm leading-7 text-white/75">
+              Book a strategy discussion with the authors, engineers, and growth leads behind our work.
+            </p>
+          </div>
+          <div className="rounded-[14px] border border-white/12 bg-white/[0.06] p-7 backdrop-blur-sm sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9fe3d6]">Start a discussion</p>
+            <p className="mt-3 text-[15px] leading-7 text-white/85">
+              Get practical guidance on your architecture, AI workflows, and growth roadmap without pressure.
+            </p>
+            <button
+              onClick={onBookCall}
+              className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[8px] bg-sand px-7 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#303635] sm:w-auto"
+            >
+              Schedule Discussion Call
+              <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

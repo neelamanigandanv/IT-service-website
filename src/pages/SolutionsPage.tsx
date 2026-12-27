@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
 import { getAllPosts, formatPostDate } from '../data/blogPosts';
@@ -903,102 +903,63 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
 
   return (
     <div className="bg-[#FBF8F1] text-[#12332F]">
-      {/* 2. Hero (Diagonal Split matching reference) */}
-      <section className="relative isolate overflow-hidden bg-[#060B0A] text-white lg:min-h-[640px] lg:flex lg:items-center">
-        {/* Right Side Full-Bleed Photo (desktop) */}
-        <div className="relative h-[280px] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[56%]">
-          <img
-            src={`${import.meta.env.BASE_URL}images/annie-spratt-QckxruozjRg-unsplash.jpg`}
-            alt="Senior B2B strategists and engineers collaborating"
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#060B0A]/45 via-transparent to-transparent lg:hidden" />
-        </div>
-
-        {/* Diagonal Teal Accent Stripe along the seam (desktop) */}
+      {/* 2. Hero (Full-Bleed Dark Teal + Frosted-Glass Background) */}
+      <section className="relative isolate flex min-h-[calc(100svh-84px)] items-center overflow-hidden bg-[#042423] text-white lg:h-[calc(100svh-84px)] lg:min-h-[540px] lg:max-h-[780px]">
+        {/* Full-bleed background image on desktop */}
+        <img
+          src={`${import.meta.env.BASE_URL}images/solutions-hero-bg.jpg`}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-20 hidden h-full w-full object-cover object-right lg:block"
+        />
+        {/* Subtle readability scrim on smaller/medium viewports */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 hidden bg-[#0B9E8E] lg:block"
-          style={{ clipPath: 'polygon(52.5% 0, 56% 0, 68% 100%, 64.5% 100%)' }}
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(125deg,#042423_0%,#0B3936_60%,#0F4944_100%)] lg:hidden"
         />
-
-        {/* Angled Dark Left Panel (desktop) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 hidden bg-[#060B0A] lg:block"
-          style={{ clipPath: 'polygon(0 0, 53.5% 0, 65.5% 100%, 0 100%)' }}
-        />
-
-        {/* Bottom-left & Top-right Geometric Teal Corner Accents */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 z-20 hidden h-28 w-24 bg-[#0B9E8E] lg:block"
-          style={{ clipPath: 'polygon(0 0, 100% 100%, 0 100%)' }}
-        />
-        <svg
-          viewBox="0 0 280 150"
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-px -top-px z-20 hidden h-[150px] w-[300px] lg:block"
-          preserveAspectRatio="none"
-        >
-          <polygon points="44,0 92,0 252,152 204,152" fill="#0B9E8E" />
-          <polygon points="92,-2 282,-2 282,152 252,152" fill="#060B0A" />
-        </svg>
 
         {/* Left Content Container */}
-        <div className="relative z-30 mx-auto w-full max-w-[1720px] px-6 py-14 lg:px-[5.7vw] lg:py-24">
-          <div className="max-w-[640px]">
-            <p className="mb-4 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
-              <span className="inline-block h-[2px] w-5 rounded-full bg-[#2DD4BF]" />
-              {solutionsHero.eyebrow}
+        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 py-10 lg:px-[5.7vw] lg:py-8">
+          <div className="max-w-[660px] lg:w-[53%]">
+            <p className="mb-4 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#4FE3C1]">
+              <span aria-hidden="true" className="inline-block h-[1.5px] w-7 rounded-full bg-[#4FE3C1]" />
+              SOLUTIONS
             </p>
 
-            <h1 className="font-heading text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-[44px] lg:text-[48px]">
-              {solutionsHero.title}
+            <h1 className="font-heading text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[50px] xl:text-[56px]">
+              Four Solution Tracks, Built to Remove{' '}
+              <span className="text-[#4FE3C1]">What Is Holding Your Business Back.</span>
             </h1>
 
-            <p className="mt-5 max-w-[490px] text-[15px] leading-[1.68] text-white/75">
-              {solutionsHero.subtext}
+            <p className="mt-5 max-w-[540px] text-[15px] leading-[1.7] text-[#D3E7E3] sm:text-[16px] lg:text-[17px]">
+              Custom engineering, AI automation, digital growth and strategy. Each track has clear deliverables, a typical start and a way to scope it.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 onClick={onBookCall}
-                className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#0B9E8E] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_8px_22px_rgba(11,158,142,0.3)] transition hover:bg-[#0D897B]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#F7E6CD] px-6 py-3 text-[14px] font-semibold text-[#0F3D39] shadow-[0_10px_24px_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FE3C1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#042423]"
               >
-                <span>{solutionsHero.primaryCta}</span>
+                <span>Start a Conversation</span>
+                <Icon name="arrow" className="h-4 w-4" />
               </button>
               <button
                 onClick={() => scrollToId('track-01')}
-                className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-white/85 bg-transparent px-5 py-3 text-[14px] font-medium text-white transition hover:border-white hover:bg-white/10"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-white/60 bg-transparent px-6 py-3 text-[14px] font-medium text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FE3C1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#042423]"
               >
-                <span>{solutionsHero.secondaryCta}</span>
+                <span>Explore the Tracks</span>
                 <Icon name="arrow" className="h-4 w-4" />
               </button>
             </div>
+          </div>
 
-            {/* 3 Hero Keypoints */}
-            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
-              {[
-                { icon: 'compass' as const, title: 'Four Focused Tracks', sub: 'Engineering, AI, growth & strategy' },
-                { icon: 'check-circle' as const, title: 'Clear Deliverables', sub: 'Defined scope & milestones' },
-                { icon: 'zap' as const, title: 'Flexible Start Options', sub: 'Audit, fixed scope or team' },
-              ].map((item) => (
-                <div key={item.title} className="flex items-start gap-2.5 min-w-0">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-[#2DD4BF]/30 bg-[#0B9E8E]/20 text-[#2DD4BF]">
-                    <Icon name={item.icon} className="h-4 w-4" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[13px] font-semibold leading-[1.25] text-white">
-                      {item.title}
-                    </span>
-                    <span className="mt-0.5 block text-[11.5px] leading-[1.4] text-white/65">
-                      {item.sub}
-                    </span>
-                  </span>
-                </div>
-              ))}
-            </div>
+          {/* Mobile/Tablet Hero Image */}
+          <div className="mt-8 overflow-hidden rounded-[12px] border border-white/15 shadow-[0_20px_44px_rgba(0,0,0,0.35)] lg:hidden">
+            <img
+              src={`${import.meta.env.BASE_URL}images/solutions-hero-bg.jpg`}
+              alt="Woman working on a laptop behind frosted glass strips"
+              className="aspect-[16/9] w-full object-cover object-right"
+            />
           </div>
         </div>
       </section>

@@ -36,6 +36,7 @@ import { SolutionsPage } from './pages/SolutionsPage';
 import { BlogPage } from './pages/BlogPage';
 
 import { CaseStudiesPage } from './pages/CaseStudiesPage';
+import { BusinessGrowthCaseStudyPage } from './pages/BusinessGrowthCaseStudyPage';
 
 import { AboutUsPage } from './pages/AboutUsPage';
 
@@ -1609,49 +1610,49 @@ export function App() {
 
 
 
-  // Cookie Authorization State
+  const COOKIE_CONSENT_KEY = 'cookie_consent';
+  const COOKIE_CONSENT_MAX_AGE = 60 * 60 * 24 * 365;
 
-  const [cookieConsent, setCookieConsent] = useState<CookiePreferences>(() => {
-
+  const readCookieConsent = (): CookiePreferences | null => {
     try {
-
-      const stored = localStorage.getItem('nexora_cookie_authorization_v1');
-
-      if (stored) {
-
-        return JSON.parse(stored);
-
-      }
-
+      const match = document.cookie.match(/(?:^|; )cookie_consent=([^;]+)/);
+      if (!match) return null;
+      const parsed = JSON.parse(decodeURIComponent(match[1])) as Partial<CookiePreferences>;
+      if (typeof parsed.analytics !== 'boolean' || typeof parsed.marketing !== 'boolean') return null;
+      return {
+        necessary: true,
+        analytics: parsed.analytics,
+        functional: typeof parsed.functional === 'boolean' ? parsed.functional : false,
+        marketing: parsed.marketing,
+        authorized: true,
+        timestamp: typeof parsed.timestamp === 'string' ? parsed.timestamp : new Date().toISOString(),
+      };
     } catch {
-
-      // ignore
-
+      return null;
     }
+  };
 
+  // Cookie Authorization State
+  const [cookieConsent, setCookieConsent] = useState<CookiePreferences>(() => {
+    const fromCookie = typeof document !== 'undefined' ? readCookieConsent() : null;
+    if (fromCookie) return fromCookie;
+    try {
+      const stored = localStorage.getItem('nexora_cookie_authorization_v1');
+      if (stored) return JSON.parse(stored);
+    } catch {
+      // ignore
+    }
     return {
-
       necessary: true,
-
       analytics: false,
-
       functional: false,
-
       marketing: false,
-
       authorized: false,
-
       timestamp: null,
-
     };
-
   });
 
-
-
-  // Prompt cookie authorization banner on first entry if not authorized
-
-  const [cookieBannerOpen, setCookieBannerOpen] = useState(true);
+  const [cookieBannerOpen, setCookieBannerOpen] = useState(() => !readCookieConsent());
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -1671,35 +1672,40 @@ export function App() {
 
 
 
-  const handleSaveCookiePreferences = (prefs: Partial<CookiePreferences>) => {
-
-    const updated: CookiePreferences = {
-
-      ...cookieConsent,
-
-      ...prefs,
-
-      authorized: true,
-
-      timestamp: new Date().toISOString(),
-
-    };
-
-    setCookieConsent(updated);
-
-    try {
-
-      localStorage.setItem('nexora_cookie_authorization_v1', JSON.stringify(updated));
-
-    } catch {
-
-      // storage disabled
-
-    }
-
-    setToastMessage('Cookie preferences authorized and saved.');
-
+  const writeCookieConsent = (prefs: CookiePreferences) => {
+    const value = encodeURIComponent(JSON.stringify({
+      necessary: true,
+      analytics: prefs.analytics,
+      marketing: prefs.marketing,
+      decidedAt: prefs.timestamp,
+    }));
+    document.cookie = `${COOKIE_CONSENT_KEY}=${value}; path=/; max-age=${COOKIE_CONSENT_MAX_AGE}; samesite=lax`;
   };
+
+  const handleSaveCookiePreferences = (prefs: Partial<CookiePreferences>) => {
+    const updated: CookiePreferences = {
+      ...cookieConsent,
+      ...prefs,
+      necessary: true,
+      authorized: true,
+      timestamp: new Date().toISOString(),
+    };
+    setCookieConsent(updated);
+    writeCookieConsent(updated);
+    try {
+      localStorage.setItem('nexora_cookie_authorization_v1', JSON.stringify(updated));
+    } catch {
+      // storage disabled
+    }
+    setToastMessage('Cookie preferences saved.');
+  };
+
+  useEffect(() => {
+    if (!cookieConsent.authorized || !cookieConsent.analytics) return;
+    if (document.querySelector('script[data-nexora-analytics="true"]')) return;
+    const placeholder = document.createComment('Nexora analytics/marketing scripts load here only after consent. Add real script tags in this effect when available.');
+    document.head.appendChild(placeholder);
+  }, [cookieConsent.authorized, cookieConsent.analytics]);
 
 
 
@@ -1733,7 +1739,13 @@ export function App() {
   });
   const [caseStudySlug, setCaseStudySlug] = useState<string | null>(() => {
     const m = window.location.pathname.match(/\/case-studies\/([^/]+)\/?$/);
-    return m ? decodeURIComponent(m[1]) : null;
+    const slug = m ? decodeURIComponent(m[1]) : null;
+    return slug && !['freshroute', 'leadline', 'clearplan', 'oneclinic'].includes(slug) ? slug : null;
+  });
+  const [bgCaseStudySlug, setBgCaseStudySlug] = useState<string | null>(() => {
+    const m = window.location.pathname.match(/\/case-studies\/([^/]+)\/?$/);
+    const slug = m ? decodeURIComponent(m[1]) : null;
+    return slug && ['freshroute', 'leadline', 'clearplan', 'oneclinic'].includes(slug) ? slug : null;
   });
 
   useEffect(() => {
@@ -1745,8 +1757,14 @@ export function App() {
       if (bm) { setCurrentPage('blog'); setBlogSlug(decodeURIComponent(bm[1])); setCaseStudySlug(null); return; }
       if (path === '/blog') { setCurrentPage('blog'); setBlogSlug(null); setCaseStudySlug(null); return; }
       const cm = path.match(/^\/case-studies\/([^/]+)$/);
-      if (cm) { setCurrentPage('case-studies'); setCaseStudySlug(decodeURIComponent(cm[1])); setBlogSlug(null); return; }
-      if (path === '/case-studies') { setCurrentPage('case-studies'); setCaseStudySlug(null); setBlogSlug(null); return; }
+      if (cm) {
+        const slug = decodeURIComponent(cm[1]);
+        if (['freshroute', 'leadline', 'clearplan', 'oneclinic'].includes(slug)) {
+          setCurrentPage('business-growth-case-study'); setBgCaseStudySlug(slug); setCaseStudySlug(null); setBlogSlug(null); return;
+        }
+        setCurrentPage('case-studies'); setCaseStudySlug(slug); setBgCaseStudySlug(null); setBlogSlug(null); return;
+      }
+      if (path === '/case-studies') { setCurrentPage('case-studies'); setCaseStudySlug(null); setBgCaseStudySlug(null); setBlogSlug(null); return; }
       const map: Record<string, PageId> = {
         '/': 'home',
         '/what-we-do': 'what-we-do-overview',
@@ -1761,12 +1779,15 @@ export function App() {
         '/partners': 'partners',
         '/contact': 'contact',
         '/terms': 'terms',
+        '/terms-and-conditions': 'terms',
         '/privacy': 'privacy',
+        '/privacy-policy': 'privacy',
       };
       const page = map[path] || 'home';
       setCurrentPage(page);
       setBlogSlug(null);
       setCaseStudySlug(null);
+      setBgCaseStudySlug(null);
     };
     sync();
     window.addEventListener('popstate', sync);
@@ -1777,10 +1798,12 @@ export function App() {
     setCurrentPage(page);
     setBlogSlug(page === 'blog' ? (slug ?? null) : null);
     setCaseStudySlug(page === 'case-studies' ? (slug ?? null) : null);
+    setBgCaseStudySlug(page === 'business-growth-case-study' ? (slug ?? null) : null);
     const pathMap: Record<PageId, string> = {
       home: '/',
       'what-we-do-overview': '/what-we-do',
       'business-growth-consulting': '/business-growth-consulting',
+      'business-growth-case-study': slug ? `/case-studies/${slug}` : '/business-growth-consulting',
       'tech-engineering': '/tech-engineering',
       'ai-automation': '/ai-automation',
       'digital-growth': '/digital-growth',
@@ -1791,8 +1814,8 @@ export function App() {
       careers: '/careers',
       partners: '/partners',
       contact: '/contact',
-      terms: '/terms',
-      privacy: '/privacy',
+      terms: '/terms-and-conditions',
+      privacy: '/privacy-policy',
     };
     const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
     const next = base + (pathMap[page] || '/');
@@ -2927,6 +2950,10 @@ export function App() {
 
         )}
 
+        {currentPage === 'business-growth-case-study' && bgCaseStudySlug && (
+          <BusinessGrowthCaseStudyPage slug={bgCaseStudySlug} onNavigate={handleNavigate} />
+        )}
+
 
 
         {currentPage === 'tech-engineering' && (
@@ -3013,13 +3040,13 @@ export function App() {
 
 
 
-        {/* LEGAL PAGES (Terms & Privacy) */}
+        {/* LEGAL PAGES (Terms, Privacy & Cookies) */}
 
-        {(currentPage === 'terms' || currentPage === 'privacy') && (
+        {(currentPage === 'terms' || currentPage === 'privacy' || currentPage === 'cookies') && (
 
           <LegalPage
 
-            page={currentPage}
+            page={currentPage as 'terms' | 'privacy' | 'cookies'}
 
             onNavigate={handleNavigate}
 

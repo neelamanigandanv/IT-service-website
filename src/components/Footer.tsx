@@ -65,14 +65,16 @@ export function Footer({ onNavigate, onOpenCookieBanner, variant = 'default' }: 
 
             <div className="space-y-3">
               <p className="font-['IBM_Plex_Mono'] text-[11px] font-medium uppercase tracking-[0.12em] text-so-mint">COMPANY</p>
-              <ul className="space-y-2 text-xs text-so-text-dark">
-                <li><button onClick={() => handleNav('about-us')} className="text-left transition-colors hover:text-white">About Us</button></li>
-                <li><button onClick={() => handleNav('contact')} className="text-left transition-colors hover:text-white">Contact Us</button></li>
-                <li><button onClick={() => handleNav('careers')} className="text-left transition-colors hover:text-white">Careers</button></li>
-                <li><button onClick={() => handleNav('partners')} className="text-left transition-colors hover:text-white">Partners</button></li>
-                <li><button onClick={() => handleNav('terms')} className="text-left transition-colors hover:text-white">Terms & Conditions</button></li>
-                <li><button onClick={() => handleNav('privacy')} className="text-left transition-colors hover:text-white">Privacy Policy</button></li>
-              </ul>
+            <ul className="space-y-2 text-xs text-so-text-dark">
+              <li><button onClick={() => handleNav('about-us')} className="text-left transition-colors hover:text-white">About Us</button></li>
+              <li><button onClick={() => handleNav('contact')} className="text-left transition-colors hover:text-white">Contact Us</button></li>
+              <li><button onClick={() => handleNav('careers')} className="text-left transition-colors hover:text-white">Careers</button></li>
+              <li><button onClick={() => handleNav('partners')} className="text-left transition-colors hover:text-white">Partners</button></li>
+              <li><button onClick={() => handleNav('terms')} className="text-left transition-colors hover:text-white">Terms & Conditions</button></li>
+              <li><button onClick={() => handleNav('privacy')} className="text-left transition-colors hover:text-white">Privacy Policy</button></li>
+              <li><button onClick={() => handleNav('cookies')} className="text-left transition-colors hover:text-white">Cookie Policy</button></li>
+              <li><button onClick={onOpenCookieBanner} className="text-left transition-colors hover:text-white">Cookie settings</button></li>
+            </ul>
             </div>
           </div>
 
@@ -81,7 +83,8 @@ export function Footer({ onNavigate, onOpenCookieBanner, variant = 'default' }: 
             <div className="flex flex-wrap items-center gap-6">
               <button onClick={() => handleNav('terms')} className="hover:text-white hover:underline">Terms of Service</button>
               <button onClick={() => handleNav('privacy')} className="hover:text-white hover:underline">Privacy Notice</button>
-              <button onClick={onOpenCookieBanner} className="hover:text-white hover:underline">Cookie Preferences</button>
+              <button onClick={() => handleNav('cookies')} className="hover:text-white hover:underline">Cookie Policy</button>
+              <button onClick={onOpenCookieBanner} className="hover:text-white hover:underline">Cookie settings</button>
             </div>
           </div>
         </div>
@@ -162,7 +165,8 @@ export function Footer({ onNavigate, onOpenCookieBanner, variant = 'default' }: 
               <li><button onClick={() => handleNav('partners')} className="flex items-center gap-2 transition-colors hover:text-white"><span>Partners</span><span className="rounded-full bg-sand/20 px-2 py-0.5 text-[10px] font-semibold text-sand">Ecosystem</span></button></li>
               <li><button onClick={() => handleNav('terms')} className="transition-colors hover:text-white">Terms & Conditions</button></li>
               <li><button onClick={() => handleNav('privacy')} className="transition-colors hover:text-white">Privacy Policy</button></li>
-              <li><button onClick={onOpenCookieBanner} className="flex items-center gap-1.5 text-sand hover:underline font-medium pt-1"><Icon name="cookie" className="h-3.5 w-3.5" />Cookie Authorization</button></li>
+              <li><button onClick={() => handleNav('cookies')} className="transition-colors hover:text-white">Cookie Policy</button></li>
+              <li><button onClick={onOpenCookieBanner} className="flex items-center gap-1.5 text-sand hover:underline font-medium pt-1"><Icon name="cookie" className="h-3.5 w-3.5" />Cookie settings</button></li>
             </ul>
           </div>
         </div>
@@ -174,7 +178,9 @@ export function Footer({ onNavigate, onOpenCookieBanner, variant = 'default' }: 
             <span className="text-white/20">|</span>
             <button onClick={() => handleNav('privacy')} className="hover:text-white hover:underline">Privacy Notice</button>
             <span className="text-white/20">|</span>
-            <button onClick={onOpenCookieBanner} className="hover:text-white hover:underline flex items-center gap-1"><Icon name="shield" className="h-3 w-3 text-sand" />Cookie Preferences</button>
+            <button onClick={() => handleNav('cookies')} className="hover:text-white hover:underline">Cookie Policy</button>
+            <span className="text-white/20">|</span>
+            <button onClick={onOpenCookieBanner} className="hover:text-white hover:underline flex items-center gap-1"><Icon name="cookie" className="h-3 w-3 text-sand" />Cookie settings</button>
             <span className="text-white/20">|</span>
             <button onClick={scrollToTop} className="flex items-center gap-1.5 text-sand transition-colors hover:text-white">Back to top<Icon name="arrow" className="h-3 w-3 -rotate-90" /></button>
           </div>

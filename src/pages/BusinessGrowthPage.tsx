@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
+import { businessGrowthCaseStudies } from '../data/businessGrowthCaseStudies';
 
 interface PageProps {
-  onNavigate: (page: PageId) => void;
+  onNavigate: (page: PageId, slug?: string) => void;
   onBookCall: () => void;
 }
 
@@ -175,7 +176,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       areaClass: 'c-analytics',
       title: 'Analytics, Funnel & KPI Advisory',
       description:
-        'Evaluating performance data across web, CRM, marketing, and operations—turning metrics into clear decisions on what to optimize next.',
+        'Evaluating performance data across web, CRM, marketing, and operationsâ€”turning metrics into clear decisions on what to optimize next.',
       image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('642044490665806398.jpg')}`,
     },
     {
@@ -200,7 +201,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       title: 'Digital Maturity & Tech Stack Audit',
       description:
         'Assessing current tools, software licenses, integrations, and manual workarounds to eliminate wasted spend, gaps, and friction.',
-      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Power BI Erfolg beginnt unter der Oberfläche.jpg')}`,
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Power BI Erfolg beginnt unter der OberflÃ¤che.jpg')}`,
     },
     {
       id: 'unit-economics',
@@ -241,36 +242,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
   ];
 
   // Section 05: 4 Case Studies (Home page Featured Work card layout)
-  const caseStudies = [
-    {
-      title: 'Expanding into Two New Regions with a Phased Market Entry Plan',
-      summary:
-        'Validated regional demand, localized pricing tiers, and sequenced partner-led market entry without overextending core delivery teams.',
-      image: `${import.meta.env.BASE_URL}images/business-strategy-corporation-enterprise-startup-concept.jpg`,
-      colSpan: 'md:col-span-2 lg:col-span-4',
-    },
-    {
-      title: 'Unifying Sales and Marketing Under One Revenue Process',
-      summary:
-        'Aligned qualification criteria, CRM handoffs, and shared pipeline KPIs so marketing demand converted cleanly into sales-accepted deals.',
-      image: `${import.meta.env.BASE_URL}images/capability-growth.jpg`,
-      colSpan: 'md:col-span-2 lg:col-span-2',
-    },
-    {
-      title: 'Cutting Operating Costs Without Slowing Delivery',
-      summary:
-        'Eliminated duplicate SaaS tooling, streamlined cross-team approvals, and protected client turnaround times while expanding operating margins.',
-      image: `${import.meta.env.BASE_URL}images/insight-server-operations.png`,
-      colSpan: 'md:col-span-1 lg:col-span-3',
-    },
-    {
-      title: 'Launching a New Service Line in 90 Days',
-      summary:
-        'Defined offer packaging, unit economics, internal delivery playbooks, and GTM rollout milestones from concept to first signed retainers.',
-      image: `${import.meta.env.BASE_URL}images/capability-strategy.jpg`,
-      colSpan: 'md:col-span-1 lg:col-span-3',
-    },
-  ];
+  const caseStudies = businessGrowthCaseStudies;
 
   // Section 06: Client Testimonials
   const testimonials = [
@@ -342,7 +314,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
     {
       question: 'How are consulting engagements and milestones structured?',
       answer:
-        'Diagnostics and scoping roadmaps are structured as milestone-driven deliverables with clear timelines and upfront KPIs—no open-ended billing or surprise overages.',
+        'Diagnostics and scoping roadmaps are structured as milestone-driven deliverables with clear timelines and upfront KPIsâ€”no open-ended billing or surprise overages.',
     },
   ];
 
@@ -626,25 +598,25 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
             {caseStudies.map((cs) => (
               <article
-                key={cs.title}
-                onClick={() => onNavigate('case-studies')}
+                key={cs.slug}
+                onClick={() => onNavigate('business-growth-case-study', cs.slug)}
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    onNavigate('case-studies');
+                    onNavigate('business-growth-case-study', cs.slug);
                   }
                 }}
                 role="link"
-                aria-label={`Open ${cs.title} case study`}
+                aria-label={`Open case study: ${cs.title}`}
                 tabIndex={0}
-                className={`group relative isolate flex min-h-[390px] cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#1e302d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${cs.colSpan}`}
+                className="group relative isolate flex min-h-[340px] cursor-pointer flex-col overflow-hidden rounded-[8px] border border-line bg-[#1e302d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 <img
                   src={cs.image}
-                  alt={cs.title}
+                  alt={cs.imageAlt}
                   loading="lazy"
                   className="absolute inset-0 z-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
                 />
@@ -653,12 +625,10 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
                   className="absolute inset-0 z-[1] bg-gradient-to-t from-[#111b1a]/95 via-[#111b1a]/40 to-[#111b1a]/10"
                 />
                 <div className="relative z-10 mt-auto p-6 sm:p-8">
-                  <h3 className="font-heading text-[23px] font-semibold leading-tight tracking-[-0.6px] text-white sm:text-[26px]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/72">Illustrative example</p>
+                  <h3 className="mt-3 max-w-[560px] font-heading text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-white sm:text-[28px]">
                     {cs.title}
                   </h3>
-                  <p className="mt-3 line-clamp-2 max-w-[52ch] text-sm leading-6 text-white/90">
-                    {cs.summary}
-                  </p>
                 </div>
               </article>
             ))}
@@ -999,7 +969,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
                       <p className="font-['Manrope'] text-[52px] font-semibold leading-none tracking-[-0.04em] text-[#0F2E2B] sm:text-[60px]">90 Days</p>
                       <h3 className="mt-4 font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">Built to scale with you</h3>
                       <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        To first measurable milestone—growth plans and operating models designed to hold up as your revenue, team and markets expand.
+                        To first measurable milestoneâ€”growth plans and operating models designed to hold up as your revenue, team and markets expand.
                       </p>
                       <div className="mt-7" aria-label="Growth execution flow from baseline to results" role="img">
                         <div className="flex items-center gap-2 sm:gap-3">
@@ -1315,11 +1285,13 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
             )}
 
             <p className="mt-3 text-center text-[11px] text-[#7a8785]">
-              No obligation 路 30-minute discovery call with our managing partners.
+              No obligation è·¯ 30-minute discovery call with our managing partners.
             </p>
+              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
           </form>
         </div>
       </section>
     </div>
   );
 }
+

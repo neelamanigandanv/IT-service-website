@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
 
@@ -188,7 +188,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       number: '03',
       title: 'Performance Marketing',
       description:
-        'Run targeted paid acquisition campaigns across search, social, and display channels focused on measurable leads, sign-ups, or revenue—with close attention to CPL and ROAS.',
+        'Run targeted paid acquisition campaigns across search, social, and display channels focused on measurable leads, sign-ups, or revenueâ€”with close attention to CPL and ROAS.',
       cta: 'Explore Performance Marketing',
       tag: 'Paid Acquisition',
       icon: 'chart' as const,
@@ -229,7 +229,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
   const workStages = [
     {
       number: '01',
-      title: '01 — AUDIT CHANNELS, FUNNELS & TRACKING',
+      title: '01 â€” AUDIT CHANNELS, FUNNELS & TRACKING',
       subtitle: 'Identify Growth Leaks & Immediate Quick Wins',
       description:
         'We review search health, active campaigns, page drop-offs, and analytics tracking to spot where traffic is lost and where the easiest gains are.',
@@ -239,11 +239,11 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
         'Paid ad account spend & keyword waste review',
         'Baseline benchmark across CAC, CPL, and ROAS',
       ],
-      duration: 'Week 1–2',
+      duration: 'Week 1â€“2',
     },
     {
       number: '02',
-      title: '02 — MAP THE GROWTH & CONVERSION PLAN',
+      title: '02 â€” MAP THE GROWTH & CONVERSION PLAN',
       subtitle: 'Prioritize High-Intent Acquisition & Funnel Fixes',
       description:
         'We build a prioritized 90-day plan focused on high-intent search, ad efficiency, key landing pages, and proper conversion instrumentation.',
@@ -253,14 +253,14 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
         'Wireframes & copy outlines for dedicated conversion funnels',
         'Custom multi-touch attribution architecture blueprint',
       ],
-      duration: 'Week 3–4',
+      duration: 'Week 3â€“4',
     },
     {
       number: '03',
-      title: '03 — LAUNCH, OPTIMIZE & TEST IN CYCLES',
+      title: '03 â€” LAUNCH, OPTIMIZE & TEST IN CYCLES',
       subtitle: '2-Week Agile Sprints With Rapid Feedback',
       description:
-        'We roll out campaign adjustments, page refinements, and messaging improvements in focused 2-week sprints—measuring impact after each release.',
+        'We roll out campaign adjustments, page refinements, and messaging improvements in focused 2-week sprintsâ€”measuring impact after each release.',
       outputs: [
         'Live deployment of intent-matched landing pages',
         'A/B testing on value proposition headlines, forms, and CTAs',
@@ -271,7 +271,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
     },
     {
       number: '04',
-      title: '04 — MEASURE ATTRIBUTION, REPORT & SCALE',
+      title: '04 â€” MEASURE ATTRIBUTION, REPORT & SCALE',
       subtitle: 'Scale Profitable Channels With Full Pipeline Clarity',
       description:
         'We review real pipeline numbers, assess channel-by-channel ROAS and CPL, and double down on the channels and funnels delivering the highest return.',
@@ -429,7 +429,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
   return (
     <div className="bg-canvas text-ink">
       {/* =========================================================================
-          01 — HERO SECTION
+          01 â€” HERO SECTION
           ========================================================================= */}
       <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#06241F] text-white pt-[108px] pb-8 lg:pt-[120px] lg:pb-10">
         {/* Background gradient matching the hero visual palette */}
@@ -496,7 +496,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          02 — WHERE THE FRICTION STARTS
+          02 â€” WHERE THE FRICTION STARTS
           ========================================================================= */}
       <section id="growth-leaks" className="relative overflow-hidden bg-[#F4F9F9] py-16 lg:py-24 scroll-mt-20">
         <div ref={frictionRef} className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
@@ -552,7 +552,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          03 — DIGITAL GROWTH SERVICES (6-card Bento matching Tech & Engineering)
+          03 â€” DIGITAL GROWTH SERVICES (6-card Bento matching Tech & Engineering)
           ========================================================================= */}
       <section id="growth-services" className="dg-bento scroll-mt-20">
         <style>{`
@@ -608,7 +608,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
                 'c-crm',
               ];
               const mediaMap = [
-                { type: 'image' as const, src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('🚀 Ready to elevate your gig game on BidCity_org_….jpg')}` },
+                { type: 'image' as const, src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('ðŸš€ Ready to elevate your gig game on BidCity_org_â€¦.jpg')}` },
                 {
                   type: 'image' as const,
                   src: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Digital Marketing Services in Mohali for Better Business Growth.jpeg')}`,
@@ -656,7 +656,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          04 — HOW WE WORK (matching Tech & Engineering layout)
+          04 â€” HOW WE WORK (matching Tech & Engineering layout)
           ========================================================================= */}
       <section
         className="how-we-work-ai relative overflow-hidden bg-[#06403f] py-16 lg:py-20 text-[#eef2ff]"
@@ -694,7 +694,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
               {workStages.map((stage, index) => {
                 const stageIcons = ['search', 'compass', 'zap', 'chart'] as const;
                 const cleanTitle = stage.title
-                  .replace(/^\d+\s*[—-]\s*/, '')
+                  .replace(/^\d+\s*[â€”-]\s*/, '')
                   .toLowerCase()
                   .replace(/\b\w/g, (c) => c.toUpperCase());
                 return (
@@ -734,7 +734,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          06 — SELECTED GROWTH WORK
+          06 â€” SELECTED GROWTH WORK
           ========================================================================= */}
       <section id="work" className="scroll-mt-20 bg-white py-20 lg:py-24 border-b border-line">
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
@@ -773,7 +773,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
                 <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-[#111b1a]/95 via-[#111b1a]/40 to-[#111b1a]/10" />
                 <div className="relative z-10 mt-auto p-6 sm:p-7">
                   <h3 className="font-heading text-[23px] font-semibold leading-tight tracking-[-0.6px] text-white">
-                    {cs.client} — {cs.title.replace(/^CASE STUDY 0\d:\s*/i, '')}
+                    {cs.client} â€” {cs.title.replace(/^CASE STUDY 0\d:\s*/i, '')}
                   </h3>
                   <p className="mt-3 line-clamp-2 max-w-[52ch] text-sm leading-6 text-white/90">
                     {cs.focus}
@@ -787,7 +787,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
 
 
       {/* =========================================================================
-          06 — CLIENT TESTIMONIALS
+          06 â€” CLIENT TESTIMONIALS
           ========================================================================= */}
       <section className="scroll-mt-24 overflow-hidden border-t border-line bg-[#EAF2ED] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
@@ -898,7 +898,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          07 — WHY CHOOSE US
+          07 â€” WHY CHOOSE US
           ========================================================================= */}
       <section
         id="why-digital-growth"
@@ -1231,7 +1231,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          08 — FAQ
+          08 â€” FAQ
           ========================================================================= */}
       <section id="faq" className="border-b border-[#E7E7E7] bg-white py-16 lg:py-20" aria-labelledby="dg-faq-heading">
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
@@ -1298,7 +1298,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================================
-          09 — FINAL CTA
+          09 â€” FINAL CTA
           ========================================================================= */}
       <section
         id="growth-contact"
@@ -1436,9 +1436,11 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
                 Thanks. Your request was saved in this browser demo. Connect this form to your CRM or email workflow to receive submissions.
               </p>
             )}
+              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
           </form>
         </div>
       </section>
     </div>
   );
 }
+

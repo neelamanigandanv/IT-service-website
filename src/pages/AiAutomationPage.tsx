@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+﻿import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
 
@@ -71,7 +71,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       heading: 'Manual dispatch handoffs turned into instant pipelines',
       quote:
         'Our dispatch handoffs used to require four phone calls and three spreadsheets. Now the entire approval and notification pipeline triggers and updates in under two seconds.',
-      outcome: '82% faster approvals · 14 hrs/wk saved per manager',
+      outcome: '82% faster approvals Â· 14 hrs/wk saved per manager',
       image: `${import.meta.env.BASE_URL}images/client-daniel-brooks.png`,
       imageAlt: 'David Chen, Director of Operations',
     },
@@ -81,8 +81,8 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       category: 'AI SUPPORT & ROUTING',
       heading: 'Instant answers and qualified demos without extra headcount',
       quote:
-        'The AI assistant handles routine product questions instantly and books qualified demos directly onto our account executives’ calendars without dropping leads.',
-      outcome: '<15s first response · 3.4x qualified demos',
+        'The AI assistant handles routine product questions instantly and books qualified demos directly onto our account executivesâ€™ calendars without dropping leads.',
+      outcome: '<15s first response Â· 3.4x qualified demos',
       image: `${import.meta.env.BASE_URL}images/young-employee-enjoying-sunny-day.jpg`,
       imageAlt: 'Sarah Jenkins, VP of Customer Success',
     },
@@ -93,7 +93,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       heading: 'Messy PDFs and forms processed accurately at scale',
       quote:
         'Legacy OCR failed us constantly on skewed scans. The new pipeline extracts complex claim forms reliably and routes edge cases straight to human review.',
-      outcome: '99.2% extraction accuracy · 420+ hrs/mo saved',
+      outcome: '99.2% extraction accuracy Â· 420+ hrs/mo saved',
       image: `${import.meta.env.BASE_URL}images/side-view-man-reading-book.jpg`,
       imageAlt: 'Marcus Thorne, Head of Claims Operations',
     },
@@ -386,7 +386,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
   const workStages = [
     {
       number: '01',
-      title: '01 — MAP WORKFLOWS, SYSTEMS & AUTOMATION FIT',
+      title: '01 â€” MAP WORKFLOWS, SYSTEMS & AUTOMATION FIT',
       subtitle: 'Identify High-Fit Automation & Remove Immediate Bottlenecks',
       description:
         'We walk through your actual day-to-day workflows, tools, data sources, and manual handoffs. This can include approvals, lead routing, document processing, internal SOP search, or reporting. Instead of forcing AI everywhere, we identify which steps are genuinely ready for automation, where clean data or human approval is needed, and which changes can remove friction fastest.',
@@ -396,11 +396,11 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
         'Automation readiness scorecard & prioritization matrix',
         'High-impact quick-win pilot definition',
       ],
-      timeframe: 'Weeks 1–2',
+      timeframe: 'Weeks 1â€“2',
     },
     {
       number: '02',
-      title: '02 — ARCHITECT AUTOMATIONS, AGENTS & GUARDRAILS',
+      title: '02 â€” ARCHITECT AUTOMATIONS, AGENTS & GUARDRAILS',
       subtitle: 'Design Exact System Logic, Fallbacks & Data Privacy',
       description:
         'We design the exact system behavior before building. This includes trigger-to-action logic, API/CRM/operations connections, assistant prompts, escalation rules, document extraction fields, and alert thresholds. We also establish data privacy, permission boundaries, and fallback paths upfront so the automation stays predictable and safe.',
@@ -410,11 +410,11 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
         'Human-in-the-loop escalation criteria & exception flows',
         'Zero-retention data privacy & security compliance specifications',
       ],
-      timeframe: 'Weeks 3–4',
+      timeframe: 'Weeks 3â€“4',
     },
     {
       number: '03',
-      title: '03 — BUILD, INTEGRATE & STRESS-TEST ON REAL CASES',
+      title: '03 â€” BUILD, INTEGRATE & STRESS-TEST ON REAL CASES',
       subtitle: 'Connect Tools & Stress-Test With Edge Cases',
       description:
         'We build workflows, AI agents and assistants, knowledge-search systems, data pipelines, or reporting automations and connect them to your existing stack. Then we test against messy real-world inputs, edge cases, and failure scenarios so your team can review and refine behavior before anything goes live.',
@@ -428,7 +428,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
     },
     {
       number: '04',
-      title: '04 — LAUNCH SAFELY, MONITOR & EXPAND',
+      title: '04 â€” LAUNCH SAFELY, MONITOR & EXPAND',
       subtitle: 'Phased Rollout With Real-Time Telemetry & Scaling',
       description:
         'We roll out automations in controlled stages with clear runbooks, error/retry alerts, human-review queues where needed, and visibility into time saved or operational impact. Once the first workflows prove reliable in production, we tune them using live feedback and expand into the next high-value processes.',
@@ -576,9 +576,9 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       name: 'AUTOMATION DISCOVERY',
       tagline: 'Pinpoint Where AI Creates the Highest Operational ROI',
       bestFor:
-        'Teams that know manual work is slowing them down but aren’t sure where AI or automation will create the most value.',
+        'Teams that know manual work is slowing them down but arenâ€™t sure where AI or automation will create the most value.',
       typicalFlow:
-        'Workflow Audit → Opportunity Mapping → Prioritization → Automation Roadmap',
+        'Workflow Audit â†’ Opportunity Mapping â†’ Prioritization â†’ Automation Roadmap',
       features: [
         'Comprehensive manual workflow & time-loss audit across core teams',
         'Tool & data integration compatibility evaluation',
@@ -595,7 +595,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       tagline: 'End-to-End Production Automation Connected to Your Stack',
       bestFor:
         'Teams ready to automate specific workflows, connect existing tools, or deploy AI assistants.',
-      typicalFlow: 'Architecture → Build → Integrate → Test → Launch',
+      typicalFlow: 'Architecture â†’ Build â†’ Integrate â†’ Test â†’ Launch',
       features: [
         'Full build & integration across your CRM, ERP, email, and messaging tools',
         'Custom AI agents, conversational assistants, or document pipelines',
@@ -613,7 +613,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       tagline: 'Continuous Operational Optimization & Enterprise Scaling',
       bestFor:
         'Businesses that want to continuously identify, improve, monitor, and expand automation across operations.',
-      typicalFlow: 'Monitor → Optimize → Expand → Measure → Improve',
+      typicalFlow: 'Monitor â†’ Optimize â†’ Expand â†’ Measure â†’ Improve',
       features: [
         'Continuous monitoring, proactive error mitigation & prompt optimization',
         'Monthly automation expansion sprints for new teams & workflows',
@@ -657,7 +657,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       a: 'Yes. Internal knowledge-search and copilot systems can work across SOPs, manuals, product documents, and team knowledge bases with access permissions and source-aware answers.',
     },
     {
-      q: 'How do you make sure AI doesn’t create problems in production?',
+      q: 'How do you make sure AI doesnâ€™t create problems in production?',
       a: 'We use controlled rollout, testing against real-world inputs and edge cases, permission boundaries, fallback paths, human review where required, and monitoring after launch.',
     },
     {
@@ -1007,7 +1007,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
       )}
 
       {/* =========================================================================
-          05 — HOW WE WORK (MATCHING TECH & ENG LAYOUT WITH 1-LINE SUMMARY)
+          05 â€” HOW WE WORK (MATCHING TECH & ENG LAYOUT WITH 1-LINE SUMMARY)
           ========================================================================= */}
       <section
         className="how-we-work-ai relative overflow-hidden bg-[#06403f] py-16 lg:py-20 text-[#eef2ff]"
@@ -1056,7 +1056,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
                     </span>
                     <div>
                       <h3 className="font-heading text-[20px] font-semibold leading-[1.3] text-white sm:text-[22px]">
-                        {toTitleCase(stage.title.replace(/^\d+\s*[—–-]+\s*/, ''))}
+                        {toTitleCase(stage.title.replace(/^\d+\s*[â€”â€“-]+\s*/, ''))}
                       </h3>
                       <p className="mt-1.5 max-w-[46ch] text-[14px] leading-[1.6] text-[#c7e4df]">
                         {stage.subtitle}
@@ -1068,10 +1068,10 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
             </ul>
             <div className="art">
               <div className="cut back">
-                <img src={`${import.meta.env.BASE_URL}images/reference/_AI-Powered Marketing_ The Future Is Now 🤖✨_.jpg`} alt="" />
+                <img src={`${import.meta.env.BASE_URL}images/reference/_AI-Powered Marketing_ The Future Is Now ðŸ¤–âœ¨_.jpg`} alt="" />
               </div>
               <div className="cut front">
-                <img src={`${import.meta.env.BASE_URL}images/reference/_AI-Powered Marketing_ The Future Is Now 🤖✨_.jpg`} alt="AI-powered marketing future concept visual" />
+                <img src={`${import.meta.env.BASE_URL}images/reference/_AI-Powered Marketing_ The Future Is Now ðŸ¤–âœ¨_.jpg`} alt="AI-powered marketing future concept visual" />
               </div>
             </div>
           </div>
@@ -1633,9 +1633,11 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
               </button>
               <p className="text-xs text-muted">We'll reply within one business day. No spam.</p>
             </div>
+              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
           </form>
         </div>
       </section>
     </div>
   );
 }
+

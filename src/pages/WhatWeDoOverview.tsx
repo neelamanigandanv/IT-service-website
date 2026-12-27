@@ -115,69 +115,63 @@ export function WhatWeDoOverview({ onNavigate, onBookCall }: OverviewPageProps) 
 
 function Hero({ onBookCall }: { onBookCall: () => void }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#060B0A] text-white lg:min-h-[640px] lg:flex lg:items-center">
-      <div className="relative h-[280px] w-full overflow-hidden bg-[#063634] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[56%]">
-        <img
-          src={`${import.meta.env.BASE_URL}images/web-design-development.jpg`}
-          alt="Web design and development workspace"
-          className="h-full w-full object-cover object-center grayscale"
-          style={{ transform: 'scale(0.92)', transformOrigin: 'center center' }}
-        />
-        <div aria-hidden="true" className="absolute inset-0 bg-[#0B8F83]/55 mix-blend-multiply" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[#0B9E8E]/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060B0A]/45 via-transparent to-transparent lg:hidden" />
-      </div>
+    <section className="relative isolate flex min-h-[90vh] w-full items-center overflow-hidden bg-[#02090B]">
+      <div aria-hidden="true" className="pointer-events-none absolute right-[2%] top-1/2 h-[72%] w-[52%] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(18,214,197,0.22),rgba(18,214,197,0.06)_38%,transparent_70%)] blur-2xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_45%_55%_at_74%_50%,rgba(11,189,176,0.10),transparent_68%)]" />
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden bg-[#0B9E8E] lg:block" style={{ clipPath: 'polygon(52.5% 0, 56% 0, 68% 100%, 64.5% 100%)' }} />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden bg-[#060B0A] lg:block" style={{ clipPath: 'polygon(0 0, 53.5% 0, 65.5% 100%, 0 100%)' }} />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 z-20 hidden h-28 w-24 bg-[#0B9E8E] lg:block" style={{ clipPath: 'polygon(0 0, 100% 100%, 0 100%)' }} />
-      <svg viewBox="0 0 280 150" aria-hidden="true" className="pointer-events-none absolute -right-[2px] -top-[2px] z-20 hidden h-[152px] w-[304px] lg:block" preserveAspectRatio="none">
-        <polygon points="44,-2 94,-2 254,152 204,152" fill="#0B9E8E" />
-        <polygon points="92,-2 282,-2 282,152 252,152" fill="#060B0A" />
-      </svg>
-
-      <div className="relative z-30 mx-auto w-full max-w-[1720px] px-6 py-14 lg:px-[5.7vw] lg:py-24">
-        <div className="max-w-[640px] pt-2 lg:pt-6">
-          <p className="mb-4 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
-            <span className="inline-block h-[2px] w-5 rounded-full bg-[#2DD4BF]" />
+      <div className="relative z-10 mx-auto grid w-full max-w-[1680px] grid-cols-1 items-center gap-10 px-6 pb-14 pt-[120px] min-[1024px]:grid-cols-[52%_48%] min-[1024px]:gap-10 min-[1024px]:px-[6%] min-[1024px]:pb-24 min-[1024px]:pt-[140px]">
+        <div className="max-w-[760px]">
+          <p className="flex items-center gap-4 font-sans text-[15px] font-bold uppercase tracking-[2px] text-[#12D6C5]">
+            <span aria-hidden="true" className="inline-block h-[2px] w-[28px] shrink-0 rounded-full bg-[#12D6C5]" />
             SERVICES OVERVIEW
           </p>
 
-          <h1 className="font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[44px] lg:text-[52px]">
-            Software, AI and growth, run by <span className="text-[#7FD5C8]">one team</span> accountable for the outcome.
+          <h1 className="mt-7 max-w-[760px] font-['Space_Grotesk'] text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-white min-[600px]:text-[48px] min-[1024px]:text-[64px]">
+            Software, AI and growth, run by <span className="text-[#12D6C5]">one team</span> accountable for the outcome.
           </h1>
 
-          <p className="mt-5 max-w-[520px] text-[15px] leading-[1.75] text-white/75">
-            Software engineering, AI automation, digital growth and strategy, planned, built and measured together, so a fix in one place doesn't create a bottleneck in another.
+          <p className="mt-7 max-w-[620px] text-[19px] leading-[1.65] text-[#C3CBCD]">
+            Software engineering, AI automation, digital growth and strategy, planned, built and measured together, so a fix in one place doesn&apos;t create a bottleneck in another.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <button onClick={onBookCall} className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#0B9E8E] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_8px_22px_rgba(11,158,142,0.3)] transition hover:bg-[#0D897B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD5C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060B0A]">
-              Book a strategy call
+          <div className="mt-9 flex flex-col gap-5 min-[600px]:flex-row min-[600px]:items-center min-[600px]:gap-5">
+            <button
+              onClick={onBookCall}
+              className="group inline-flex h-[60px] w-full items-center justify-center gap-3 rounded-[12px] bg-[#0BBDB0] px-8 text-[16px] font-semibold text-white transition duration-300 hover:bg-[#0AA89D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12D6C5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#02090B] min-[600px]:w-auto"
+            >
+              <span>Book a strategy call</span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none" />
             </button>
-            <button onClick={() => scrollToId('explore-services')} className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-white/85 bg-transparent px-5 py-3 text-[14px] font-medium text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD5C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060B0A]">
-              Explore the practices
-              <ArrowRightIcon className="h-4 w-4" />
+            <button
+              onClick={() => scrollToId('explore-services')}
+              className="group inline-flex h-[60px] w-full items-center justify-center gap-3 rounded-[12px] border border-white/30 bg-transparent px-8 text-[16px] font-semibold text-white transition duration-300 hover:border-white/60 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12D6C5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#02090B] min-[600px]:w-auto"
+            >
+              <span>Explore the practices</span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none" />
             </button>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+          <div className="mt-12 grid grid-cols-1 gap-6 min-[600px]:grid-cols-3 min-[600px]:gap-0">
             {[
               { title: 'Four Core Practices', sub: 'Engineering, AI, growth & strategy' },
               { title: 'One Accountable Team', sub: 'Shared roadmap and ownership' },
               { title: 'Built Around Outcomes', sub: 'Measured by business impact' },
-            ].map((item) => (
-              <div key={item.title} className="flex items-start gap-2.5 min-w-0">
-                <span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#2DD4BF]/40 text-[#2DD4BF]">
-                  <svg viewBox="0 0 16 16" fill="none" className="h-3 w-3" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            ].map((item, i) => (
+              <div key={item.title} className={`flex min-w-0 items-start gap-3 ${i > 0 ? 'min-[600px]:border-l min-[600px]:border-white/15 min-[600px]:pl-8' : ''} ${i < 2 ? 'min-[600px]:pr-8' : ''}`}>
+                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#12D6C5]/70 text-[#12D6C5]">
+                  <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[13px] font-semibold leading-[1.25] text-white">{item.title}</span>
-                  <span className="mt-0.5 block text-[11.5px] leading-[1.4] text-white/65">{item.sub}</span>
+                  <span className="block font-['Space_Grotesk'] text-[18px] font-semibold leading-[1.25] text-white">{item.title}</span>
+                  <span className="mt-1.5 block text-[14px] leading-[1.55] text-[#AEBABD]">{item.sub}</span>
                 </span>
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="flex w-full items-center justify-center min-[1024px]:justify-end">
+          <ServicesHeroArt />
         </div>
       </div>
     </section>
@@ -948,11 +942,13 @@ function NextStep({
               </p>
             )}
           </div>
+              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
         </form>
       </div>
     </section>
   );
 }
+
 
 
 

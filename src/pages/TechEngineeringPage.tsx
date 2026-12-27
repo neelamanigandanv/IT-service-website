@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
 
@@ -332,7 +332,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
     {
       title: 'AI-Led Engineering Products',
       whatYouGet:
-        'Software features or products with AI capabilities—such as smart assistants, search/recommendation flows, or data-driven tools—plus evaluation checks and safe fallback handling.',
+        'Software features or products with AI capabilitiesâ€”such as smart assistants, search/recommendation flows, or data-driven toolsâ€”plus evaluation checks and safe fallback handling.',
       outcome:
         'You ship differentiated AI-powered product experiences that stay reliable and useful in real-world user scenarios.',
       badge: 'AI PRODUCT SUITE',
@@ -486,7 +486,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
     {
       question: 'Can you integrate with our existing ERP, CRM, or payment stack?',
       answer:
-        'We connect third-party tools, payment gateways, ERP/CRM platforms, and legacy databases via clean APIs and webhooks—complete with retry logic, error logging, and sync monitoring so records stay reliable.',
+        'We connect third-party tools, payment gateways, ERP/CRM platforms, and legacy databases via clean APIs and webhooksâ€”complete with retry logic, error logging, and sync monitoring so records stay reliable.',
     },
     {
       question: 'How do you handle testing, security, and launch readiness?',
@@ -988,7 +988,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
                     </span>
                     <div className="min-w-0">
                       <p className="font-heading text-[20px] font-semibold leading-[1.3] text-white sm:text-[22px]">
-                        {toTitleCase(stage.title.replace(/^\d+\s*[�?"-]\s*/, ''))}
+                        {toTitleCase(stage.title.replace(/^\d+\s*[ï¿½?"-]\s*/, ''))}
                       </p>
                       <p className="mt-2 max-w-[560px] text-[13px] font-normal leading-6 text-[#D4E7E4] sm:text-[14px]">
                         {stage.description}
@@ -1394,7 +1394,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
                     <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('left', 300) }}>
                       <h3 className="font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">On-time delivery</h3>
                       <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        Milestone-driven sprints, regular staging demos, and predictable release schedules for every project—no delays, no black-box surprises.
+                        Milestone-driven sprints, regular staging demos, and predictable release schedules for every projectâ€”no delays, no black-box surprises.
                       </p>
                       <div className="mt-7" aria-hidden="true">
                         <div className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A5F5C]">
@@ -1420,7 +1420,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
                       <p className="font-['Manrope'] text-[52px] font-semibold leading-none tracking-[-0.04em] text-[#0F2E2B] sm:text-[60px]">100%</p>
                       <h3 className="mt-4 font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">Full code &amp; IP ownership</h3>
                       <p className="mt-4 max-w-[50ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        100% source-code repository access, clean architecture documentation, and practical handoff guides included at delivery—zero vendor lock-in.
+                        100% source-code repository access, clean architecture documentation, and practical handoff guides included at deliveryâ€”zero vendor lock-in.
                       </p>
                     </article>
 
@@ -1540,7 +1540,7 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          08. FAQ (MATCHING SOLUTIONS PAGE LAYOUT — NO BUTTON, NO TOP LINE)
+          08. FAQ (MATCHING SOLUTIONS PAGE LAYOUT â€” NO BUTTON, NO TOP LINE)
          ========================================================= */}
       <section id="faq" className="border-b border-[#E7E7E7] bg-white py-16 lg:py-20" aria-labelledby="tech-faq-heading">
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
@@ -1768,9 +1768,11 @@ export function TechEngineeringPage({ onNavigate, onBookCall }: PageProps) {
                 <Icon name="arrow" className="h-4 w-4 -rotate-45" />
               </button>
             )}
+              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
           </form>
         </div>
       </section>
     </div>
   );
 }
+

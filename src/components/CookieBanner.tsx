@@ -10,50 +10,19 @@ interface CookieBannerProps {
   onOpenPrivacy: () => void;
 }
 
-export function CookieBanner({
-  preferences,
-  isOpen,
-  onSave,
-  onClose,
-  onOpenPrivacy,
-}: CookieBannerProps) {
+export function CookieBanner({ preferences, isOpen, onSave, onClose, onOpenPrivacy }: CookieBannerProps) {
   const [showDetails, setShowDetails] = useState(false);
   const [analytics, setAnalytics] = useState(preferences.analytics);
-  const [functional, setFunctional] = useState(preferences.functional);
   const [marketing, setMarketing] = useState(preferences.marketing);
 
   if (!isOpen) return null;
 
-  const handleAcceptAll = () => {
+  const save = (next: { analytics: boolean; marketing: boolean }) => {
     onSave({
       necessary: true,
-      analytics: true,
-      functional: true,
-      marketing: true,
-      authorized: true,
-      timestamp: new Date().toISOString(),
-    });
-    onClose();
-  };
-
-  const handleAcceptEssentialOnly = () => {
-    onSave({
-      necessary: true,
-      analytics: false,
+      analytics: next.analytics,
       functional: false,
-      marketing: false,
-      authorized: true,
-      timestamp: new Date().toISOString(),
-    });
-    onClose();
-  };
-
-  const handleSaveCustom = () => {
-    onSave({
-      necessary: true,
-      analytics,
-      functional,
-      marketing,
+      marketing: next.marketing,
       authorized: true,
       timestamp: new Date().toISOString(),
     });
@@ -63,186 +32,84 @@ export function CookieBanner({
   return (
     <div
       role="dialog"
-      aria-modal="true"
+      aria-modal="false"
       aria-labelledby="cookie-banner-title"
-      className="fixed inset-x-0 bottom-0 z-50 p-4 md:p-6 animate-[panel-in_300ms_ease-out]"
+      className="fixed inset-x-0 bottom-4 z-50 px-4 sm:bottom-6 sm:left-6 sm:right-auto sm:px-0"
     >
-      <div className="mx-auto max-w-4xl rounded-2xl border border-[#3e6659] bg-[#102a27]/95 p-5 text-ivory shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl md:p-7">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-          <div className="flex items-start gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/25 text-sand ring-1 ring-accent/40">
+      <div className="w-full max-w-none rounded-[16px] border border-[#dbe7e4] bg-white p-5 text-[#142120] shadow-[0_18px_50px_rgba(15,35,33,0.16)] sm:w-[420px] sm:p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ecf7f5] text-[#0f766e]">
               <Icon name="cookie" className="h-5 w-5" />
             </span>
             <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h3 id="cookie-banner-title" className="font-heading text-lg font-semibold text-white">
-                  Cookie Authorization & Privacy Consent
-                </h3>
-                <span className="inline-flex items-center gap-1 rounded-full bg-accent/30 px-2.5 py-0.5 text-[11px] font-medium text-sand ring-1 ring-accent/50">
-                  <Icon name="shield" className="h-3 w-3" />
-                  GDPR & CCPA Compliant
-                </span>
-              </div>
-              <p className="mt-2 text-xs leading-5 text-[#c8d9ce] md:text-sm">
-                Nexora uses authorized cookies and telemetry to guarantee platform reliability, analyze site performance, and personalize enterprise consulting experiences. You can authorize all cookies or customize permissions below.
+              <h3 id="cookie-banner-title" className="font-heading text-[28px] font-medium leading-[1.1] tracking-[-0.02em] text-[#111d1c]">
+                We value your privacy
+              </h3>
+              <p className="mt-3 font-sans text-[14px] leading-[1.75] text-[#556766]">
+                We use cookies to make our site work, understand how it is used, and improve your experience. You can accept all cookies, reject non-essential cookies, or customise your choices.
               </p>
             </div>
           </div>
-
-          <button
-            onClick={onClose}
-            aria-label="Close cookie consent banner"
-            className="hidden text-[#9ab5a7] transition-colors hover:text-white md:block"
-          >
-            <Icon name="close" className="h-5 w-5" />
+          <button onClick={onClose} aria-label="Close cookie banner" className="shrink-0 rounded-md p-1 text-[#6a7c7a] transition hover:bg-[#f4f8f7] hover:text-[#142120]">
+            <Icon name="close" className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Detailed Preferences Accordion */}
         {showDetails && (
-          <div className="mt-5 space-y-3 rounded-xl border border-white/10 bg-white/5 p-4 text-xs">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="mt-5 space-y-3 rounded-[12px] border border-[#e3ecea] bg-[#f8fbfa] p-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#e3ecea] pb-3">
               <div>
-                <p className="font-semibold text-white flex items-center gap-1.5">
-                  Strictly Necessary Cookies
-                  <span className="rounded bg-accent/30 px-1.5 py-0.5 text-[10px] text-sand font-mono">
-                    REQUIRED
-                  </span>
-                </p>
-                <p className="mt-0.5 text-[#b2c8bc]">
-                  Essential for secure navigation, session integrity, CSRF prevention, and basic site capabilities. Cannot be turned off.
-                </p>
+                <p className="font-sans text-[13px] font-semibold text-[#142120]">Strictly necessary</p>
+                <p className="mt-1 text-[12px] leading-[1.7] text-[#607271]">Required for the website to function and remember your choice.</p>
               </div>
-              <span className="text-[11px] font-semibold text-sand">Always Active</span>
+              <span className="shrink-0 rounded-full bg-[#e7f5ee] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1f7a55]">Always on</span>
             </div>
-
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div className="pr-4">
-                <p className="font-semibold text-white">Analytics & Performance Cookies</p>
-                <p className="mt-0.5 text-[#b2c8bc]">
-                  Help us understand visitor engagement, diagnose latency bottlenecks, and refine our service workflows.
-                </p>
+            <label className="flex cursor-pointer items-start justify-between gap-4 border-b border-[#e3ecea] pb-3">
+              <div>
+                <p className="font-sans text-[13px] font-semibold text-[#142120]">Analytics</p>
+                <p className="mt-1 text-[12px] leading-[1.7] text-[#607271]">Helps us understand site usage and improve performance.</p>
               </div>
-              <label className="relative inline-flex cursor-pointer items-center">
-                <input
-                  type="checkbox"
-                  checked={analytics}
-                  onChange={(e) => setAnalytics(e.target.checked)}
-                  className="peer sr-only"
-                />
-                <div className="h-5 w-9 rounded-full bg-white/20 peer-checked:bg-accent peer-focus:ring-2 peer-focus:ring-sand after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full"></div>
-              </label>
-            </div>
-
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div className="pr-4">
-                <p className="font-semibold text-white">Functional & Personalization Cookies</p>
-                <p className="mt-0.5 text-[#b2c8bc]">
-                  Remember form inputs, audit tool selections, and personalized consultation parameters across sessions.
-                </p>
+              <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} className="mt-1 h-4 w-4 accent-[#0f766e]" />
+            </label>
+            <label className="flex cursor-pointer items-start justify-between gap-4">
+              <div>
+                <p className="font-sans text-[13px] font-semibold text-[#142120]">Marketing</p>
+                <p className="mt-1 text-[12px] leading-[1.7] text-[#607271]">Used to measure campaigns and show relevant content.</p>
               </div>
-              <label className="relative inline-flex cursor-pointer items-center">
-                <input
-                  type="checkbox"
-                  checked={functional}
-                  onChange={(e) => setFunctional(e.target.checked)}
-                  className="peer sr-only"
-                />
-                <div className="h-5 w-9 rounded-full bg-white/20 peer-checked:bg-accent peer-focus:ring-2 peer-focus:ring-sand after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full"></div>
-              </label>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <div className="pr-4">
-                <p className="font-semibold text-white">Targeting & Attribution Cookies</p>
-                <p className="mt-0.5 text-[#b2c8bc]">
-                  Allow attribution modeling to gauge relevant B2B marketing channels and eliminate duplicate outreach.
-                </p>
-              </div>
-              <label className="relative inline-flex cursor-pointer items-center">
-                <input
-                  type="checkbox"
-                  checked={marketing}
-                  onChange={(e) => setMarketing(e.target.checked)}
-                  className="peer sr-only"
-                />
-                <div className="h-5 w-9 rounded-full bg-white/20 peer-checked:bg-accent peer-focus:ring-2 peer-focus:ring-sand after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full"></div>
-              </label>
-            </div>
+              <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-1 h-4 w-4 accent-[#0f766e]" />
+            </label>
           </div>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-          <div className="flex items-center gap-4 text-xs text-[#cadccf]">
-            <button
-              type="button"
-              onClick={() => setShowDetails(!showDetails)}
-              className="flex items-center gap-1.5 font-medium underline underline-offset-4 hover:text-white"
-            >
-              <Icon name="settings" className="h-3.5 w-3.5" />
-              {showDetails ? 'Hide Details' : 'Customize Preferences'}
+        <div className="mt-5 flex flex-col gap-3">
+          <button type="button" onClick={() => save({ analytics: true, marketing: true })} className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-[#0f766e] px-4 py-2.5 font-sans text-[14px] font-semibold text-white transition hover:bg-[#0b625b]">
+            Accept all
+          </button>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <button type="button" onClick={() => save({ analytics: false, marketing: false })} className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-[#bfd6d2] bg-white px-4 py-2.5 font-sans text-[14px] font-semibold text-[#0f766e] transition hover:bg-[#f4fbfa]">
+              Reject non-essential
             </button>
-            <button
-              type="button"
-              onClick={onOpenPrivacy}
-              className="hover:underline hover:text-white"
-            >
-              Privacy Policy
+            <button type="button" onClick={() => { if (showDetails) { save({ analytics, marketing }); } else { setAnalytics(preferences.analytics); setMarketing(preferences.marketing); setShowDetails(true); } }} className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-[#bfd6d2] bg-white px-4 py-2.5 font-sans text-[14px] font-semibold text-[#0f766e] transition hover:bg-[#f4fbfa]">
+              {showDetails ? 'Save choices' : 'Customise'}
             </button>
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {showDetails ? (
-              <button
-                type="button"
-                onClick={handleSaveCustom}
-                className="inline-flex min-h-10 items-center justify-center rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#006969]"
-              >
-                Save Selected Preferences
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleAcceptEssentialOnly}
-                className="inline-flex min-h-10 items-center justify-center rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-[#c8ded3] transition hover:bg-white/10 hover:text-white"
-              >
-                Essential Only
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={handleAcceptAll}
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-accent px-5 py-2 text-xs font-semibold text-white shadow-lg transition hover:bg-[#006969] hover:shadow-accent/25"
-            >
-              <Icon name="check" className="h-3.5 w-3.5" />
-              Authorize & Accept All
-            </button>
-          </div>
+        <div className="mt-4 flex items-center gap-4 text-[12px] text-[#607271]">
+          <button type="button" onClick={onOpenPrivacy} className="underline decoration-[#9ab7b2] underline-offset-4 hover:text-[#0f766e]">Privacy Policy</button>
+          {showDetails && <button type="button" onClick={() => setShowDetails(false)} className="underline decoration-[#9ab7b2] underline-offset-4 hover:text-[#0f766e]">Hide details</button>}
         </div>
       </div>
     </div>
   );
 }
 
-export function CookieStatusBadge({
-  authorized,
-  onClick,
-}: {
-  authorized: boolean;
-  onClick: () => void;
-}) {
+export function CookieStatusBadge({ authorized, onClick }: { authorized: boolean; onClick: () => void; }) {
   return (
-    <button
-      onClick={onClick}
-      title="Review or adjust Cookie Authorization"
-      className="fixed bottom-4 left-4 z-30 hidden sm:flex items-center gap-2 rounded-full border border-line bg-ivory/95 px-3 py-1.5 text-xs text-ink shadow-md backdrop-blur-md transition-all hover:border-accent hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-    >
-      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent/15 text-accent">
-        <Icon name="cookie" className="h-3 w-3" />
-      </span>
-      <span className="font-medium">
-        Cookies: <span className={authorized ? 'text-accent font-semibold' : 'text-clay'}>{authorized ? 'Authorized' : 'Pending'}</span>
-      </span>
+    <button onClick={onClick} title="Review or adjust Cookie settings" className="fixed bottom-4 left-4 z-30 hidden items-center gap-2 rounded-full border border-[#d7e5e2] bg-white/95 px-3 py-1.5 text-xs text-[#243332] shadow-md backdrop-blur-md transition-all hover:border-[#0f766e] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f766e] sm:flex">
+      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#ecf7f5] text-[#0f766e]"><Icon name="cookie" className="h-3 w-3" /></span>
+      <span className="font-medium">Cookies: <span className={authorized ? 'font-semibold text-[#0f766e]' : 'text-[#8a6a3d]'}>{authorized ? 'Set' : 'Pending'}</span></span>
     </button>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../components/icons';
 import { PageId, CaseStudy } from '../types';
 import { caseStudies } from '../data/content';
@@ -191,6 +191,31 @@ function CaseStudyDetail({ study, onNavigate, onBookCall }: { study: CaseStudy; 
   );
 }
 
+function serviceIcon(service: string) {
+  if (service.includes('Tech')) return 'code' as const;
+  if (service.includes('AI')) return 'spark' as const;
+  if (service.includes('Digital')) return 'chart' as const;
+  return 'compass' as const;
+}
+
+function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setVisible(true); return; }
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } }, { threshold: 0.12 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={className} style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(28px)', transition: 'opacity 700ms ease, transform 700ms ease', transitionDelay: visible ? delay + 'ms' : '0ms' }}>
+      {children}
+    </div>
+  );
+}
+
 export function CaseStudiesPage({ slug, onNavigate, onBookCall }: PageProps) {
   const [selectedFilter, setSelectedFilter] = useState('All');
   const filters = ['All', 'Tech & Engineering', 'AI Automation & Intelligent Solutions', 'Digital Growth & Experience', 'Business Growth & Consulting'];
@@ -207,78 +232,75 @@ export function CaseStudiesPage({ slug, onNavigate, onBookCall }: PageProps) {
   }
 
   return (
-    <div className="bg-white text-[#102a28]">
-      <section aria-label="Case studies hero" className="relative overflow-hidden bg-[#0f3d39] px-6">
+    <div className="bg-[#f7f6f2] text-[#102a28]">
+      <section aria-label="Case studies hero" className="relative overflow-hidden bg-[#f7f6f2] px-6 pb-10 pt-16 sm:pb-14 sm:pt-20 lg:pt-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-y-0 right-0 hidden w-[45%] lg:block">
-            <Img src={heroImg} alt="Team reviewing growth strategy" eager className="h-full w-full object-cover opacity-25" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0f3d39] via-[#0f3d39]/70 to-transparent" />
-          </div>
-          <div className="absolute -top-20 left-1/3 h-72 w-72 rounded-full bg-[#1e7a70]/35 blur-3xl" />
-          <div className="absolute bottom-0 right-[10%] h-56 w-56 rounded-full bg-[#9fe3d6]/10 blur-3xl" />
+          <svg className="absolute -top-10 left-0 h-[420px] w-full text-[#0f7a73]/[0.10]" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none">
+            <path d="M-20 120C140 40 280 30 420 110C560 190 640 250 790 210C940 170 1020 60 1180 80C1300 95 1400 150 1480 130" stroke="currentColor" strokeWidth="1.2" />
+            <path d="M-20 190C160 110 300 120 430 180C560 240 660 300 820 250C980 200 1080 110 1220 130C1320 145 1410 190 1480 175" stroke="currentColor" strokeWidth="1.2" />
+            <path d="M-20 260C170 190 320 210 450 255C590 300 700 340 860 300C1020 260 1120 190 1240 205C1340 218 1415 250 1480 240" stroke="currentColor" strokeWidth="1.2" />
+            <path d="M-20 330C180 280 340 300 470 330C620 365 740 390 900 355C1060 320 1140 270 1260 280C1360 288 1420 315 1480 305" stroke="currentColor" strokeWidth="1.2" />
+          </svg>
+          <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#dcefeb]/70 blur-3xl" />
+          <div className="absolute right-[-6%] top-24 h-80 w-80 rounded-full bg-[#efe6cf]/70 blur-3xl" />
         </div>
-        <div className="relative mx-auto flex min-h-[360px] w-full max-w-[1240px] flex-col justify-center py-20 sm:min-h-[420px] sm:py-24">
-          <p className="inline-flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#9fe3d6]">
-            <span className="inline-block h-[2px] w-5 rounded-full bg-[#9fe3d6]" aria-hidden="true" />
-            Case Studies
-          </p>
-          <h1 className="mt-5 max-w-[820px] font-['Space_Grotesk'] text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[56px] lg:text-[64px]">
-            Proven outcomes across <span className="text-[#9fe3d6]">software, AI &amp; growth.</span>
+        <div className="relative mx-auto flex w-full max-w-[1240px] flex-col items-center text-center">
+          <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 rounded-full border border-[#d9e6e1] bg-white/80 px-4 py-2 text-[13px] font-medium text-[#4f615e] shadow-[0_6px_20px_rgba(16,42,40,0.04)] backdrop-blur-sm">
+            <button onClick={() => onNavigate('home')} className="rounded-sm transition hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Home</button>
+            <span aria-hidden="true" className="text-[#8fa3a0]">→</span>
+            <span className="text-[#102a28]" aria-current="page">Case Study</span>
+          </nav>
+          <h1 className="mt-8 max-w-[980px] font-heading text-[42px] font-bold leading-[1.06] tracking-[-0.035em] text-[#102a28] sm:text-[58px] lg:text-[72px]">
+            Proven outcomes across <span className="text-accent">software, AI &amp; growth.</span>
           </h1>
-          <p className="mt-6 max-w-[680px] text-[16px] leading-[1.85] text-[#cfe5e1] sm:text-[18px]">
+          <p className="mt-7 max-w-[760px] text-[17px] leading-[1.85] text-[#4f615e] sm:text-[19px]">
             Real projects, measurable impact. See how we help businesses modernize systems, automate work, and grow with confidence.
           </p>
         </div>
       </section>
 
-      <section className="border-b border-[#ece8df] bg-[#fbfaf7] py-5">
-        <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-2 px-6">
-          {filters.map((f) => (
-            <button key={f} onClick={() => setSelectedFilter(f)} className={`rounded-full px-4 py-2 text-[12px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f3d39] focus-visible:ring-offset-2 ${selectedFilter === f ? 'bg-[#0f3d39] text-white shadow-sm' : 'border border-[#e0d6bd] bg-white text-[#4f615e] hover:-translate-y-0.5 hover:bg-[#f6f3ea] hover:text-[#102a28] motion-reduce:hover:translate-y-0'}`}>
-              {f}
-            </button>
-          ))}
+      <section className="px-6">
+        <div className="mx-auto w-full max-w-[1360px]">
+          <div className="rounded-[22px] bg-[#173b38] px-4 py-4 shadow-[0_14px_34px_rgba(16,42,40,0.10)] sm:px-6 sm:py-5">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              {filters.map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setSelectedFilter(f)}
+                  className={`rounded-full px-4 py-2.5 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fe3d6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#173b38] motion-reduce:transition-none ${selectedFilter === f ? 'bg-[#e7f3f1] text-[#102a28] shadow-sm' : 'bg-white/[0.06] text-[#d7e7e4] ring-1 ring-white/10 hover:-translate-y-0.5 hover:bg-white/[0.12] hover:text-white motion-reduce:hover:translate-y-0'}`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1240px] px-6 py-14 lg:py-16">
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((study) => (
-            <article key={study.id} className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-[#e7dfcb] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(16,42,40,0.08)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <button onClick={() => onNavigate('case-studies', study.id)} className="block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0f3d39]" aria-label={`Open case study: ${study.title}`}>
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#e8efe9]">
-                  <Img src={coverFor(study.id)} alt={`${study.client} case study visual`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#102a28]/35 to-transparent" aria-hidden="true" />
-                  <span className="absolute left-4 top-4 inline-flex rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0f3d39] shadow-sm">{study.service}</span>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#5a6a67]">
-                    <span className="font-medium text-[#344a46]">{study.client}</span>
-                    <span aria-hidden="true" className="text-[#c9c9c2]">·</span>
-                    <span>{study.industry}</span>
-                  </div>
-                  <h2 className="mt-4 font-['Space_Grotesk'] text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#102a28] group-hover:text-[#0f3d39]">{study.title}</h2>
-                  <p className="mt-3 line-clamp-2 text-[15px] leading-[1.75] text-[#5a6a67]">{study.challenge}</p>
-
-                  <div className="mt-6 grid grid-cols-2 gap-4 rounded-[12px] border border-[#ece8df] bg-[#fbfaf7] p-4">
-                    {study.impactMetrics.slice(0, 4).map((m) => (
-                      <div key={m.label}>
-                        <p className="font-['Space_Grotesk'] text-[22px] font-semibold leading-none tracking-[-0.02em] text-[#0f7a73]">{m.stat}</p>
-                        <p className="mt-1.5 text-[12px] leading-[1.5] text-[#5a6a67]">{m.label}</p>
-                      </div>
-                    ))}
+      <section className="mx-auto w-full max-w-[1360px] px-6 pb-20 pt-12 lg:pb-24 lg:pt-16">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((study, index) => (
+            <Reveal key={study.id} delay={(index % 3) * 90} className="h-full">
+              <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#dbe7e3] bg-[#f2f8f7] shadow-[0_8px_24px_rgba(16,42,40,0.04)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(16,42,40,0.10)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <button onClick={() => onNavigate('case-studies', study.id)} className="flex h-full flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent" aria-label={`Open case study: ${study.title}`}>
+                  <div className="p-4 pb-0">
+                    <div className="overflow-hidden rounded-[16px] bg-[#e8efe9]">
+                      <Img src={coverFor(study.id)} alt={`${study.client} case study visual`} className="aspect-[4/3.15] h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.045] motion-reduce:transition-none" />
+                    </div>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#ece8df] pt-5">
-                    <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0f3d39]">
-                      Read case study
-                      <Icon name="arrow" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
-                    </span>
-                    <span className="text-[12px] text-[#7a8683]">Verified outcome</span>
+                  <div className="flex flex-1 flex-col px-6 pb-7 pt-6">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-accent ring-1 ring-[#d4e5e1]">
+                        <Icon name={serviceIcon(study.service)} className="h-[18px] w-[18px]" />
+                      </span>
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#5f726f]">{study.service}</p>
+                    </div>
+                    <h2 className="mt-5 font-heading text-[28px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#102a28]">{study.title}</h2>
                   </div>
-                </div>
-              </button>
-            </article>
+                </button>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -286,7 +308,7 @@ export function CaseStudiesPage({ slug, onNavigate, onBookCall }: PageProps) {
       <section className="bg-[#0f3d39] py-16 text-center text-white">
         <div className="mx-auto max-w-[720px] px-6">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#9fe3d6]">Ready to start?</p>
-          <h2 className="mt-4 font-['Space_Grotesk'] text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[40px]">Ready to build your own success story?</h2>
+          <h2 className="mt-4 font-heading text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[40px]">Ready to build your own success story?</h2>
           <p className="mx-auto mt-4 max-w-[560px] text-[16px] leading-[1.85] text-[#d3e7e3]">Let&apos;s evaluate your systems and map a clear plan with measurable outcomes.</p>
           <button onClick={onBookCall} className="mt-8 inline-flex items-center gap-2 rounded-[10px] bg-[#e3c88f] px-7 py-3.5 text-[14px] font-semibold text-[#1f2a1f] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ead59f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3c88f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f3d39] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             Start your project conversation

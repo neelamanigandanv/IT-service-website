@@ -2,6 +2,7 @@ export type PageId =
   | 'home'
   | 'what-we-do-overview'
   | 'business-growth-consulting'
+  | 'business-growth-case-study'
   | 'tech-engineering'
   | 'ai-automation'
   | 'digital-growth'
@@ -13,7 +14,8 @@ export type PageId =
   | 'partners'
   | 'contact'
   | 'terms'
-  | 'privacy';
+  | 'privacy'
+  | 'cookies';
 
 export interface CookiePreferences {
   necessary: boolean;

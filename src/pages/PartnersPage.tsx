@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
 import { partnerTiers } from '../data/content';
@@ -21,7 +21,7 @@ export function PartnersPage({ onNavigate }: PageProps) {
               TECHNOLOGY & ALLIANCE NETWORK
             </span>
             <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-ink md:text-5xl lg:text-6xl">
-              Collaborating with the World’s <span className="text-accent">Leading Platforms.</span>
+              Collaborating with the Worldâ€™s <span className="text-accent">Leading Platforms.</span>
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">
               Nexora partners with industry-defining cloud infrastructure providers, AI research institutes, and CRM leaders to engineer seamless, best-of-breed enterprise solutions.
@@ -175,6 +175,7 @@ export function PartnersPage({ onNavigate }: PageProps) {
                   >
                     Submit Alliance Application
                   </button>
+              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
                 </form>
               )}
             </div>
@@ -184,3 +185,4 @@ export function PartnersPage({ onNavigate }: PageProps) {
     </div>
   );
 }
+

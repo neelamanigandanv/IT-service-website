@@ -1,7 +1,6 @@
 ﻿import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/icons';
 import { PageId } from '../types';
-import { mountWaveBackground } from '../components/wave-background.js';
 
 interface PageProps {
   onNavigate: (page: PageId) => void;
@@ -9,29 +8,6 @@ interface PageProps {
 }
 
 export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
-  const heroRef = useRef<HTMLElement | null>(null);
-  const heroCanvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const canvas = heroCanvasRef.current;
-    if (!hero || !canvas) return;
-    return mountWaveBackground(hero, canvas);
-  }, []);
-
-  const stats = [
-    { value: '166+', label: 'Projects Delivered' },
-    { value: '93', label: 'Clients Globally' },
-    { value: '98%', label: 'Client Satisfaction', highlight: true },
-    { value: '24h', label: 'Avg. Response to Kickoff' },
-  ];
-
-  const heroPoints = [
-    { icon: 'code', title: 'Zero Technical Debt', desc: '99.99% uptime, sub-second speed' },
-    { icon: 'spark', title: 'AI-First Operations', desc: 'Custom agents & workflows' },
-    { icon: 'chart', title: 'Predictable Lead Acquisition', desc: 'Funnels, GA4 & CRM attribution' },
-  ] as const;
-
   const beyondItems = [
     {
       number: '01',
@@ -171,6 +147,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
     desc: string;
     page: PageId;
     image: string;
+    points: string[];
   }> = [
     {
       icon: 'compass',
@@ -179,6 +156,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       page: 'business-growth-consulting',
       image:
         'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
+      points: ['Strategy & roadmaps', 'Unit economics', 'Execution planning'],
     },
     {
       icon: 'code',
@@ -187,6 +165,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       page: 'tech-engineering',
       image:
         'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
+      points: ['Web apps & platforms', 'API integrations', 'Cloud infrastructure'],
     },
     {
       icon: 'spark',
@@ -195,6 +174,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       page: 'ai-automation',
       image:
         'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&w=1200&q=80',
+      points: ['Workflow automation', 'AI agents', 'Knowledge copilots'],
     },
     {
       icon: 'chart',
@@ -203,6 +183,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       page: 'digital-growth',
       image:
         'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+      points: ['SEO & performance', 'CRO & analytics', 'Conversion copy'],
     },
   ];
 
@@ -219,7 +200,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       label: 'Our Services',
       title: 'What We Do',
       description: 'Strategy, software, automation, and growth under one accountable team.',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Build Systems That Outlast Any Leader — Practical OD Moves.jpg')}`,
       action: 'what-we-do-overview',
       cta: 'Explore Services',
       icon: 'compass',
@@ -228,7 +209,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       label: 'Case Studies',
       title: 'Work',
       description: 'Real projects, real results, and client outcomes across every practice.',
-      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Case studies_ The complete breakdown.jpg')}`,
       action: 'case-studies',
       cta: 'View Case Studies',
       icon: 'star',
@@ -237,7 +218,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       label: 'Perspectives',
       title: 'Insights',
       description: 'Playbooks on AI engineering, modernization, growth strategy, and digital transformation.',
-      image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('The Importance of Sharing Ideas -___.jpg')}`,
       action: 'blog',
       cta: 'Read Insights',
       icon: 'file-text',
@@ -312,6 +293,145 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
     );
   }
 
+  function WhatWeDoCards({
+    items,
+    onNavigate,
+  }: {
+    items: Array<{ title: string; desc: string; page: PageId }>;
+    onNavigate: (page: PageId) => void;
+  }) {
+    const ref = useRef<HTMLDivElement | null>(null);
+    const [seen, setSeen] = useState(false);
+
+    useEffect(() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) {
+        setSeen(true);
+        return;
+      }
+      const el = ref.current;
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setSeen(true);
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.18 },
+      );
+      obs.observe(el);
+      return () => obs.disconnect();
+    }, []);
+
+    const imgBase = `${import.meta.env.BASE_URL}image/`;
+
+    return (
+      <div ref={ref} className="mt-16 grid grid-cols-1 gap-[36px] md:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        {items.map((svc, index) => {
+          const isFeatured = index === 0;
+          const isTeal = index === 1;
+          const isLight = index === 3;
+          const bgImage =
+            index === 0 ? `${imgBase}hero.png` : index === 2 ? `${imgBase}home-hero.png` : '';
+          const delay = `${index * 120}ms`;
+          return (
+            <button
+              key={svc.title}
+              type="button"
+              onClick={() => onNavigate(svc.page)}
+              className={`about-service-card group relative flex h-[430px] w-full min-w-0 flex-col overflow-hidden rounded-[14px] border border-[#d6dede] text-left transition-[transform,box-shadow,opacity] duration-500 ease-out hover:-translate-y-2 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-[#fbf9f4] ${isFeatured ? 'shadow-[0_26px_44px_rgba(10,38,36,0.22)] hover:shadow-[0_34px_56px_rgba(10,38,36,0.28)]' : 'shadow-[0_8px_20px_rgba(10,38,36,0.06)] hover:shadow-[0_24px_44px_rgba(10,38,36,0.18)]'}`}
+              style={{
+                opacity: seen ? 1 : 0,
+                transform: seen ? undefined : 'translateY(28px)',
+                transitionDelay: seen ? delay : '0ms',
+              }}
+            >
+              {/* background */}
+              {bgImage ? (
+                <>
+                  <div className="absolute inset-0 overflow-hidden">
+                    <img
+                      src={bgImage}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                      style={{ objectPosition: index === 0 ? '40% center' : '76% center' }}
+                    />
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{ background: 'linear-gradient(180deg, rgba(6,18,20,0.55) 0%, rgba(6,18,20,0.35) 40%, rgba(6,18,20,0.8) 100%)' }}
+                  />
+                </>
+              ) : isTeal ? (
+                <>
+                  <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #0d5e5a 0%, #0a2624 100%)' }} />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-10 -top-8 h-[180px] w-[180px] rounded-full opacity-25"
+                    style={{ background: 'repeating-linear-gradient(135deg, #27c4b5 0px, #27c4b5 10px, #073f3c 10px, #073f3c 20px)' }}
+                  />
+                  <svg aria-hidden="true" viewBox="0 0 600 320" className="absolute inset-x-0 bottom-0 h-[72%] w-full" preserveAspectRatio="none">
+                    <defs>
+                      <pattern id="about-card-stripes" patternUnits="userSpaceOnUse" width="20" height="20" patternTransform="rotate(135)">
+                        <rect width="10" height="20" fill="#27c4b5" />
+                        <rect x="10" width="10" height="20" fill="#073f3c" />
+                      </pattern>
+                    </defs>
+                    <path d="M0,320 L0,150 C80,130 150,210 260,170 C360,132 420,40 600,70 L600,320 Z" fill="url(#about-card-stripes)" />
+                    <path d="M0,320 L0,190 C110,175 170,245 290,210 C390,180 470,110 600,130 L600,320 Z" fill="rgba(10,38,36,0.18)" />
+                  </svg>
+                </>
+              ) : (
+                <>
+                  <div aria-hidden="true" className="absolute inset-0 bg-[#c9e6e0]" />
+                  <div className="absolute inset-x-0 bottom-0 h-[300px] overflow-hidden rounded-tl-[120px]">
+                    <img
+                      src={`${imgBase}team.jpg`}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-[center_20%] transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                    />
+                    <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(201,230,224,0.18)_0%,rgba(201,230,224,0.0)_35%)]" />
+                  </div>
+                </>
+              )}
+
+              {/* content */}
+              <div className="relative z-10 flex h-full flex-col p-[26px]">
+                <h3
+                  className="max-w-[320px] font-heading text-[30px] font-bold leading-[1.22] tracking-[-0.01em]"
+                  style={{ color: isLight ? '#0a2624' : '#ffffff' }}
+                >
+                  {svc.title}
+                </h3>
+
+                <div className="mt-auto">
+                  <p
+                    className="about-service-card__desc mb-5 max-w-[290px] text-[15px] leading-[1.65] transition-all duration-300 ease-out min-[900px]:translate-y-2 min-[900px]:opacity-0 min-[900px]:group-hover:translate-y-0 min-[900px]:group-hover:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
+                    style={{ color: isLight ? 'rgba(10,38,36,0.78)' : 'rgba(255,255,255,0.88)' }}
+                  >
+                    {svc.desc}
+                  </p>
+                  <span className="inline-flex items-center gap-3 rounded-[10px] bg-white px-6 py-[17px] text-[16px] font-semibold text-[#102524] shadow-[0_8px_20px_rgba(10,38,36,0.12)] transition-[box-shadow,transform] duration-300 group-hover:shadow-[0_12px_28px_rgba(10,38,36,0.18)]">
+                    <span>Explore service</span>
+                    <span aria-hidden="true" className="inline-flex w-[22px] justify-center text-[22px] leading-none transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">→</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
   function HowWeThinkPanels({ items }: { items: Principle[] }) {
     const [active, setActive] = useState(items[0]?.number ?? '01');
     const [reduceMotion, setReduceMotion] = useState(false);
@@ -340,7 +460,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
 
     return (
       <div
-        className="flex flex-col gap-3 min-[768px]:h-[460px] min-[768px]:flex-row lg:h-[560px]"
+        className="flex flex-col gap-[18px] min-[768px]:h-[560px] min-[768px]:flex-row"
         onMouseLeave={clearHover}
       >
         {items.map((p) => {
@@ -358,11 +478,11 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
               onMouseEnter={() => scheduleActivate(p.number)}
               onFocus={() => activate(p.number)}
               className={[
-                'group relative flex overflow-hidden rounded-[8px] border border-white/15 text-left shadow-[0_10px_30px_rgba(0,0,0,0.12)]',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
+                'group relative flex overflow-hidden rounded-[26px] border border-[#0e1c2b]/10 text-left',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8612a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f3ec]',
                 reduceMotion ? '' : 'transition-[flex-grow,min-height] duration-500 ease-in-out',
-                isActive ? 'min-[768px]:flex-[5.5]' : 'min-[768px]:flex-[1.1]',
-                isActive ? 'min-h-[420px]' : 'min-h-[84px] min-[768px]:min-h-0',
+                isActive ? 'min-[768px]:flex-[5.2]' : 'min-[768px]:flex-[1.15]',
+                isActive ? 'min-h-[420px]' : 'min-h-[120px] min-[768px]:min-h-0',
               ].join(' ')}
             >
               <img
@@ -372,48 +492,39 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                 className={[
                   'absolute inset-0 h-full w-full object-cover',
                   reduceMotion ? '' : 'transition-[transform,opacity] duration-700 ease-out',
-                  isActive ? 'scale-100 opacity-100' : 'scale-105 opacity-[0.72]',
+                  isActive ? 'scale-100 opacity-100' : 'scale-[1.03] opacity-[0.82]',
                 ].join(' ')}
               />
               <div
                 className={[
                   'absolute inset-0',
                   isActive
-                    ? 'bg-[linear-gradient(180deg,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.22)_35%,rgba(0,0,0,0.78)_100%)]'
-                    : 'bg-[linear-gradient(180deg,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.55)_100%)]',
+                    ? 'bg-[linear-gradient(180deg,rgba(14,28,43,0.10)_0%,rgba(14,28,43,0.28)_28%,rgba(14,28,43,0.84)_100%)]'
+                    : 'bg-[linear-gradient(180deg,rgba(14,28,43,0.22)_0%,rgba(14,28,43,0.58)_100%)]',
                 ].join(' ')}
               />
 
-              <div className={`relative z-10 flex h-full w-full flex-col p-6 md:p-7 ${isActive ? '' : 'min-[768px]:justify-between'}`}>
-                {/* Top-left icon / collapsed meta */}
-                <div className={`flex ${isActive ? 'items-start' : 'items-center gap-3 min-[768px]:flex-col min-[768px]:items-start min-[768px]:gap-3'}`}>
-                  {!isActive && (
-                    <span className="font-mono text-[13px] font-medium tracking-[0.08em] text-white/90">
-                      {p.number}
-                    </span>
-                  )}
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-black/20 text-white backdrop-blur-[2px]">
-                    <Icon name={p.icon} className="h-4 w-4" />
+              <div className={`relative z-10 flex h-full w-full flex-col p-7 md:p-8 ${isActive ? '' : 'min-[768px]:items-start min-[768px]:justify-start'}`}>
+                <div className={`flex w-full ${isActive ? 'items-start justify-between gap-4' : 'items-center justify-between gap-4 min-[768px]:flex-col min-[768px]:items-start min-[768px]:justify-start'}`}>
+                  <span
+                    className={`font-['Fraunces'] font-medium leading-none tracking-[-0.04em] ${isActive ? 'text-[56px] text-white/95 md:text-[72px]' : 'text-[52px] text-white/92 md:text-[64px]'}`}
+                  >
+                    {p.number}
                   </span>
-                  {!isActive && (
-                    <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-white/75 min-[768px]:hidden">
-                      {p.label}
-                    </span>
-                  )}
+
                 </div>
 
                 {!isActive && (
-                  <div className="hidden min-[768px]:mt-auto min-[768px]:block">
-                    <span
-                      className="block font-mono text-[12px] uppercase tracking-[0.14em] text-white/75"
-                      style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-                    >
+                  <div className="mt-auto block pt-4 min-[768px]:pt-0">
+                    <h3 className="max-w-[320px] font-heading text-[22px] font-semibold leading-[1.15] tracking-[-0.02em] text-white min-[768px]:max-w-[260px] min-[768px]:text-[24px]">
+                      {p.title}
+                    </h3>
+                    <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#7ed9cb] min-[768px]:mt-4">
                       {p.label}
-                    </span>
+                    </p>
                   </div>
                 )}
 
-                {/* Active content bottom-left */}
                 <div
                   id={contentId}
                   className={[
@@ -427,18 +538,17 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                       reduceMotion ? '' : 'transition-all duration-300 ease-out delay-75',
                     ].join(' ')}
                   >
-                    <p className="mb-3 font-mono text-[12px] uppercase tracking-[0.14em] text-white/75">{p.label}</p>
+                    <p className="mb-3 font-mono text-[12px] uppercase tracking-[0.16em] text-[#7ed9cb]">{p.label}</p>
                     <h3
-                      className="max-w-[560px] font-heading text-[30px] font-bold leading-[1.08] tracking-[-0.02em] text-white md:text-[36px] lg:text-[42px]"
-                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                      className="max-w-[560px] font-heading text-[34px] font-semibold leading-[1.06] tracking-[-0.03em] text-white md:text-[42px] lg:text-[52px]"
                     >
                       {p.title}
                     </h3>
-                    <p className="mt-4 max-w-[480px] text-[16px] leading-[1.75] text-white/88">
+                    <p className="mt-4 max-w-[500px] text-[16px] leading-[1.8] text-white/88">
                       {p.description}
                     </p>
-                    <p className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/75">
-                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-white/80" />
+                    <p className="mt-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#7ed9cb]">
+                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#7ed9cb]" />
                       {p.tagLine}
                     </p>
                   </div>
@@ -453,127 +563,70 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
     );
   }
 
+  const heroImage = `${import.meta.env.BASE_URL}image/about-hero.jpg`;
+
   return (
     <div className="bg-ivory text-ink">
       {/* =========================================================
-          01 - HERO (Headline Left + 2x2 Stat Cards & Dark Banner Right)
+          01 - HERO
           ========================================================= */}
-      <section ref={heroRef} className="relative isolate flex min-h-[100dvh] overflow-hidden border-b border-white/10 bg-[#071a17]">
-        <canvas
-          ref={heroCanvasRef}
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-          aria-hidden="true"
-        />
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(5,22,19,0.82)_0%,rgba(5,22,19,0.62)_36%,rgba(5,22,19,0.30)_68%,rgba(5,22,19,0.18)_100%)]" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-40 bg-[linear-gradient(180deg,rgba(5,22,19,0.72)_0%,rgba(5,22,19,0)_100%)]" aria-hidden="true" />
+      <section className="about-hero relative isolate overflow-hidden bg-[#5e7f9a] text-white">
+        <div className="about-hero__photo" aria-hidden="true">
+          <img
+            src={heroImage}
+            alt=""
+            className="about-hero__photo-img"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
+        <div className="about-hero__overlay" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-none items-center px-[66px] pb-[66px] pt-[150px] lg:px-[82px] lg:pb-[82px] lg:pt-[166px]">
-          <div className="grid w-full grid-cols-1 items-center gap-y-12 lg:grid-cols-12 lg:gap-x-16">
-            <div className="relative z-3 lg:col-span-8">
-              <p className="mb-2 flex items-center gap-2.5 px-2 text-sm font-semibold tracking-[0.13em] text-white/85">
-                <span aria-hidden="true">---</span>
-                WHO WE ARE
-                <span aria-hidden="true">---</span>
-              </p>
+        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 min-[900px]:px-[104px]">
+          <div className="about-hero__content max-w-[800px] pb-16 pt-[132px] min-[900px]:pb-[120px] min-[900px]:pt-[150px]">
+            <p className="about-hero__reveal flex items-center gap-4 text-[14px] font-bold uppercase tracking-[0.3em] text-white" style={{ animationDelay: '120ms' }}>
+              <span aria-hidden="true" className="h-px w-10 bg-white/85" />
+              WHO WE ARE
+              <span aria-hidden="true" className="h-px w-10 bg-white/85" />
+            </p>
 
-              <h1 className="mb-3 mt-1 max-w-[900px] px-2 py-1 font-heading text-[clamp(1rem,4.2vw,3.75rem)] [font-weight:900] leading-[1.2] tracking-[-1.6px] text-white">
-                <span className="block whitespace-nowrap">A technology partner</span>
-                <span className="block whitespace-nowrap">that understands the business</span>
-                <span className="block whitespace-nowrap text-[#8ee1d3]">behind the brief.</span>
-              </h1>
+            <h1 className="about-hero__reveal mt-7 max-w-[800px] font-heading text-[40px] font-bold leading-[1.14] tracking-[-0.035em] text-white min-[900px]:text-[66px]" style={{ animationDelay: '220ms' }}>
+              <span className="block">A technology partner</span>
+              <span className="block">that understands the business</span>
+              <span className="block text-[#ffc9b5]">behind the brief.</span>
+            </h1>
 
-              <p className="mt-5 max-w-[600px] px-2 text-[17px] leading-7 text-white/80">
-                <span className="block">Nexora brings senior strategists, software engineers,</span>
-                <span className="block">AI specialists, and growth experts together as one accountable team</span>
-                <span className="block">--- no siloed agencies, no junior hand-offs.</span>
-              </p>
+            <p className="about-hero__reveal mt-8 max-w-[660px] text-[19px] leading-[1.75] text-white/95" style={{ animationDelay: '340ms' }}>
+              Nexora brings senior strategists, software engineers, AI specialists, and growth experts together as one accountable team &mdash; no siloed agencies, no junior hand-offs.
+            </p>
 
-              <div className="mt-7 flex flex-wrap gap-3 px-2">
-                <button
-                  onClick={onBookCall}
-                  className="inline-flex min-h-12 items-center justify-center gap-4 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#006969] hover:shadow-[0_6px_16px_#173b3812]"
-                >
-                  Start a Conversation
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="h-4 w-4 -rotate-45"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 11h11V6l5 6-5 6v-5H4z" />
-                  </svg>
-                </button>
-                <button
-                  onClick={() => onNavigate('case-studies')}
-                  className="inline-flex min-h-12 items-center justify-center gap-4 rounded-lg border border-[#bfcbbd] bg-ivory px-6 py-3.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:border-accent hover:bg-sage hover:shadow-[0_6px_16px_#173b3812]"
-                >
-                  Explore Our Work
-                  <Icon name="arrow" className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="mt-9 grid max-w-[760px] grid-cols-1 gap-2.5 px-2 sm:grid-cols-3">
-                {heroPoints.map(({ icon, title, desc }) => (
-                  <div
-                    key={title}
-                    className={`flex items-start gap-2 ${
-                      title === 'Predictable Lead Acquisition' ? '-translate-x-2' : ''
-                    }`}
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#D5EBE6] text-[#0B8577]">
-                      <Icon name={icon} className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="whitespace-nowrap text-sm font-semibold leading-snug text-[#12403A]">{title}</p>
-                      <p className="mt-0.5 whitespace-nowrap text-[11px] leading-snug text-[#5F6B68]">{desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative z-3 lg:col-span-4 lg:-translate-x-3">
-              <div className="flex h-full min-h-[460px] flex-col justify-center rounded-3xl border border-line bg-ivory/85 p-6 shadow-[0_18px_50px_#173b3812] backdrop-blur lg:-mx-4 lg:min-h-[500px] lg:p-7">
-                <p className="mb-2 px-1 font-heading text-xl font-bold text-[#006f6f]">
-                  Built for measurable impact
-                </p>
-                <p className="mb-5 px-1 text-sm leading-relaxed text-muted sm:whitespace-nowrap">
-                  One accountable team for systems, automation, and growth.
-                </p>
-                <div className="grid grid-cols-2 gap-4">
-                  {stats.map((s) => (
-                    <div
-                      key={s.label}
-                      className={`rounded-xl border p-4 transition-transform hover:-translate-y-0.5 ${
-                        s.highlight
-                          ? 'border-accent bg-accent text-white shadow-lg shadow-accent/20'
-                          : 'border-line bg-white/80 text-ink'
-                      }`}
-                    >
-                      <div className={`font-heading text-3xl font-bold ${s.highlight ? 'text-white' : 'text-ink'}`}>
-                        {s.value}
-                      </div>
-                      <div className={`mt-1.5 text-xs font-medium ${s.highlight ? 'text-white/85' : 'text-muted'}`}>
-                        {s.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="relative mt-4 overflow-hidden rounded-2xl bg-[#102421] p-5 text-white">
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/25 blur-2xl" />
-                  <div className="relative">
-                    <p className="font-heading text-base font-bold leading-snug text-white">
-                      "We measure success by the systems still running and scaling years after launch."
-                    </p>
-                    <p className="mt-3 text-xs font-medium text-emerald-300">
-                      Strategy -- Engineering -- AI Automation -- Digital Growth
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <div className="about-hero__reveal mt-10 flex flex-wrap gap-4" style={{ animationDelay: '460ms' }}>
+              <button
+                onClick={onBookCall}
+                className="inline-flex min-h-[60px] items-center justify-center gap-3 rounded-[10px] bg-[#fdfcf7] px-[34px] py-5 text-[16px] font-semibold text-[#21323d] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(21,18,15,0.16)] motion-reduce:transform-none motion-reduce:transition-none"
+              >
+                Start a Conversation
+                <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+              </button>
+              <button
+                onClick={() => onNavigate('case-studies')}
+                className="inline-flex min-h-[60px] items-center justify-center gap-3 rounded-[10px] border border-white/85 bg-transparent px-[34px] py-5 text-[16px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 motion-reduce:transform-none motion-reduce:transition-none"
+              >
+                Explore Our Work
+                <Icon name="arrow" className="h-4 w-4" />
+              </button>
             </div>
           </div>
+        </div>
+
+        <div className="about-hero__photo-mobile" aria-hidden="true">
+          <img
+            src={heroImage}
+            alt=""
+            className="about-hero__photo-mobile-img"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </section>
 
@@ -657,90 +710,83 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================
           03 - WHAT WE DO (4 Integrated Practices)
           ========================================================= */}
-      <section className="border-b border-line bg-ivory py-16 lg:py-24">
+      <section className="border-b border-[#ddd6c8] bg-[#fbf9f4] py-20 text-[#1b1a17] lg:py-28">
         <div className="mx-auto max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-            {/* Left: What We Do Intro */}
-            <div className="lg:col-span-5">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-                <span className="h-1.5 w-5 rounded-full bg-accent" />
-                WHAT WE DO
-              </p>
-              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px] leading-tight">
-                Four connected practices under one <span className="text-accent">accountable team.</span>
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted">
-                We cover the full spectrum from business strategy and software engineering to AI automation and digital growth - so you work with one partner instead of four disconnected vendors.
-              </p>
-
-              <button
-                onClick={() => onNavigate('what-we-do-overview')}
-                className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#006969]"
-              >
-                Explore What We Do
-                <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-              </button>
-            </div>
-
-            {/* Right: 4 Practice Rows */}
-            <div className="lg:col-span-7 space-y-4">
-              {serviceAreas.map((svc) => (
+          <div>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+              <div className="lg:col-span-6">
+                <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-accent">What We Do</p>
+                <h2 className="mt-5 max-w-[860px] font-heading text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-[#1b1a17] sm:text-[44px] lg:text-[52px]">
+                  <span className="block">Four connected practices</span>
+                  <span className="block">under one</span>
+                  <span className="block">accountable team.</span>
+                </h2>
+              </div>
+              <div className="lg:col-span-5 lg:col-start-8">
+                <p className="max-w-[520px] font-sans text-[16px] leading-[1.85] text-[#4f4a42] sm:text-[17px]">
+                  We cover the full spectrum from business strategy and software engineering to AI automation and digital growth - so you work with one partner instead of four disconnected vendors.
+                </p>
                 <button
-                  key={svc.title}
-                  onClick={() => onNavigate(svc.page)}
-                  className="group relative isolate min-h-[132px] w-full overflow-hidden rounded-2xl bg-[#f4efe3] p-6 text-left transition-all duration-300 hover:shadow-[0_14px_30px_#173b3818]"
+                  onClick={() => onNavigate('what-we-do-overview')}
+                  className="group mt-8 inline-flex items-center gap-3 border-b border-accent pb-1 font-sans text-[15px] font-medium text-accent transition-colors duration-300 hover:text-[#006a6a] hover:border-[#006a6a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-[#fbf9f4]"
                 >
-                  <img
-                    src={svc.image}
-                    alt=""
-                    className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                    aria-hidden="true"
-                  />
-                  <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,36,33,0.86)_0%,rgba(16,36,33,0.68)_55%,rgba(16,36,33,0.5)_100%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <div className="relative flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-white shadow-sm transition-colors duration-300 group-hover:bg-white/20 group-hover:text-white">
-                        <Icon name={svc.icon} className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <h3 className="font-heading text-base font-bold text-ink transition-colors duration-300 group-hover:text-white">
-                          {svc.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-muted transition-colors duration-300 group-hover:text-white/80">{svc.desc}</p>
-                      </div>
-                    </div>
-                    <Icon
-                      name="arrow"
-                      className="mt-1 h-4 w-4 shrink-0 text-muted/60 transition-colors duration-300 group-hover:text-white"
-                    />
-                  </div>
+                  <span>Explore What We Do</span>
+                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">→</span>
                 </button>
-              ))}
+              </div>
             </div>
           </div>
+
+          <WhatWeDoCards items={serviceAreas} onNavigate={onNavigate} />
         </div>
       </section>
 
       {/* =========================================================
-          04 - WHAT WE STAND FOR (CORE PRINCIPLES)
+          04 - HOW WE THINK
           ========================================================= */}
-      <section className="border-b border-line bg-canvas py-16 lg:py-24">
-        <div className="mx-auto max-w-[1480px] px-6 lg:px-10">
-          {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-              <span className="h-1.5 w-5 rounded-full bg-accent" />
-              HOW WE THINK
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink md:text-4xl lg:text-[42px]">
-              Principles Behind <span className="text-accent">Every Build</span> and Campaign
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              Practical standards that keep systems maintainable and client partnerships transparent.
-            </p>
+      <section className="border-b border-[#e6ddd1] bg-[#F7F3ED]">
+        <div className="mx-auto w-full max-w-[1720px]">
+          <div className="grid grid-cols-1 lg:grid-cols-[47%_53%]">
+            <div className="flex flex-col justify-center px-6 py-14 md:px-10 lg:py-16 lg:pl-[96px] lg:pr-10">
+              <p className="flex items-center gap-3 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-[#006D6D]">
+                <span aria-hidden="true" className="h-px w-10 bg-[#006D6D]" />
+                HOW WE THINK
+              </p>
+              <h2 className="mt-6 max-w-[620px] font-heading text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0F1B2B] md:text-[44px] lg:text-[52px]">
+                Principles behind <span className="text-[#006D6D]">every build</span> and campaign
+              </h2>
+              <p className="mt-8 max-w-[620px] font-sans text-[19px] leading-[1.75] text-[#475262]">
+                Good work starts with clear thinking. We untangle the problem first, agree on what success looks like, then build and market with practical standards that keep systems maintainable and partnerships transparent.
+              </p>
+            </div>
+
+            <div className="px-6 pb-10 md:px-10 lg:box-border lg:h-[640px] lg:pb-0 lg:pl-6 lg:pr-[96px] lg:pt-12">
+              <img
+                src={`${import.meta.env.BASE_URL}images/${encodeURIComponent('how-thing- image.jpg')}`}
+                alt="A man thinking at a desk, with a tangled line turning into a rising arrow beside a checklist"
+                loading="lazy"
+                decoding="async"
+                className="h-[340px] w-full rounded-[20px] object-cover object-[50%_20%] md:h-[460px] lg:h-full"
+              />
+            </div>
           </div>
 
-          <HowWeThinkPanels items={principles} />
+          <div className="grid grid-cols-1 gap-10 px-6 pb-16 pt-10 md:grid-cols-2 md:px-10 lg:grid-cols-4 lg:gap-12 lg:px-[96px] lg:pb-16 lg:pt-14">
+            {principles.map((p) => (
+              <article key={p.number} className="border-t-2 border-[#006D6D] pt-6">
+                <p className="font-heading text-[32px] font-semibold leading-none text-[#006D6D]">{p.number}</p>
+                <h3 className="mt-6 font-heading text-[22px] font-bold leading-[1.3] tracking-[-0.01em] text-[#0F1B2B]">
+                  {p.title}
+                </h3>
+                <p className="mt-4 font-sans text-[16px] leading-[1.75] text-[#475262]">
+                  {p.description}
+                </p>
+                <p className="mt-6 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#006D6D]">
+                  {p.tagLine}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -905,38 +951,34 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {discoverCards.map((card) => (
-              <div
+              <button
                 key={card.title}
-                className="group relative min-h-[380px] cursor-pointer overflow-hidden rounded-[8px] bg-ink shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl md:min-h-[400px]"
+                type="button"
+                className="group flex h-full cursor-pointer flex-col text-left"
                 onClick={() => onNavigate(card.action)}
               >
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#101f1b]/95 via-[#101f1b]/35 to-[#101f1b]/5"
-                />
-                <div className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-sm">
-                  <Icon name={card.icon} className="h-4 w-4" />
+                <div className="overflow-hidden rounded-[8px] border border-line bg-[#e8efe9] shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="h-[220px] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none sm:h-[240px]"
+                    loading="lazy"
+                  />
                 </div>
 
-                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                  <h3 className="font-heading text-2xl font-bold text-white">
+                <div className="pt-5">
+                  <h3 className="font-heading text-2xl font-bold text-ink">
                     {card.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/85">
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
                     {card.description}
                   </p>
-                  <div className="mt-5 flex items-center justify-between text-sm font-semibold text-white">
-                    <span>{card.cta}</span>
-                    <Icon name="arrow" className="h-4 w-4 -rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </div>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent">
+                    {card.cta}
+                    <Icon name="arrow" className="h-4 w-4 -rotate-45 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
+                  </span>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -1002,12 +1044,14 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                 Start a Conversation
               </button>
             </div>
+              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
           </form>
         </div>
       </section>
     </div>
   );
 }
+
 
 
 

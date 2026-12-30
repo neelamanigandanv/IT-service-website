@@ -79,6 +79,8 @@ export interface BlogPost {
   sections: PostSection[];
   takeaways: string[];
   cta: { text: string; button: string };
+  sidebarNote?: string;
+  talkLinkLabel?: string;
 }
 
 export interface CaseStudy {
@@ -94,6 +96,20 @@ export interface CaseStudy {
   outcome: string;
   techStack: string[];
   quote: { text: string; author: string; role: string };
+  detailHeroImage?: string;
+  detailHeroImageAlt?: string;
+  detailIntro?: string;
+  overviewParagraphs?: string[];
+  overviewSideParagraphs?: string[];
+  overviewImage?: string;
+  overviewImageAlt?: string;
+  challengeIntro?: string;
+  challengePoints?: { title: string; text: string }[];
+  solutionIntro?: string;
+  solutionSteps?: { title: string; text: string }[];
+  solutionExtra?: string[];
+  solutionImage?: string;
+  solutionImageAlt?: string;
 }
 
 export interface CareerRole {

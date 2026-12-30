@@ -79,37 +79,6 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
     return () => observer.disconnect();
   }, [howSeen]);
 
-  // Section 07 Why Choose Us Reveal & Gauge State
-  const whyRef = useRef<HTMLDivElement | null>(null);
-  const [whySeen, setWhySeen] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-  const [whyGaugeStep, setWhyGaugeStep] = useState(0);
-  const [whyGaugePaused, setWhyGaugePaused] = useState(false);
-
-  useEffect(() => {
-    const el = whyRef.current;
-    if (!el || whySeen) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setWhySeen(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [whySeen]);
-
-  useEffect(() => {
-    if (!whySeen || whyGaugePaused || reduceMotion) return;
-    const timer = window.setInterval(() => {
-      setWhyGaugeStep((prev) => (prev + 1) % 6);
-    }, 2600);
-    return () => window.clearInterval(timer);
-  }, [whySeen, whyGaugePaused, reduceMotion]);
 
   // Section 08: FAQ Accordion State (5 items)
   const [openFaq, setOpenFaq] = useState<Record<number, boolean>>({
@@ -185,7 +154,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       title: 'Go-To-Market (GTM) & Pricing Strategy',
       description:
         'Structuring service or product packaging, pricing tiers, positioning, and rollout steps for new launches or new markets.',
-      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Homepage2.jpg')}`,
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Homepage2.png')}`,
     },
     {
       id: 'build-vs-buy',
@@ -193,7 +162,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       title: 'Product & MVP Scoping Advisory',
       description:
         'Helping decide what to custom-build, what to configure, and how to scope an MVP or upgrade so budget and timelines stay protected.',
-      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Idea to MVP in 2 weeks _ AstroMVP.jpg')}`,
+      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Idea to MVP in 2 weeks _ AstroMVP.png')}`,
     },
     {
       id: 'tech-stack-audit',
@@ -245,49 +214,17 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
   const caseStudies = businessGrowthCaseStudies;
 
   // Section 06: Client Testimonials
-  const testimonials = [
-    {
-      category: 'GROWTH STRATEGY & GTM',
-      heading: 'Clear priorities replaced months of reactive pivots.',
-      quote:
-        'Before our diagnostic, every department had a different top priority. Within two weeks we had a 90-day roadmap, clear owners, and pricing tiers our sales team could actually close.',
-      outcome: '90-Day GTM Rollout Completed On Schedule',
-      name: 'Claire Bennett',
-      role: 'Chief Operating Officer, Meridian Logistics',
-      image: `${import.meta.env.BASE_URL}images/capability-strategy.jpg`,
-      imageAlt: 'Executive team reviewing strategic growth roadmap',
-    },
-    {
-      category: 'REVENUE OPERATIONS',
-      heading: 'Sales and marketing finally operating from one playbook.',
-      quote:
-        'They helped us fix the handoff between lead generation and account executives, clean up our unit economics, and build weekly KPI reviews that actually drive decisions.',
-      outcome: 'Unified Pipeline & Margin Visibility',
-      name: 'Daniel Brooks',
-      role: 'Managing Director, Northstar Advisory',
-      image: `${import.meta.env.BASE_URL}images/client-daniel-brooks.png`,
-      imageAlt: 'Daniel Brooks, Managing Director',
-    },
-    {
-      category: 'OPERATIONAL SCALING',
-      heading: 'Scaled into new markets without bloating overhead.',
-      quote:
-        'Instead of handing us a generic slide deck, they worked alongside our leadership team to cut tool waste, tighten delivery workflows, and launch our new regional offer cleanly.',
-      outcome: '2 New Regions Launched With Protected Margins',
-      name: 'Marcus Vance',
-      role: 'VP of Strategy, Synthetix Cloud',
-      image: `${import.meta.env.BASE_URL}images/annie-spratt-QckxruozjRg-unsplash.jpg`,
-      imageAlt: 'Leadership collaboration meeting',
-    },
-  ];
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
-  const activeTestimonialItem = testimonials[activeTestimonial];
-  const testimonialSideCards = [
-    { id: 'left-outer', side: 'left' as const, size: 'small' as const, offset: 1 },
-    { id: 'left-inner', side: 'left' as const, size: 'large' as const, offset: 2 },
-    { id: 'right-inner', side: 'right' as const, size: 'large' as const, offset: 1 },
-    { id: 'right-outer', side: 'right' as const, size: 'small' as const, offset: 2 },
-  ];
+  const featuredStory = {
+    heading:
+      'Working with them gave every department one clear priority and a 90-day roadmap.',
+    quote:
+      'Before our diagnostic, every department had a different top priority. Within two weeks we had clear owners and pricing tiers our sales team could actually close.',
+    outcome: '90-Day Clear Roadmap',
+    name: 'Daniel Brooks',
+    role: 'VP of Operations, Northstar Logistics',
+    image: `${import.meta.env.BASE_URL}images/bg-testimonial-person.png`,
+    imageAlt: 'Daniel Brooks, VP of Operations at Northstar Logistics',
+  };
 
   // Section 08: 5 Questions and Answers
   const faqs = [
@@ -470,9 +407,9 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
 .bg-bento .card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -110px 140px -70px rgba(0,0,0,.52),0 26px 55px -30px rgba(10,24,22,.55)}
 .bg-bento .media-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .bg-bento .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,18,.68) 0%,rgba(6,20,18,.28) 40%,rgba(6,20,18,.82) 100%);z-index:1}
-.bg-bento .card-content{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;padding:28px;flex:1;min-height:0;justify-content:flex-start}
+.bg-bento .card-content{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;padding:28px;flex:1;min-height:0;justify-content:flex-end}
 .bg-bento .card h3{margin:0;font:600 clamp(20px,1.5vw,24px)/1.25 var(--font-body);letter-spacing:-.015em;color:#F4FAF8}
-.bg-bento .card p{margin:0;margin-top:auto;font-size:15px;line-height:24px;font-weight:400;color:rgba(244,250,248,.88);max-width:28em}
+.bg-bento .card p{margin:0;font-size:15px;line-height:24px;font-weight:400;color:rgba(244,250,248,.88);max-width:28em}
 `}</style>
         <div className="wrap">
           <header className="head max-w-[680px]">
@@ -507,78 +444,62 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       </section>
 
       {/* =========================================================
-          04. HOW WE WORK (matching Tech & Engineering layout)
+          04. HOW WE WORK
          ========================================================= */}
-      <section
-        className="how-we-work-ai relative overflow-hidden bg-[#06403f] py-16 lg:py-20 text-[#eef2ff]"
-        style={{
-          backgroundImage: 'radial-gradient(circle at 85% 70%, rgba(18, 148, 138, 0.4), transparent 55%)',
-        }}
-      >
+      <section className="how-we-work-ai relative isolate overflow-hidden bg-[#01272C] py-16 text-white lg:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-end">
+          <img
+            src={`${import.meta.env.BASE_URL}images/${encodeURIComponent('Circular Tech Process Flow with Central Code Gear.png')}`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="h-[84%] w-auto max-w-none translate-y-2 object-contain object-right lg:h-[88%]"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#01272C_0%,#01272C_36%,rgba(1,39,44,0)_64%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#01272C_0%,transparent_12%,transparent_88%,#01272C_100%)]" />
+        </div>
+
         <style>{`
-.how-we-work-ai .body{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:stretch}
-.how-we-work-ai .how-list{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:0;margin:0;height:100%}
-.how-we-work-ai .how-item{display:flex;gap:16px;font-size:clamp(18px,1.6vw,23px);font-weight:600;line-height:1.4;color:#ffffff;opacity:0;transform:translateY(16px)}
-.how-we-work-ai .art{position:relative;width:100%;height:100%;min-height:460px;justify-self:start;margin-left:-12px}
-.how-we-work-ai .cut{position:absolute;overflow:hidden;border:1px solid #12e6c844}
-.how-we-work-ai .cut img{position:absolute;object-fit:cover;object-position:50% 45%;max-width:none}
-.how-we-work-ai .back{left:18%;top:0;width:82%;height:74%}.how-we-work-ai .back img{left:-21.95%;top:0;width:121.95%;height:135.14%;filter:brightness(.55)}
-.how-we-work-ai .front{left:0;top:18%;width:84%;height:82%;box-shadow:0 0 0 8px #06403f}.how-we-work-ai .front img{left:0;top:-21.95%;width:119.05%;height:121.95%}
+.how-we-work-ai .timeline{list-style:none;margin:0;padding:0 0 0 34px;position:relative;display:flex;flex-direction:column;gap:34px}
+.how-we-work-ai .timeline::before{content:'';position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:#F4E1C1;border-radius:2px}
+.how-we-work-ai .timeline-item{position:relative;opacity:0;transform:translateY(16px)}
+.how-we-work-ai .timeline-item.is-visible{animation:howUp .6s var(--d) both}
+.how-we-work-ai .dot{position:absolute;left:-34px;top:8px;width:12px;height:12px;border-radius:999px;background:#F4E1C1;transform:translateX(0)}
 @keyframes howUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.how-we-work-ai .how-item.is-visible{animation:howUp .6s var(--d) both}
-@media(max-width:860px){.how-we-work-ai .body{grid-template-columns:1fr;gap:28px}.how-we-work-ai .art{width:100%;height:auto;aspect-ratio:1.3;min-height:0;margin-left:0}}
-@media(prefers-reduced-motion:reduce){.how-we-work-ai .how-item{opacity:1;transform:none;animation:none !important}}
+@media(max-width:1024px){.how-we-work-ai .timeline{gap:28px}}
+@media(prefers-reduced-motion:reduce){.how-we-work-ai .timeline-item{opacity:1;transform:none;animation:none !important}}
         `}</style>
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]" ref={howRef}>
-          <div className="mb-12 max-w-[680px]">
-            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#7FE3D6]">
-              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#12E6C8]" />
+          <div className="max-w-[720px]">
+            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#F4E1C1]">
+              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#F4E1C1]" />
               HOW WE WORK
             </p>
-            <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-white md:text-[42px]">
-              <AccentLastTwo text="From First Diagnostic to Measurable Execution" light />
+            <h2 className="mt-4 mb-10 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-white md:text-[42px] md:mb-12">
+              From First Diagnostic to <span style={{ color: '#F4E1C1' }}>Measurable Execution</span>
             </h2>
           </div>
 
-          <div className="body">
-            <ul className="how-list" aria-label="Consulting delivery stages">
-              {workSteps.map((stage, index) => {
-                const stageIcons = ['compass', 'search', 'layers', 'check-circle'] as const;
-                return (
-                  <li
-                    key={stage.number}
-                    className={`how-item group items-start py-2 transition-opacity${howSeen ? ' is-visible' : ''}`}
-                    style={{ ['--d' as string]: `${index * 0.12}s` }}
-                  >
-                    <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] bg-[#12e6c8]/12 text-[#7ff5e3] transition-colors group-hover:bg-[#12e6c8]/22">
-                      <Icon name={stageIcons[index] || 'compass'} className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-heading text-[20px] font-semibold leading-[1.3] text-white sm:text-[22px]">
-                        {stage.title}
-                      </p>
-                      <p className="mt-2 max-w-[560px] text-[13px] font-normal leading-6 text-[#D4E7E4] sm:text-[14px]">
-                        {stage.description}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
+          <div className="max-w-[600px]">
+            <ul className="timeline" aria-label="Consulting delivery stages">
+              {workSteps.map((stage, index) => (
+                <li
+                  key={stage.number}
+                  className={`timeline-item${howSeen ? ' is-visible' : ''}`}
+                  style={{ ['--d' as string]: `${index * 0.12}s` }}
+                >
+                  <span className="dot" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="font-heading text-[20px] font-semibold leading-[1.3] text-white sm:text-[22px]">
+                      {stage.title}
+                    </p>
+                    <p className="mt-2 max-w-[560px] text-[14px] font-normal leading-7 text-[#E7EFEE] sm:text-[15px]">
+                      {stage.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
             </ul>
-            <div className="art">
-              <div className="cut back">
-                <img
-                  src={`${import.meta.env.BASE_URL}images/${encodeURIComponent('Turn Strategy into Action_ Leadership That Delivers Results.jpg')}`}
-                  alt=""
-                />
-              </div>
-              <div className="cut front">
-                <img
-                  src={`${import.meta.env.BASE_URL}images/${encodeURIComponent('Turn Strategy into Action_ Leadership That Delivers Results.jpg')}`}
-                  alt="Turn strategy into action with leadership that delivers results"
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -588,14 +509,17 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
          ========================================================= */}
       <section className="scroll-mt-20 bg-white py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div className="max-w-[680px]">
+          <div className="max-w-[720px]">
             <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-accent">
               <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-accent" />
-              PROVEN OUTCOMES
+              Case Studies
             </p>
             <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-ink md:text-[42px]">
-              <AccentLastTwo text="Measurable Shifts in Strategy and Execution" />
+              Real Growth Challenges. <span className="text-accent">Measurable Results.</span>
             </h2>
+            <p className="mt-4 max-w-[640px] text-[16px] leading-[1.75] text-muted">
+              See how focused strategy, clearer operations, and hands-on execution helped businesses unlock sustainable growth.
+            </p>
           </div>
 
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
@@ -657,437 +581,164 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================
           06. CLIENT TESTIMONIALS
          ========================================================= */}
-      <section className="scroll-mt-24 overflow-hidden border-t border-line bg-[#eaf2ed] px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
-        <div className="relative z-10 mx-auto mb-8 max-w-[960px] text-center sm:mb-10">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
-            CLIENT STORIES
-          </p>
-          <h2 className="mt-3 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
-            Real strategic outcomes, built together.
-          </h2>
-        </div>
+      <section className="scroll-mt-24 overflow-hidden bg-[#f8f5ed] px-6 py-20 lg:px-[5.7vw] lg:py-28">
+        <div className="mx-auto grid max-w-[1720px] items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+          {/* Left column: Cutout portrait + floating metric & star badges */}
+          <div className="relative mx-auto flex w-full max-w-[500px] items-center justify-center">
+            <img
+              src={featuredStory.image}
+              alt={featuredStory.imageAlt}
+              loading="lazy"
+              decoding="async"
+              className="relative z-10 h-auto w-[96%] max-w-[460px] object-contain"
+            />
 
-        <div className="relative mx-auto flex max-w-[1400px] items-center justify-center">
-          <div
-            aria-hidden="true"
-            className="absolute left-[6%] right-[6%] top-1/2 z-0 hidden h-5 -translate-y-1/2 rounded-full bg-white shadow-sm min-[1440px]:block"
-          />
-          {testimonialSideCards.map((card) => (
-            <div
-              key={card.id}
-              aria-hidden="true"
-              className={`absolute top-1/2 z-10 hidden -translate-y-1/2 overflow-hidden border-[9px] border-white bg-white shadow-[0_16px_38px_rgba(35,38,38,0.14)] min-[1440px]:block ${
-                card.side === 'left'
-                  ? card.size === 'small'
-                    ? 'left-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
-                    : 'left-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
-                  : card.size === 'small'
-                    ? 'right-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
-                    : 'right-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
-              }`}
-            >
-              <img
-                src={testimonials[(activeTestimonial + card.offset) % testimonials.length].image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-          ))}
-
-          <article className="relative z-20 grid w-full max-w-[900px] overflow-hidden rounded-[8px] bg-white p-3 shadow-[0_24px_70px_rgba(35,38,38,0.14)] sm:p-4 lg:min-h-[440px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-2">
-            <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-7 lg:py-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-accent">{activeTestimonialItem.category}</p>
-              <h3 className="mt-3 max-w-[380px] font-heading text-[27px] font-semibold leading-[1.12] tracking-[-1.2px] text-[#12243a] sm:text-[32px]">
-                {activeTestimonialItem.heading}
-              </h3>
-              <blockquote className="mt-5 max-w-[410px] font-sans text-[18px] leading-[1.6] text-[#172a42] sm:mt-6 sm:text-[19px] lg:text-[20px]">
-                &ldquo;{activeTestimonialItem.quote}&rdquo;
-              </blockquote>
-
-              <footer className="mt-5 flex flex-wrap gap-2 sm:mt-auto sm:pt-5">
-                <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs font-semibold text-[#27384b]">
-                  {activeTestimonialItem.name}
-                </span>
-                <span className="rounded-md bg-[#f0f2f3] px-3 py-1.5 text-xs text-[#52606d]">
-                  {activeTestimonialItem.role}
-                </span>
-              </footer>
-
-              <div className="mt-4 flex items-center justify-between border-t border-[#edf0f2] pt-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Client story</span>
-                <div className="flex items-center gap-2" role="group" aria-label="Client story navigation">
-                  <span className="mr-1 font-mono text-xs font-medium text-muted" aria-live="polite">
-                    0{activeTestimonial + 1} / 0{testimonials.length}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Previous client story"
-                    onClick={() => setActiveTestimonial((index) => (index - 1 + testimonials.length) % testimonials.length)}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  >
-                    <Icon name="chevron-right" className="h-4 w-4 rotate-180" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next client story"
-                    onClick={() => setActiveTestimonial((index) => (index + 1) % testimonials.length)}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14263a] text-white transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  >
-                    <Icon name="chevron-right" className="h-4 w-4" />
-                  </button>
-                </div>
+            {/* Left floating metric card */}
+            <div className="absolute left-0 bottom-16 z-20 flex items-center gap-3 rounded-[12px] bg-white px-4 py-3 shadow-[0_14px_32px_rgba(18,56,58,0.14)] sm:-left-2">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#00807a] text-white">
+                <Icon name="chart" className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-heading text-[16px] font-bold leading-none text-[#173b38]">
+                  {featuredStory.outcome.split(' ')[0]}
+                </p>
+                <p className="mt-1 text-[11.5px] font-medium text-[#5c6a61]">
+                  {featuredStory.outcome.split(' ').slice(1).join(' ')}
+                </p>
               </div>
             </div>
 
-            <div className="relative min-h-[300px] overflow-hidden rounded-[8px] bg-sage sm:min-h-[390px] lg:min-h-[408px]">
-              <img
-                src={activeTestimonialItem.image}
-                alt={activeTestimonialItem.imageAlt}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-5 pt-16 sm:px-7 sm:pb-7">
-                <p className="font-heading text-lg font-semibold text-white sm:text-xl">{activeTestimonialItem.name}</p>
-                <p className="mt-1 text-sm text-white/85">{activeTestimonialItem.role}</p>
+            {/* Right floating 5-star badge */}
+            <div className="absolute right-0 bottom-24 z-20 rounded-[10px] bg-white px-3.5 py-2.5 shadow-[0_14px_32px_rgba(18,56,58,0.14)] sm:-right-2">
+              <div className="flex items-center gap-1 text-[#f5b938]" aria-label="5 out of 5 stars">
+                {[0, 1, 2, 3, 4].map((star) => (
+                  <svg key={star} className="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
               </div>
             </div>
-          </article>
+          </div>
+
+          {/* Right column: Borderless editorial typography */}
+          <div className="min-w-0">
+            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#00807a]">
+              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#00807a]" />
+              CLIENT STORIES
+            </p>
+            <h2 className="mt-4 max-w-[600px] font-heading text-[36px] font-bold leading-[1.12] tracking-[-0.02em] text-[#173b38] md:text-[46px]">
+              Real strategic outcomes, <span className="text-[#00807a]">built together.</span>
+            </h2>
+
+            <p className="mt-7 max-w-[580px] font-heading text-[21px] font-semibold leading-[1.35] text-[#173b38] sm:text-[23px]">
+              {featuredStory.heading}
+            </p>
+
+            <blockquote className="mt-4 max-w-[580px] text-[16.5px] leading-[1.75] text-[#445754] sm:text-[17.5px]">
+              <span className="font-heading text-[24px] font-extrabold leading-none text-[#00807a]">&ldquo;</span>
+              {featuredStory.quote}
+              <span className="font-heading text-[24px] font-extrabold leading-none text-[#00807a]">&rdquo;</span>
+            </blockquote>
+
+            <div className="mt-8 pt-2">
+              <p className="font-heading text-[16px] font-bold text-[#173b38]">
+                {featuredStory.name}
+              </p>
+              <p className="mt-0.5 text-[13.5px] text-[#5c6a61]">
+                {featuredStory.role}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* =========================================================
-          07. WHY CHOOSE US (matching Tech & Engineering)
+          07. WHY CHOOSE US
          ========================================================= */}
-      <section
-        id="why-business-growth"
-        className="relative isolate overflow-hidden border-t border-[#E6E5DF] bg-[#F8F7F3] py-20 text-[#0F2E2B] lg:py-24"
-      >
-        <div ref={whyRef} className="relative mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          {(() => {
-            const heading = 'Why Leaders Choose Our Growth & Consulting Services';
-            const headingWords = heading.split(' ');
-            const gaugeStages = [
-              { label: 'DIAGNOSTICS', short: 'Diagnostics', angle: -75, detail: 'A clear view of where growth is stuck.' },
-              { label: 'STRATEGY', short: 'Strategy', angle: -45, detail: 'Growth strategies built around your market and goals.' },
-              { label: 'ROADMAP', short: 'Roadmap', angle: -15, detail: 'Priorities, owners and timelines your team can follow.' },
-              { label: 'EXECUTION', short: 'Execution', angle: 15, detail: 'Hands-on support to put the plan into action.' },
-              { label: 'OPTIMIZATION', short: 'Optimization', angle: 45, detail: 'Ongoing improvements guided by your KPIs.' },
-              { label: 'ADVISORY', short: 'Advisory', angle: 75, detail: 'Senior guidance whenever decisions get complex.' },
-            ];
-            const stackItems = ['Market sizing', 'OKRs', 'Financial modeling', 'KPI dashboards', 'Process mapping', 'Competitor analysis'];
+      <section id="why-business-growth" className="why-choose-us">
+        <style>{`
+.why-choose-us{background:#fcfcfa;padding:72px 0;font-family:'Inter',sans-serif}
+.why-choose-us *{box-sizing:border-box}
+.why-choose-us .wcu-shell{max-width:1720px;margin:0 auto;padding:0 max(24px,5.7vw)}
+.why-choose-us .wcu-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;max-width:860px;margin:0 auto}
+.why-choose-us .wcu-label{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-family:'Manrope',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#008080}
+.why-choose-us .wcu-label::before{content:"";width:20px;height:6px;border-radius:999px;background:#008080;flex:none}
+.why-choose-us h2{margin:0;font-family:'Manrope',sans-serif;font-weight:700;font-size:42px;line-height:1.14;letter-spacing:-0.02em;color:#173b38}
+.why-choose-us h2 span{color:#008080}
+.why-choose-us .wcu-sub{margin:18px 0 0;max-width:720px;font-size:17px;line-height:1.75;color:#5c6a61}
+.why-choose-us .wcu-grid{margin-top:48px;display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:28px;align-items:stretch}
+.why-choose-us .wcu-stack{display:flex;flex-direction:column;gap:24px;min-width:0;height:100%}
+.why-choose-us .wcu-card{background:#fff;border:1px solid #e6e9ee;border-radius:8px;padding:32px;box-shadow:0 10px 24px rgba(16,40,50,0.08),0 2px 6px rgba(16,40,50,0.04);text-align:left;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.why-choose-us .wcu-card:hover{transform:translateY(-6px);box-shadow:0 24px 56px rgba(16,40,50,0.16),0 8px 18px rgba(16,40,50,0.08);border-color:#cfe3df}
+.why-choose-us .wcu-card h3{margin:0;font-family:'Manrope',sans-serif;font-weight:700;font-size:28px;line-height:1.2;letter-spacing:-0.01em;color:#173b38}
+.why-choose-us .wcu-bar{width:72px;height:4px;background:#00807a;flex:none;border-radius:2px}
+.why-choose-us .wcu-card p{margin:0;font-size:16px;line-height:1.75;color:#5c6a61}
+.why-choose-us .wcu-photo-wrap{display:flex;align-items:center;justify-content:center;min-width:0}
+.why-choose-us .wcu-photo{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+@media (min-width:768px) and (max-width:1199px){
+ .why-choose-us .wcu-grid{grid-template-columns:1fr 1fr;gap:24px}
+ .why-choose-us .wcu-photo-wrap{grid-column:1 / -1;order:-1}
+ .why-choose-us .wcu-stack{display:contents}
+ .why-choose-us .wcu-card:nth-of-type(1){order:1}
+ .why-choose-us .wcu-card:nth-of-type(2){order:2}
+ .why-choose-us .wcu-card:nth-of-type(3){order:3}
+ .why-choose-us .wcu-card:nth-of-type(4){order:4}
+}
+@media (max-width:767px){
+ .why-choose-us{padding:56px 16px}
+ .why-choose-us .wcu-shell{padding:0}
+ .why-choose-us .wcu-grid{grid-template-columns:1fr;gap:24px;margin-top:36px}
+ .why-choose-us .wcu-photo-wrap{order:-1}
+ .why-choose-us .wcu-stack{gap:24px}
+ .why-choose-us .wcu-card{padding:24px}
+ .why-choose-us .wcu-card h3{font-size:24px}
+ .why-choose-us .wcu-sub{font-size:16px}
+}
+        `}</style>
+        <div className="wcu-shell">
+          <div className="wcu-head">
+            <p className="wcu-label">Why Choose Us</p>
+            <h2>
+              Why Leaders Choose Our
+              <span> Growth &amp; Consulting Services</span>
+            </h2>
+          </div>
 
-            const polarToCartesian = (cx: number, cy: number, r: number, angleDeg: number) => {
-              const rad = ((angleDeg - 90) * Math.PI) / 180;
-              return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
-            };
-            const arcSegmentPath = (cx: number, cy: number, rIn: number, rOut: number, startDeg: number, endDeg: number) => {
-              const p1 = polarToCartesian(cx, cy, rOut, startDeg);
-              const p2 = polarToCartesian(cx, cy, rOut, endDeg);
-              const p3 = polarToCartesian(cx, cy, rIn, endDeg);
-              const p4 = polarToCartesian(cx, cy, rIn, startDeg);
-              return `M ${p1.x} ${p1.y} A ${rOut} ${rOut} 0 0 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rIn} ${rIn} 0 0 0 ${p4.x} ${p4.y} Z`;
-            };
-            const activeNeedleAngle = gaugeStages[whyGaugeStep].angle;
+          <div className="wcu-grid">
+            <div className="wcu-stack">
+              <article className="wcu-card">
+                <h3>Strategic Growth Roadmap</h3>
+                <div className="wcu-bar" aria-hidden="true" />
+                <p>Turn your vision into a clear and actionable strategy for sustainable growth.</p>
+              </article>
+              <article className="wcu-card">
+                <h3>Proven Frameworks</h3>
+                <div className="wcu-bar" aria-hidden="true" />
+                <p>Apply structured methods that simplify decisions and help you operate efficiently.</p>
+              </article>
+            </div>
 
-            const handleTiltMove = (e: React.MouseEvent<HTMLElement>) => {
-              if (reduceMotion) return;
-              const el = e.currentTarget;
-              const r = el.getBoundingClientRect();
-              const x = (e.clientX - r.left) / r.width;
-              const y = (e.clientY - r.top) / r.height;
-              const rx = (0.5 - y) * 5;
-              const ry = (x - 0.5) * 6;
-              el.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-              el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-              el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-            };
-            const handleTiltLeave = (e: React.MouseEvent<HTMLElement>) => {
-              const el = e.currentTarget;
-              el.style.transform = '';
-              el.style.removeProperty('--mx');
-              el.style.removeProperty('--my');
-            };
+            <div className="wcu-photo-wrap">
+              <img
+                className="wcu-photo"
+                src={`${import.meta.env.BASE_URL}images/why-choose-us.png`}
+                alt="Consultant explaining ideas to two colleagues across a meeting table"
+              />
+            </div>
 
-            const baseCard: React.CSSProperties = {
-              borderRadius: 14,
-              padding: '28px',
-              border: '1px solid transparent',
-              boxShadow: '0 10px 28px rgba(15,46,43,0.06)',
-              transition: reduceMotion
-                ? 'none'
-                : 'transform 420ms cubic-bezier(0.22,1,0.36,1), box-shadow 300ms ease, opacity 700ms cubic-bezier(0.22,1,0.36,1)',
-              transformStyle: 'preserve-3d',
-              position: 'relative',
-              overflow: 'hidden',
-              background:
-                'linear-gradient(#FFFFFF,#FFFFFF) padding-box, radial-gradient(220px circle at var(--mx, -20%) var(--my, -20%), rgba(0,122,120,0.75), rgba(15,46,43,0.10) 60%) border-box',
-            };
-            const reveal = (from: 'left' | 'right', delay: number): React.CSSProperties => ({
-              opacity: whySeen || reduceMotion ? 1 : 0,
-              transform:
-                whySeen || reduceMotion
-                  ? undefined
-                  : `translate3d(${from === 'left' ? '-34px' : '34px'}, 18px, 0)`,
-              transitionDelay: reduceMotion ? '0ms' : `${delay}ms`,
-            });
-            const lightCard: React.CSSProperties = { ...baseCard, color: '#0F2E2B' };
-            const darkCard: React.CSSProperties = {
-              ...baseCard,
-              color: '#FFFFFF',
-              boxShadow: '0 16px 38px rgba(15,61,57,0.22)',
-              background:
-                'linear-gradient(#0F3D39,#0F3D39) padding-box, radial-gradient(240px circle at var(--mx, -20%) var(--my, -20%), rgba(127,217,211,0.70), rgba(255,255,255,0.12) 60%) border-box',
-            };
-
-            return (
-              <>
-                <div className="mb-12 max-w-[680px]">
-                  <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#007A78]">
-                    <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#007A78]" />
-                    WHY CHOOSE US
-                  </p>
-                  <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#0F2E2B] md:text-[42px]">
-                    {headingWords.map((word, i) => (
-                      <span key={`${word}-${i}`} className="mr-[0.28em] inline-block overflow-hidden align-top">
-                        <span
-                          className={`inline-block ${i >= headingWords.length - 2 ? 'text-[#007A78]' : ''}`}
-                          style={{
-                            opacity: whySeen || reduceMotion ? 1 : 0,
-                            transform: whySeen || reduceMotion ? 'translateY(0)' : 'translateY(110%)',
-                            transition: reduceMotion
-                              ? 'none'
-                              : `transform 700ms cubic-bezier(0.22,1,0.36,1) ${i * 55}ms, opacity 700ms cubic-bezier(0.22,1,0.36,1) ${i * 55}ms`,
-                          }}
-                        >
-                          {word}
-                        </span>
-                      </span>
-                    ))}
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-1 gap-[28px] lg:grid-cols-2 lg:items-stretch">
-                  {/* LEFT COLUMN */}
-                  <div className="flex flex-col gap-[28px]">
-                    <article
-                      onMouseMove={handleTiltMove}
-                      onMouseLeave={(e) => { handleTiltLeave(e); setWhyGaugePaused(false); }}
-                      onMouseEnter={() => setWhyGaugePaused(true)}
-                      onFocus={() => setWhyGaugePaused(true)}
-                      onBlur={() => setWhyGaugePaused(false)}
-                      style={{ ...darkCard, ...reveal('left', 0) }}
-                      className="flex flex-1 flex-col"
-                    >
-                      <h3 className="font-['Manrope'] text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-white">Full-cycle growth expertise</h3>
-                      <p className="mt-4 max-w-[48ch] text-[16px] leading-[1.75] text-[#D7EAE8]">
-                        Complete growth support from business diagnostics and strategy to execution, process optimization, and ongoing advisory.
-                      </p>
-
-                      <div className="mt-8 rounded-[12px] border border-white/10 bg-white/[0.04] px-4 pb-4 pt-5">
-                        <svg viewBox="0 0 420 182" className="w-full max-w-[420px] overflow-visible" aria-label="Full-cycle growth expertise gauge" role="img">
-                          {gaugeStages.map((stage, i) => {
-                            const startDeg = -88 + i * 30;
-                            const endDeg = startDeg + 26;
-                            const isCurrent = whyGaugeStep === i;
-                            return (
-                              <g
-                                key={stage.label}
-                                className="cursor-pointer"
-                                tabIndex={0}
-                                role="button"
-                                aria-label={`Show ${stage.short} detail`}
-                                aria-pressed={isCurrent}
-                                onClick={() => setWhyGaugeStep(i)}
-                                onMouseEnter={() => setWhyGaugeStep(i)}
-                                onFocus={() => { setWhyGaugeStep(i); setWhyGaugePaused(true); }}
-                                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setWhyGaugeStep(i); } }}
-                              >
-                                <path
-                                  d={arcSegmentPath(210, 162, 76, 114, startDeg, endDeg)}
-                                  fill={isCurrent ? '#7FD9D3' : 'rgba(255,255,255,0.16)'}
-                                  style={{
-                                    transformOrigin: '210px 162px',
-                                    transform: isCurrent ? 'scale(1.05)' : 'scale(1)',
-                                    opacity: isCurrent ? 1 : 0.85,
-                                    transition: reduceMotion ? 'none' : 'transform 320ms cubic-bezier(0.22,1,0.36,1), opacity 320ms ease, fill 320ms ease',
-                                  }}
-                                />
-                              </g>
-                            );
-                          })}
-                          <text x="82" y="150" textAnchor="end" className={`text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 0 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`}>DIAGNOSTICS</text>
-                          <text x="98" y="96" textAnchor="end" className={`text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 1 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`}>STRATEGY</text>
-                          <text x="155" y="40" textAnchor="end" className={`text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 2 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`}>ROADMAP</text>
-                          <text x="265" y="40" textAnchor="start" className={`text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 3 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`}>EXECUTION</text>
-                          <text x="322" y="96" textAnchor="start" className={`text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 4 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`}>OPTIMIZATION</text>
-                          <text x="338" y="150" textAnchor="start" className={`text-[9.5px] font-semibold tracking-[0.06em] ${whyGaugeStep === 5 ? 'fill-[#DFF7F5]' : 'fill-[#9FC7C3]'}`}>ADVISORY</text>
-                          <g style={{ transformOrigin: '210px 162px', transform: `rotate(${activeNeedleAngle}deg)`, transition: reduceMotion ? 'none' : 'transform 650ms cubic-bezier(0.34, 1.4, 0.64, 1)' }}>
-                            <line x1="210" y1="162" x2="210" y2="98" stroke="#DFF7F5" strokeWidth="2.5" strokeLinecap="round" />
-                            <polygon points="210,90 205,102 215,102" fill="#DFF7F5" />
-                          </g>
-                          <circle cx="210" cy="162" r="8" fill="#DFF7F5" />
-                          <circle cx="210" cy="162" r="14" fill="rgba(223,247,245,0.14)" />
-                        </svg>
-                        <p className="mt-2 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-[#A9D7D4]">{gaugeStages[whyGaugeStep].short}</p>
-                        <p className="mx-auto mt-2 max-w-[44ch] text-center text-[14px] leading-[1.7] text-[#D7EAE8]">{gaugeStages[whyGaugeStep].detail}</p>
-                      </div>
-                    </article>
-
-                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('left', 150) }}>
-                      <h3 className="font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">Confidential and objective</h3>
-                      <p className="mt-4 max-w-[50ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        Your financials, plans and data stay protected under NDA, with independent advice focused only on your outcomes.
-                      </p>
-                    </article>
-
-                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('left', 300) }}>
-                      <h3 className="font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">Measurable outcomes</h3>
-                      <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        Clear milestones, regular progress reviews and KPIs agreed upfront, so you always see what changed and what is next.
-                      </p>
-                      <div className="mt-7" aria-hidden="true">
-                        <div className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A5F5C]">
-                          <span>Engagement progress</span>
-                          <span className="text-[#007A78]">On track</span>
-                        </div>
-                        <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#D9E4E2]">
-                          <div
-                            className="h-full rounded-full bg-[#007A78]"
-                            style={{
-                              width: whySeen || reduceMotion ? '100%' : '0%',
-                              transition: reduceMotion ? 'none' : 'width 1400ms cubic-bezier(0.22,1,0.36,1) 450ms',
-                            }}
-                          />
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-
-                  {/* RIGHT COLUMN */}
-                  <div className="flex flex-col gap-[28px]">
-                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('right', 80) }}>
-                      <p className="font-['Manrope'] text-[52px] font-semibold leading-none tracking-[-0.04em] text-[#0F2E2B] sm:text-[60px]">100%</p>
-                      <h3 className="mt-4 font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">Strategy you fully own</h3>
-                      <p className="mt-4 max-w-[50ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        Every strategy document, roadmap, financial model and playbook is yours, written in plain language your team can run without us.
-                      </p>
-                    </article>
-
-                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('right', 230) }}>
-                      <p className="font-['Manrope'] text-[52px] font-semibold leading-none tracking-[-0.04em] text-[#0F2E2B] sm:text-[60px]">90 Days</p>
-                      <h3 className="mt-4 font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">Built to scale with you</h3>
-                      <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        To first measurable milestone—growth plans and operating models designed to hold up as your revenue, team and markets expand.
-                      </p>
-                      <div className="mt-7" aria-label="Growth execution flow from baseline to results" role="img">
-                        <div className="flex items-center gap-2 sm:gap-3">
-                          {[
-                            { label: 'Baseline', value: 'Diagnose' },
-                            { label: 'Growth plan', value: 'Execute' },
-                            { label: 'Results', value: 'Scale' },
-                          ].map((node, i) => (
-                            <div key={node.label} className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-                              <div className="min-w-0 flex-1 rounded-[10px] border border-[#D7E3E1] bg-[#FBFCFA] px-2.5 py-2.5 text-center">
-                                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[#4A5F5C]">{node.label}</p>
-                                <p className="mt-1 font-['Manrope'] text-[15px] font-semibold leading-none tracking-[-0.01em] text-[#0F2E2B]">{node.value}</p>
-                              </div>
-                              {i < 2 && (
-                                <div className="relative h-px w-5 shrink-0 overflow-hidden bg-[#CFE1DE] sm:w-8" aria-hidden="true">
-                                  <span
-                                    className="absolute inset-y-0 left-0 w-4 rounded-full bg-[#007A78]"
-                                    style={{
-                                      opacity: whySeen && !reduceMotion ? 1 : 0,
-                                      animation: whySeen && !reduceMotion ? `whyFlow 1.8s ease-in-out ${i * 0.25}s infinite` : 'none',
-                                    }}
-                                  />
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                        <div className="mt-4 flex h-10 items-end gap-1.5" aria-hidden="true">
-                          {[28, 44, 38, 58, 52, 74, 66, 90].map((h, i) => (
-                            <span
-                              key={i}
-                              className="flex-1 rounded-t-[3px] bg-[#007A78]"
-                              style={{
-                                height: whySeen || reduceMotion ? `${h}%` : '10%',
-                                opacity: 0.25 + i * 0.08,
-                                transformOrigin: 'bottom',
-                                animation: whySeen && !reduceMotion ? `whyPulse 2.2s ease-in-out ${i * 0.12}s infinite` : 'none',
-                                transition: reduceMotion ? 'none' : `height 800ms cubic-bezier(0.22,1,0.36,1) ${320 + i * 60}ms`,
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </article>
-
-                    <article onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave} style={{ ...lightCard, ...reveal('right', 380) }} className="flex flex-1 flex-col">
-                      <h3 className="font-['Manrope'] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F2E2B]">Proven frameworks and tools</h3>
-                      <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.75] text-[#4A5F5C]">
-                        Practical frameworks, market research and analytics tools chosen to turn your data into clear decisions.
-                      </p>
-
-                      <div className="mt-7">
-                        <div className="flex flex-wrap gap-2.5">
-                          {stackItems.map((item, i) => (
-                            <span
-                              key={item}
-                              className="rounded-full border border-[#D7E3E1] bg-[#FBFCFA] px-4 py-2 text-[13px] font-semibold text-[#0F2E2B]"
-                              style={{
-                                opacity: whySeen || reduceMotion ? 1 : 0,
-                                transform: whySeen || reduceMotion ? 'translateY(0)' : 'translateY(10px)',
-                                transition: reduceMotion ? 'none' : `opacity 450ms ease ${500 + i * 90}ms, transform 450ms ease ${500 + i * 90}ms`,
-                              }}
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="mt-8 flex items-center gap-3" aria-hidden="true">
-                          <div className="flex flex-1 flex-col gap-2">
-                            {[0, 1, 2].map((line) => (
-                              <span key={line} className="relative h-px overflow-hidden bg-[#D7E3E1]">
-                                <span
-                                  className="absolute inset-y-0 left-0 w-10 rounded-full bg-[#007A78]"
-                                  style={{
-                                    opacity: whySeen && !reduceMotion ? 1 : 0,
-                                    animation: whySeen && !reduceMotion ? `whyFlow 2.4s ease-in-out ${line * 0.35}s infinite` : 'none',
-                                  }}
-                                />
-                              </span>
-                            ))}
-                          </div>
-                          <span className="inline-flex h-11 min-w-[108px] items-center justify-center rounded-full border border-[#BFD8D5] bg-white px-4 text-[12px] font-bold uppercase tracking-[0.1em] text-[#007A78] shadow-sm">
-                            Strategy
-                          </span>
-                          <div className="flex flex-1 flex-col gap-2">
-                            {[0, 1, 2].map((line) => (
-                              <span key={line} className="relative h-px overflow-hidden bg-[#D7E3E1]">
-                                <span
-                                  className="absolute inset-y-0 left-0 w-10 rounded-full bg-[#007A78]"
-                                  style={{
-                                    opacity: whySeen && !reduceMotion ? 1 : 0,
-                                    animation: whySeen && !reduceMotion ? `whyFlow 2.4s ease-in-out ${0.2 + line * 0.35}s infinite` : 'none',
-                                  }}
-                                />
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                </div>
-                <style>{`@keyframes whyFlow{0%{transform:translateX(-20px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(220px);opacity:0}}@keyframes whyPulse{0%,100%{transform:scaleY(0.72);opacity:.45}50%{transform:scaleY(1);opacity:1}}`}</style>
-              </>
-            );
-          })()}
+            <div className="wcu-stack">
+              <article className="wcu-card">
+                <h3>Measurable Impact</h3>
+                <div className="wcu-bar" aria-hidden="true" />
+                <p>Track progress with clear milestones and KPIs to see the real impact of our work.</p>
+              </article>
+              <article className="wcu-card">
+                <h3>Hands-on Support</h3>
+                <div className="wcu-bar" aria-hidden="true" />
+                <p>Work side by side with our team to put plans into action and achieve lasting success.</p>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -1,0 +1,38 @@
+/* Light theme with teal accents; matches site palette */
+:root{
+  --hww-bg:#06403f;
+  --hww-brand:#dff7f3;
+  --hww-accent:#f4e1c1;
+  --hww-halo:rgb(244 225 193/.14);
+  --hww-text:#eef8f6;
+  --hww-soft:#d7e8e5;
+  --hww-line:rgba(244,225,193,.28);
+  --hww-radius:16px;
+  --hww-ease:cubic-bezier(.22,1,.36,1);
+  --hww-spring:cubic-bezier(.34,1.56,.64,1);
+}
+/* Flow card: teal */
+.hww-canvas{--hww-text:#f6fffd;--hww-accent:#9af0e2;--hww-line:rgba(255,255,255,.24);color:var(--hww-text);background:#0b4f4a;height:100%;box-shadow:0 20px 50px rgba(0,0,0,.22);border:1px solid rgba(154,240,226,.18)}
+.hww-canvas>img{filter:saturate(.72) brightness(.88) contrast(1.06)}
+
+.hww-step{background:transparent;border:0;border-bottom:1px solid var(--hww-line);border-radius:0;box-shadow:none;transition:color 250ms,border-color 250ms,transform 250ms var(--hww-ease);padding-left:0;padding-right:0;height:100%}
+.hww-step:hover{border-color:rgba(244,225,193,.7)}
+.hww-num{display:none}
+[data-state=playing]>.hww-step{border-color:rgba(244,225,193,.75);box-shadow:none;transform:translateX(0)}
+@media (max-width:1023px){[data-state=playing]>.hww-step{transform:none}}
+
+.hww-node{transition:opacity 500ms var(--hww-ease),transform 500ms var(--hww-ease),border-color 400ms,box-shadow 400ms,border-color 400ms;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(6,45,43,.34));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+[data-state=idle]>.hww-node{opacity:.72;transform:scale(.985)}
+[data-state=playing]>.hww-node{border-color:rgba(154,240,226,.72);box-shadow:0 14px 34px rgba(0,0,0,.2);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(6,45,43,.28))}
+
+[data-state=idle] .hww-a{opacity:0}
+[data-state=playing] .hww-a{animation:var(--k,hww-up) var(--t,450ms) var(--e,var(--hww-ease)) var(--d,0ms) both}
+.hww button:focus-visible{outline:2px solid var(--hww-accent);outline-offset:2px}
+
+@keyframes hww-up{from{opacity:0;transform:translateY(10px)}}
+@keyframes hww-pop{from{opacity:0;transform:scale(.6)}}
+@keyframes hww-x{from{transform:scaleX(0)}}
+@keyframes hww-y{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){
+  .hww:not([data-force]) *{animation:none!important;transition:none!important}
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Choose Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.why{background:#f7f7f3;padding:56px 20px;font-family:Manrope,sans-serif;color:#0f2e2b}
+.why *{box-sizing:border-box}
+.why-in{max-width:1040px;margin:0 auto}
+.why-label{color:#007d7a;font-size:12px;font-weight:800;letter-spacing:2px;margin:0 0 10px}
+.why h2{font-size:clamp(26px,3.5vw,38px);line-height:1.2;margin:0 0 28px}
+.why h2 span{color:#007d7a}
+.why-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px}
+.card{background:#eaeeea;border-radius:16px;overflow:hidden;position:relative}
+.card h3{margin:0;font-size:20px;line-height:1.35;font-weight:700}
+.card h3 em{font-style:normal;color:#5f7270}
+.tall{grid-row:span 2;padding:14px;display:flex;flex-direction:column}
+.art{position:relative;overflow:hidden;border-radius:12px;flex:1;min-height:300px}
+.art img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.tall h3{margin:18px 4px}
+.btn{align-self:flex-start;background:#0f3d39;color:#fff;border-radius:30px;padding:8px 8px 8px 20px;text-decoration:none;font-size:13px;display:flex;align-items:center;gap:14px}
+.btn b{background:#fff;color:#0f3d39;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.trust{display:flex;flex-direction:column;min-height:300px}
+.trust img{width:100%;height:200px;flex:1 0 200px;object-fit:cover}
+.trust h3{padding:16px 20px}
+.own{background:#341e47;color:#fff;min-height:300px;display:flex;align-items:flex-end;padding:20px}
+.own img{position:absolute;right:0;top:0;height:100%;width:64%;object-fit:cover;object-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.own div{position:relative;max-width:50%}
+.num{font-size:48px;font-weight:700;line-height:1}
+.own p{margin:8px 0 0;font-size:14px}
+.wide{grid-column:span 2;overflow:visible;margin-top:52px;min-height:260px;padding:24px;display:flex;align-items:flex-end}
+.wide h3{max-width:55%;font-size:22px}
+.wide img{position:absolute;right:24px;bottom:0;height:calc(100% + 56px);width:42%;object-fit:cover;object-position:50% 0;border-radius:0 0 16px 0;filter:drop-shadow(-10px 8px 12px #0004)}
+@media(max-width:760px){
+ .why-grid{grid-template-columns:1fr}
+ .tall,.wide{grid-row:auto;grid-column:auto}
+ .wide{flex-direction:column;align-items:stretch;padding:0}
+ .wide h3{max-width:none;padding:20px}
+ .wide img{position:static;width:100%;height:340px;object-fit:contain;object-position:bottom}
+}
+</style>
+</head>
+<body>
+<section class="why"><div class="why-in">
+<p class="why-label">WHY CHOOSE US</p>
+<h2>Why Leaders Choose Our Growth<br>&amp; <span>Consulting Services</span></h2>
+<div class="why-grid">
+
+<article class="card tall">
+ <div class="art"><img src="images/growth-arrows.jpg" alt="Three rising arrows at the end of a path"></div>
+ <h3>Full-cycle growth expertise, from diagnostics and strategy to execution and ongoing advisory.</h3>
+ <a class="btn" href="#contact">Explore Services <b>&rarr;</b></a>
+</article>
+
+<article class="card trust">
+ <img src="images/handshake-trust.jpg" alt="Two people shaking hands">
+ <h3>Confidential and objective <em>advice, protected under NDA.</em></h3>
+</article>
+
+<article class="card own">
+ <img src="images/chess-strategy.jpg" alt="Man standing on a chess queen, pointing ahead">
+ <div><div class="num">100%</div><p>Strategy you fully own</p></div>
+</article>
+
+<article class="card wide">
+ <h3>Measurable outcomes <em>with clear milestones and KPIs agreed upfront, so you always see what changed.</em></h3>
+ <img src="images/outcomes-woman.png" alt="Business consultant in a navy suit">
+</article>
+
+</div></div></section>
+</body>
+</html>

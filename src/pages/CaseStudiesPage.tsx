@@ -43,154 +43,211 @@ function coverFor(id: string) {
   return map[id] || `${b}images/business-strategy-corporation-enterprise-startup-concept.jpg`;
 }
 
-function CaseStudyDetail({ study, onNavigate, onBookCall }: { study: CaseStudy; onNavigate: (page: PageId, slug?: string) => void; onBookCall: () => void }) {
+function splitCaseTitle(title: string) {
+  const parts = title.split(':');
+  if (parts.length > 1) return { name: parts[0].trim(), rest: parts.slice(1).join(':').trim() };
+  return { name: title, rest: '' };
+}
+
+function CaseStudyDetail({ study, onNavigate }: { study: CaseStudy; onNavigate: (page: PageId, slug?: string) => void }) {
   useMeta(`${study.title} | Nexora Case Study`, study.challenge);
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }); }, [study.id]);
-  const related = caseStudies.filter((c) => c.id !== study.id).slice(0, 3);
-  const cover = coverFor(study.id);
+
+  const cover = study.detailHeroImage || coverFor(study.id);
+  const heroAlt = study.detailHeroImageAlt || `${study.title} project visual`;
+  const title = splitCaseTitle(study.title);
+  const intro = study.detailIntro || study.challenge;
+  const overview = study.overviewParagraphs?.length ? study.overviewParagraphs : [study.challenge, study.approach].filter(Boolean);
+  const overviewSide = study.overviewSideParagraphs?.length ? study.overviewSideParagraphs : (study.solution ? [study.solution] : []);
+  const challengeIntro = study.challengeIntro || '';
+  const challengePoints = study.challengePoints?.length ? study.challengePoints : [];
+  const solutionIntro = study.solutionIntro || '';
+  const solutionSteps = study.solutionSteps?.length ? study.solutionSteps : [];
+  const solutionExtra = study.solutionExtra?.length ? study.solutionExtra : [];
+  const solutionImage = study.solutionImage || coverFor(study.id);
+  const solutionImageAlt = study.solutionImageAlt || `${study.title} solution visual`;
+  const resultMetrics = [
+    study.impactMetrics[2] || study.impactMetrics[0],
+    study.impactMetrics[0] && study.impactMetrics[0] !== (study.impactMetrics[2] || study.impactMetrics[0])
+      ? study.impactMetrics[0]
+      : study.impactMetrics[1],
+  ].filter(Boolean);
+  const hasStructured = challengePoints.length > 0 || solutionSteps.length > 0;
+  const tools = study.techStack?.length ? `Tools used: ${study.techStack.join(', ')}.` : '';
 
   return (
-    <div className="bg-white text-[#102a28]">
-      <section className="relative overflow-hidden bg-[#0f3d39] px-6">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-20 right-[8%] h-72 w-72 rounded-full bg-[#1e7a70]/35 blur-3xl" />
-          <div className="absolute bottom-0 left-[10%] h-56 w-56 rounded-full bg-[#9fe3d6]/10 blur-3xl" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
-        </div>
-        <div className="relative mx-auto w-full max-w-[1240px] pb-14 pt-[112px] sm:pb-16 sm:pt-[120px] lg:pb-20 lg:pt-[128px]">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#b9d8d3]">
-            <button onClick={() => onNavigate('case-studies')} className="rounded-sm transition hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fe3d6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f3d39]">Case Studies</button>
-            <span aria-hidden="true" className="text-[#7fb5ad]">/</span>
-            <span className="text-[#e6f2f0]" aria-current="page">{study.service}</span>
-          </nav>
-          <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
-            <div>
-              <span className="inline-flex rounded-full bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.01em] text-[#cfeee8] ring-1 ring-white/15">{study.service}</span>
-              <h1 className="mt-5 max-w-[920px] font-['Space_Grotesk'] text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[50px]">{study.title}</h1>
-              <p className="mt-5 max-w-[760px] text-[16px] leading-[1.85] text-[#d3e7e3] sm:text-[17px]">{study.challenge}</p>
-            </div>
-            <div className="rounded-[14px] border border-white/12 bg-white/[0.06] p-5 backdrop-blur-sm">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9fe3d6]">Project details</p>
-              <dl className="mt-4 space-y-3 text-[14px]">
-                <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-[#b9d8d3]">Client</dt><dd className="text-right font-medium text-white">{study.client}</dd></div>
-                <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-[#b9d8d3]">Industry</dt><dd className="text-right font-medium text-white">{study.industry}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-[#b9d8d3]">Service</dt><dd className="text-right font-medium text-white">{study.service}</dd></div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto w-full max-w-[1240px] px-6 py-12 lg:py-16">
-        <div className="overflow-hidden rounded-[16px] border border-[#e7e2d8] bg-[#f3f1ec]">
-          <div className="aspect-[16/7] w-full"><Img src={cover} alt={`${study.title} project visual`} eager className="h-full w-full object-cover" /></div>
-        </div>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {study.impactMetrics.map((m) => (
-            <div key={m.label} className="rounded-[14px] border border-[#e7dfcb] bg-[#f6f3ea] p-6">
-              <p className="font-['Space_Grotesk'] text-[34px] font-semibold leading-none tracking-[-0.03em] text-[#0f3d39]">{m.stat}</p>
-              <p className="mt-3 text-[14px] leading-[1.7] text-[#4f615e]">{m.label}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
-          <div className="space-y-12">
-            <section>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0f7a73]">01 / Challenge</p>
-              <h2 className="mt-3 font-['Space_Grotesk'] text-[30px] font-semibold tracking-[-0.02em] text-[#102a28]">The challenge</h2>
-              <p className="mt-5 max-w-[760px] text-[17px] leading-[1.85] text-[#344a46]">{study.challenge}</p>
-            </section>
-            <section className="border-t border-[#ece8df] pt-10">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0f7a73]">02 / Solution</p>
-              <h2 className="mt-3 font-['Space_Grotesk'] text-[30px] font-semibold tracking-[-0.02em] text-[#102a28]">The solution</h2>
-              <p className="mt-5 max-w-[760px] text-[17px] leading-[1.85] text-[#344a46]">{study.solution}</p>
-            </section>
-            <section className="border-t border-[#ece8df] pt-10">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0f7a73]">03 / Approach</p>
-              <h2 className="mt-3 font-['Space_Grotesk'] text-[30px] font-semibold tracking-[-0.02em] text-[#102a28]">Our approach</h2>
-              <p className="mt-5 max-w-[760px] text-[17px] leading-[1.85] text-[#344a46]">{study.approach}</p>
-            </section>
-            <section className="border-t border-[#ece8df] pt-10">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0f7a73]">04 / Result</p>
-              <h2 className="mt-3 font-['Space_Grotesk'] text-[30px] font-semibold tracking-[-0.02em] text-[#102a28]">The result</h2>
-              <p className="mt-5 max-w-[760px] text-[17px] leading-[1.85] text-[#344a46]">{study.outcome}</p>
-            </section>
-            <section className="border-t border-[#ece8df] pt-10">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0f7a73]">05 / Technology stack</p>
-              <h2 className="mt-3 font-['Space_Grotesk'] text-[30px] font-semibold tracking-[-0.02em] text-[#102a28]">Technology stack</h2>
-              <p className="mt-4 max-w-[760px] text-[15px] leading-[1.8] text-[#5a6a67]">The tools and platforms used to deliver this solution.</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                {study.techStack.map((t) => (
-                  <span key={t} className="inline-flex items-center rounded-full border border-[#d9e6e1] bg-[#f6f3ea] px-4 py-2 text-[13px] font-medium text-[#1f3a36]">{t}</span>
-                ))}
-              </div>
-            </section>
-
-            <figure className="rounded-[14px] border border-[#e7dfcb] bg-[#f6f3ea] px-6 py-8 sm:px-8">
-              <div className="text-[#0f7a73]" aria-hidden="true">
-                <svg viewBox="0 0 24 24" className="h-8 w-8" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-              </div>
-              <blockquote className="mt-4 text-[22px] leading-[1.65] tracking-[-0.01em] text-[#102a28]">“{study.quote.text}”</blockquote>
-              <figcaption className="mt-5 flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0f3d39] text-[12px] font-semibold text-white">{study.quote.author.split(' ').map((n) => n[0]).slice(0, 2).join('')}</span>
-                <span>
-                  <span className="block text-[14px] font-semibold text-[#102a28]">{study.quote.author}</span>
-                  <span className="block text-[13px] text-[#5a6a67]">{study.quote.role}</span>
-                </span>
-              </figcaption>
-            </figure>
+    <div className="bg-[#f8f9f9] pt-[96px] text-[#23282a] sm:pt-[104px]" style={{ fontFamily: '"Fira Sans", system-ui, sans-serif' }}>
+      <div className="mx-auto w-full max-w-[1680px] px-6 sm:px-10 lg:px-16 xl:px-24">
+        <article aria-label="Case study overview" className="border-b border-[#d9dddd] pb-12 pt-6 sm:pt-8 lg:pb-16 lg:pt-10">
+          <div className="mb-6 flex flex-col gap-3 sm:mb-8">
+            <button
+              onClick={() => onNavigate('case-studies')}
+              className="inline-flex w-fit items-center gap-2 text-[13px] font-medium text-[#5f6769] transition hover:text-[#0d8a8f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d8a8f] focus-visible:ring-offset-2"
+            >
+              <span aria-hidden="true">←</span>
+              Back to Case Studies
+            </button>
+            <h1 className="max-w-[920px] text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#23282a] sm:text-[36px] lg:text-[42px]">
+              {study.title}
+            </h1>
           </div>
 
-          <aside className="space-y-5 lg:sticky lg:top-6">
-            <div className="rounded-[14px] border border-[#e7dfcb] bg-[#f6f3ea] p-[22px]">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#344a46]">At a glance</p>
-              <dl className="mt-4 space-y-3 text-[14px]">
-                <div className="flex justify-between gap-4 border-b border-[#e7dfcb] pb-3"><dt className="text-[#5a6a67]">Client</dt><dd className="text-right font-medium text-[#102a28]">{study.client}</dd></div>
-                <div className="flex justify-between gap-4 border-b border-[#e7dfcb] pb-3"><dt className="text-[#5a6a67]">Industry</dt><dd className="text-right font-medium text-[#102a28]">{study.industry}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-[#5a6a67]">Service</dt><dd className="text-right font-medium text-[#102a28]">{study.service}</dd></div>
-              </dl>
+          <div className="relative lg:py-6">
+            <div
+              className="pointer-events-none absolute inset-y-2.5 left-5 right-5 z-10 hidden border border-[#23282a] lg:block"
+              aria-hidden="true"
+            />
+
+            <div className="relative h-[240px] overflow-hidden bg-[#dfe6e6] sm:h-[360px] lg:h-[440px] xl:h-[470px]">
+              <Img src={cover} alt={heroAlt} eager className="h-full w-full object-cover object-center" />
             </div>
-            <div className="overflow-hidden rounded-[14px] border border-[#0f3d39] bg-[#0f3d39] text-white">
-              <div className="h-[130px] w-full overflow-hidden bg-[#1a4f4a]"><Img src={`${import.meta.env.BASE_URL}images/team-collaboration.jpg`} alt="Nexora team collaborating on strategy" className="h-full w-full object-cover opacity-90" /></div>
-              <div className="p-[22px]">
-                <p className="font-['Space_Grotesk'] text-[24px] font-semibold leading-[1.2] tracking-[-0.01em] text-white">Want results like this?</p>
-                <p className="mt-3 text-[14px] leading-[1.75] text-[#d7e7e4]">Let&apos;s map the right strategy, system, and growth plan for your business.</p>
-                <button onClick={onBookCall} className="mt-5 inline-flex items-center justify-center rounded-[10px] bg-[#e3c88f] px-5 py-3 text-[14px] font-semibold text-[#1f2a1f] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ead59f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3c88f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f3d39] motion-reduce:transition-none motion-reduce:hover:translate-y-0">Book a strategy call</button>
+
+            <div className="relative z-20 bg-[rgba(11,108,115,0.92)] px-6 py-7 text-white shadow-[0_12px_34px_rgba(16,42,40,0.14)] sm:px-8 sm:py-8 lg:absolute lg:inset-y-0 lg:right-4 lg:flex lg:w-[410px] lg:flex-col lg:justify-center lg:px-9 lg:py-8 xl:w-[440px]">
+              <p className="text-[12px] font-medium tracking-[0.02em] text-[#d7f2f2]">
+                Case Studies / {study.service}
+              </p>
+              <p className="mt-3 text-[30px] font-bold uppercase leading-[1.08] tracking-[-0.01em] text-white sm:text-[34px] xl:text-[38px]">
+                {title.name}
+                <br />
+                Case Study
+              </p>
+              <span className="mt-4 block h-[3px] w-12 bg-[#14e8c4]" aria-hidden="true" />
+              <p className="mt-4 max-w-[42ch] text-[14px] leading-[1.68] text-white/95 sm:text-[15px] lg:max-w-none">{intro}</p>
+
+              {(study.client || study.industry || study.service) ? (
+                <dl className="mt-7 border-t border-white/20 text-[13px]">
+                  {study.client ? (
+                    <div className="flex items-center justify-between gap-4 border-b border-white/20 py-2.5">
+                      <dt className="text-white/75">Client</dt>
+                      <dd className="text-right font-semibold text-white">{study.client}</dd>
+                    </div>
+                  ) : null}
+                  {study.industry ? (
+                    <div className="flex items-center justify-between gap-4 border-b border-white/20 py-2.5">
+                      <dt className="text-white/75">Industry</dt>
+                      <dd className="text-right font-semibold text-white">{study.industry}</dd>
+                    </div>
+                  ) : null}
+                  {study.service ? (
+                    <div className="flex items-center justify-between gap-4 border-b border-white/20 py-2.5">
+                      <dt className="text-white/75">Service</dt>
+                      <dd className="text-right font-semibold text-white">{study.service}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+              ) : null}
+            </div>
+          </div>
+
+          <section className="pt-10 lg:pt-14">
+            <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
+              <div className="max-w-[760px]">
+                <h2 className="text-[34px] font-semibold leading-[1.2] text-[#23282a] sm:text-[40px]">Overview</h2>
+                <div className="mt-6 space-y-4 text-[15px] leading-[1.85] text-[#5f6769]">
+                  {overview.map((p, i) => <p key={i}>{p}</p>)}
+                </div>
+              </div>
+              <div className="max-w-[760px] lg:pt-16">
+                <div className="space-y-4 text-[15px] leading-[1.85] text-[#5f6769]">
+                  {overviewSide.map((p, i) => <p key={i}>{p}</p>)}
+                </div>
               </div>
             </div>
-          </aside>
-        </div>
+          </section>
+        </article>
+
+        <article aria-label="Case study details" className="py-12 lg:py-16">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
+            <div className="max-w-[760px]">
+              <h2 className="text-[34px] font-semibold leading-[1.2] text-[#23282a] sm:text-[40px]">Challenge</h2>
+              {challengeIntro ? <p className="mt-4 text-[15px] leading-[1.85] text-[#5f6769]">{challengeIntro}</p> : null}
+              {challengePoints.length > 0 ? (
+                <ol className="mt-8 list-none">
+                  {challengePoints.map((point, i) => (
+                    <li key={point.title} className="flex gap-4 border-b border-[#d5d8d9] py-4 last:border-b-0 sm:gap-5">
+                      <span className={`grid h-[84px] w-12 flex-none place-items-center text-[28px] font-semibold text-white ${i === 0 ? 'bg-[#0d8a8f]' : i === 1 ? 'bg-[#3a3f40]' : 'bg-[#a5aaab]'}`}>{i + 1}</span>
+                      <div className="pt-1">
+                        <h3 className="mb-1.5 text-[20px] font-semibold leading-[1.25] text-[#0d8a8f]">{point.title}</h3>
+                        <p className="text-[14px] leading-[1.75] text-[#5f6769]">{point.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="mt-6 text-[15px] leading-[1.85] text-[#5f6769]">{study.challenge}</p>
+              )}
+
+              <section className="mt-10 bg-[#0d8a8f] px-6 py-8 text-white sm:px-8 sm:py-9">
+                <h2 className="text-[34px] font-semibold leading-[1.2] text-white sm:text-[40px]">Results</h2>
+                <p className="mt-5 max-w-[680px] text-[15px] leading-[1.85] text-white/95">{study.outcome}</p>
+                {resultMetrics.length > 0 ? (
+                  <div className="mt-8 grid gap-6 sm:grid-cols-2">
+                    {resultMetrics.map((metric, idx) => (
+                      <div key={metric.label} className="flex items-center gap-4 text-white">
+                        {idx === 0 ? (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-12 w-12 shrink-0 border-2 border-white p-2">
+                            <path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v5M8 20h8" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-12 w-12 shrink-0 border-2 border-white p-2">
+                            <path d="M3 17l6-6 4 4 8-8" />
+                            <path d="M15 7h6v6" />
+                          </svg>
+                        )}
+                        <div>
+                          <b className="block text-[36px] font-bold leading-none sm:text-[40px]">{metric.stat}</b>
+                          <span className="mt-1.5 block text-[14px] font-medium leading-snug text-white/95">{metric.label}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </section>
+            </div>
+
+            <div className="max-w-[760px]">
+              <figure className="mb-8 overflow-hidden bg-[#dfe6e6]">
+                <Img src={solutionImage} alt={solutionImageAlt} className="aspect-[16/8] h-full w-full object-cover" />
+              </figure>
+              <h2 className="text-[34px] font-semibold leading-[1.2] text-[#23282a] sm:text-[40px]">Solution</h2>
+              {solutionIntro ? <p className="mt-4 text-[15px] leading-[1.85] text-[#5f6769]">{solutionIntro}</p> : <p className="mt-4 text-[15px] leading-[1.85] text-[#5f6769]">{study.solution}</p>}
+              {solutionSteps.length > 0 ? (
+                <ol className="mt-8 list-none">
+                  {solutionSteps.map((step, i) => (
+                    <li key={step.title} className="flex gap-4 border-b border-[#d5d8d9] py-4 last:border-b-0 sm:gap-5">
+                      <span className={`grid h-[84px] w-12 flex-none place-items-center text-[28px] font-semibold text-white ${i === 0 ? 'bg-[#0d8a8f]' : i === 1 ? 'bg-[#3a3f40]' : 'bg-[#a5aaab]'}`}>{i + 1}</span>
+                      <div className="pt-1">
+                        <h3 className="mb-1.5 text-[20px] font-semibold leading-[1.25] text-[#0d8a8f]">{step.title}</h3>
+                        <p className="text-[14px] leading-[1.75] text-[#5f6769]">{step.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              <div className="mt-6 space-y-4">
+                {solutionExtra.map((p, i) => <p key={i} className="text-[15px] leading-[1.85] text-[#5f6769]">{p}</p>)}
+                {tools ? <p className="text-[15px] leading-[1.85] text-[#5f6769]">{tools}</p> : null}
+                {!hasStructured && study.approach ? <p className="text-[15px] leading-[1.85] text-[#5f6769]"><span className="font-semibold text-[#23282a]">Approach:</span> {study.approach}</p> : null}
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <section className="border-t border-[#ece8df] bg-white py-16">
-        <div className="mx-auto w-full max-w-[1240px] px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#00514f]">More work</p>
-              <h2 className="mt-3 font-['Space_Grotesk'] text-[32px] font-semibold tracking-[-0.02em] text-[#102a28]">Related case studies</h2>
-            </div>
-            <button onClick={() => onNavigate('case-studies')} className="inline-flex items-center gap-2 rounded-sm text-[14px] font-semibold text-[#0f3d39] underline decoration-[#b9d7cf] underline-offset-4 hover:decoration-[#0f3d39] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f3d39] focus-visible:ring-offset-2">View all</button>
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {related.map((r) => (
-              <button key={r.id} onClick={() => onNavigate('case-studies', r.id)} className="group overflow-hidden rounded-[16px] border border-[#e7dfcb] bg-[#fbfaf7] text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(16,42,40,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f3d39] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <div className="aspect-[4/3] overflow-hidden bg-[#e8efe9]">
-                  <Img src={coverFor(r.id)} alt={`${r.title} visual`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
-                </div>
-                <div className="p-5">
-                  <h3 className="font-['Space_Grotesk'] text-[22px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#102a28] group-hover:text-[#0f3d39]">{r.title}</h3>
-                </div>
-              </button>
-            ))}
+      <div className="border-t border-[#cfd5d5] bg-[#d6d8d9]">
+        <div className="mx-auto grid w-full max-w-[1680px] gap-6 px-6 py-8 sm:px-10 md:grid-cols-2 md:items-center lg:px-16 xl:px-24">
+          <p className="text-[14px] leading-[1.7] text-[#23282a]">Global Delivery: US · UK · Europe · APAC</p>
+          <div className="md:justify-self-end">
+            <button onClick={() => onNavigate('contact')} className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d8a8f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#d6d8d9]">
+              <span className="block text-[18px] font-semibold text-[#23282a]">Start a conversation</span>
+              <span className="mt-1 block text-[24px] font-semibold leading-[1.2] text-[#0d8a8f]">Contact Nexora</span>
+            </button>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }
-
 function serviceIcon(service: string) {
   if (service.includes('Tech')) return 'code' as const;
   if (service.includes('AI')) return 'spark' as const;
@@ -224,7 +281,7 @@ export function CaseStudiesPage({ slug, onNavigate, onBookCall }: PageProps) {
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }); }, [slug]);
 
   const study = slug ? caseStudies.find((c) => c.id === slug) : null;
-  if (slug && study) return <CaseStudyDetail study={study} onNavigate={onNavigate} onBookCall={onBookCall} />;
+  if (slug && study) return <CaseStudyDetail study={study} onNavigate={onNavigate} />;
   if (slug && !study) {
     return (
       <div className="bg-white px-6 py-24 text-[#102a28]"><div className="mx-auto max-w-[720px] text-center"><p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#00514f]">404</p><h1 className="mt-4 font-['Space_Grotesk'] text-4xl font-semibold tracking-[-0.02em]">Case study not found</h1><p className="mt-4 text-[15px] leading-7 text-[#5a6a67]">The case study you&apos;re looking for doesn&apos;t exist or may have moved.</p><button onClick={() => onNavigate('case-studies')} className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#0f3d39] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0b2f2c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f3d39] focus-visible:ring-offset-2">Back to case studies</button></div></div>
@@ -255,10 +312,7 @@ export function CaseStudiesPage({ slug, onNavigate, onBookCall }: PageProps) {
             </p>
             <h1 className="mt-5 font-heading text-[38px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[50px] lg:text-[60px]">
               Proven outcomes across{' '}
-              <span
-                className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
-                style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-              >
+              <span className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]" style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}>
                 software, AI &amp; growth.
               </span>
             </h1>
@@ -361,3 +415,5 @@ export function CaseStudiesPage({ slug, onNavigate, onBookCall }: PageProps) {
     </div>
   );
 }
+
+

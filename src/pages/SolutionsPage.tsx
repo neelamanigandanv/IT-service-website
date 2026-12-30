@@ -904,7 +904,7 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
   return (
     <div className="bg-[#FBF8F1] text-[#12332F]">
       {/* 2. Hero (Full-Bleed Dark Teal + Frosted-Glass Background) */}
-      <section className="relative isolate flex min-h-[calc(100svh-84px)] items-center overflow-hidden bg-[#042423] text-white lg:h-[calc(100svh-84px)] lg:min-h-[540px] lg:max-h-[780px]">
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#042423] pt-[96px] pb-10 text-white lg:h-[100svh] lg:min-h-[640px] lg:max-h-[860px] lg:pt-[96px] lg:pb-10">
         {/* Full-bleed background image on desktop */}
         <img
           src={`${import.meta.env.BASE_URL}images/solutions-hero-bg.jpg`}
@@ -938,14 +938,14 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 onClick={onBookCall}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#F7E6CD] px-6 py-3 text-[14px] font-semibold text-[#0F3D39] shadow-[0_10px_24px_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FE3C1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#042423]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[8px] bg-[#F7E6CD] px-6 py-3 text-[14px] font-semibold text-[#0F3D39] shadow-[0_10px_24px_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FE3C1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#042423]"
               >
                 <span>Start a Conversation</span>
                 <Icon name="arrow" className="h-4 w-4" />
               </button>
               <button
                 onClick={() => scrollToId('track-01')}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-white/60 bg-transparent px-6 py-3 text-[14px] font-medium text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FE3C1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#042423]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[8px] border border-white/60 bg-transparent px-6 py-3 text-[14px] font-medium text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FE3C1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#042423]"
               >
                 <span>Explore the Tracks</span>
                 <Icon name="arrow" className="h-4 w-4" />

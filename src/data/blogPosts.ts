@@ -31,6 +31,8 @@ export interface BlogPost {
   sections: PostSection[];
   takeaways: string[];
   cta: { text: string; button: string };
+  sidebarNote?: string;
+  talkLinkLabel?: string;
 }
 
 const author = {
@@ -118,6 +120,8 @@ export const posts: BlogPost[] = [
       text: "Want a clear picture of what is slowing you down? Book a free operational bottleneck audit with our consulting team.",
       button: "Book a free audit",
     },
+    sidebarNote: "We help companies find the bottlenecks holding back growth and build practical plans to remove them.",
+    talkLinkLabel: "Talk to Nexora about your bottleneck",
   },
   {
     slug: "custom-software-vs-off-the-shelf",
@@ -585,7 +589,6 @@ export function formatPostDate(iso: string): string {
   const d = new Date(iso + "T00:00:00");
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
-
 
 
 

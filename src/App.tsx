@@ -1574,8 +1574,6 @@ export function App() {
 
   const [activePillar, setActivePillar] = useState(0);
 
-  const [pausedPillar, setPausedPillar] = useState(false);
-
   const [activeStoryIndex, setActiveStoryIndex] = useState(0);
 
   const activeStory = stories[activeStoryIndex];
@@ -1584,7 +1582,7 @@ export function App() {
 
   useEffect(() => {
 
-    if (currentPage !== 'home' || pausedPillar) return;
+    if (currentPage !== 'home') return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1594,11 +1592,11 @@ export function App() {
 
       setActivePillar((i) => (i + 1) % 4);
 
-    }, 6000);
+    }, 4000);
 
     return () => window.clearInterval(id);
 
-  }, [currentPage, pausedPillar, activePillar]);
+  }, [currentPage, activePillar]);
 
   const [engagement, setEngagement] = useState("Let's explore together");
 
@@ -1872,7 +1870,7 @@ export function App() {
 
       {/* Main View Router */}
 
-      <main className={currentPage === 'home' || currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting' || currentPage === 'case-studies' || (currentPage === 'blog' && !blogSlug) || currentPage === 'about-us' || currentPage === 'contact' || currentPage === 'what-we-do-overview' ? '' : 'pt-[84px]'}>
+      <main className={currentPage === 'home' || currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting' || currentPage === 'case-studies' || (currentPage === 'blog' && !blogSlug) || currentPage === 'about-us' || currentPage === 'contact' || currentPage === 'what-we-do-overview' || currentPage === 'solutions' ? '' : 'pt-[84px]'}>
 
         {currentPage === 'home' && (
 
@@ -1900,11 +1898,13 @@ export function App() {
                     <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
                     <span>STRATEGY · ENGINEERING · AUTOMATION · GROWTH</span>
                   </p>
-                  <h1 className="mt-6 font-heading text-[34px] font-medium leading-[1.15] tracking-[-0.025em] text-white sm:text-[44px] lg:text-[48px] xl:text-[54px]">
-                    <span className="hero-reveal block" style={{ animationDelay: '120ms' }}>Integrated Growth Systems for Forward-Looking Companies{' '}</span>
+                  <h1 className="mt-6 max-w-[980px] font-heading text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[52px] xl:text-[58px]">
+                    <span className="hero-reveal block [text-wrap:balance]" style={{ animationDelay: '120ms' }}>
+                      Integrated Growth Systems for Forward-Looking Companies
+                    </span>
                     <span
-                      className="hero-reveal inline-block font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
-                      style={{ animationDelay: '260ms', fontFamily: "'Instrument Serif', Georgia, serif" }}
+                      className="hero-reveal mt-1 block [text-wrap:balance] text-[#F7EAD2] sm:mt-2"
+                      style={{ animationDelay: '260ms' }}
                     >
                       To Accelerate Execution.
                     </span>
@@ -2011,8 +2011,6 @@ export function App() {
 
                       setActivePillar(next);
 
-                      setPausedPillar(true);
-
                       document.getElementById(`tab-${pillars[next].id}`)?.focus();
 
                     }}
@@ -2040,7 +2038,7 @@ export function App() {
 
                           tabIndex={active ? 0 : -1}
 
-                          onClick={() => { setActivePillar(i); setPausedPillar(true); }}
+                          onClick={() => { setActivePillar(i); }}
 
                           className={`group relative flex min-w-[270px] flex-[0_0_auto] snap-start items-start gap-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 lg:min-w-0 lg:flex-1 ${active ? 'text-ink' : 'text-muted'}`}
                         >
@@ -2080,14 +2078,6 @@ export function App() {
                     aria-labelledby={`tab-${current.id}`}
 
                     className="min-w-0"
-
-                    onMouseEnter={() => setPausedPillar(true)}
-
-                    onMouseLeave={() => setPausedPillar(false)}
-
-                    onFocusCapture={() => setPausedPillar(true)}
-
-                    onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPausedPillar(false); }}
 
                   >
 
@@ -2178,32 +2168,20 @@ export function App() {
                                 {pillars.map((p, i) => (
 
                                   <button
-
                                     key={p.id}
-
-                                    onClick={() => { setActivePillar(i); setPausedPillar(true); }}
-
+                                    onClick={() => { setActivePillar(i); }}
                                     aria-label={`Show ${p.name}`}
-
-                                    className="group/seg relative h-[3px] flex-1 overflow-hidden rounded-[2px] bg-white"
-
+                                    className="group/seg relative h-[3px] flex-1 overflow-hidden rounded-[2px] bg-white/60"
                                   >
-
                                     <span
-
                                       className="absolute inset-y-0 left-0 bg-accent"
-
                                       style={{
-                                        width: reduce && i === activePillar ? '100%' : '0%',
+                                        width: i < activePillar || (reduce && i === activePillar) ? '100%' : '0%',
                                       }}
                                     />
-
                                     {i === activePillar && !reduce && (
-
-                                      <span className="absolute inset-y-0 left-0 bg-accent" style={{ animation: 'coreProgress 6s linear forwards', animationPlayState: pausedPillar ? 'paused' : 'running' }} />
-
+                                      <span className="absolute inset-y-0 left-0 bg-accent" style={{ animation: 'coreProgress 4s linear forwards' }} />
                                     )}
-
                                   </button>
 
                                 ))}

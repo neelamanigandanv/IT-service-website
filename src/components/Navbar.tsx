@@ -59,7 +59,8 @@ export function Navbar({ currentPage, onNavigate, onBookCall, hasDarkHero = fals
     'digital-growth',
   ].includes(currentPage);
   const isInsightsActive = ['blog', 'case-studies'].includes(currentPage);
-  const useLightHeaderContent = (hasDarkHero || currentPage === 'home' || currentPage === 'what-we-do-overview' || currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting' || currentPage === 'case-studies' || currentPage === 'careers' || currentPage === 'about-us') && !scrolled;
+  const isCaseStudyDetail = currentPage === 'case-studies' && !!(window.location.pathname.match(/\/case-studies\/[^/]+\/?$/));
+  const useLightHeaderContent = (hasDarkHero || currentPage === 'home' || currentPage === 'what-we-do-overview' || currentPage === 'tech-engineering' || currentPage === 'ai-automation' || currentPage === 'digital-growth' || currentPage === 'business-growth-consulting' || currentPage === 'solutions' || (currentPage === 'case-studies' && !isCaseStudyDetail) || currentPage === 'careers' || currentPage === 'about-us') && !scrolled;
   const isAboutHero = currentPage === 'about-us' && !scrolled;
   const activeNavLink = isAboutHero ? 'text-[#2de0c4]' : useLightHeaderContent ? 'text-[#12E6C8]' : 'text-accent';
   const inactiveNavLink = isAboutHero ? 'text-white hover:text-[#2de0c4]' : useLightHeaderContent ? 'text-white/90 hover:text-[#12E6C8]' : 'text-ink hover:text-accent';
@@ -87,7 +88,6 @@ export function Navbar({ currentPage, onNavigate, onBookCall, hasDarkHero = fals
         </button>
 
         <nav aria-label="Main navigation" className="hidden flex-1 items-center justify-center gap-6 xl:gap-8 lg:flex">
-          <button onClick={() => handleLinkClick('home')} className={`flex min-h-11 items-center text-[18px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'home' ? activeNavLink : inactiveNavLink}`}>Home</button>
           <div ref={whatWeDoRef} className="relative" onMouseEnter={() => setWhatWeDoOpen(true)} onMouseLeave={() => setWhatWeDoOpen(false)}>
             <button onClick={() => setWhatWeDoOpen(!whatWeDoOpen)} aria-expanded={whatWeDoOpen} aria-haspopup="true" className={`flex min-h-11 items-center gap-1.5 text-[18px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${isWhatWeDoActive ? activeNavLink : inactiveNavLink}`}>
               <span>What We Do</span>
@@ -161,7 +161,6 @@ export function Navbar({ currentPage, onNavigate, onBookCall, hasDarkHero = fals
       {mobileOpen && (
         <nav aria-label="Mobile navigation" className="max-h-[85vh] overflow-y-auto border-t border-line bg-ivory px-6 pb-6 pt-3 lg:hidden">
           <div className="space-y-1">
-            <button onClick={() => handleLinkClick('home')} className={`flex min-h-12 w-full items-center justify-between border-b border-line text-sm font-medium ${currentPage === 'home' ? 'text-accent font-semibold' : 'text-ink'}`}><span>Home</span></button>
             <div className="border-b border-line py-2">
               <button onClick={() => setMobileWhatWeDoOpen(!mobileWhatWeDoOpen)} className="flex min-h-11 w-full items-center justify-between text-sm font-semibold text-ink">
                 <span className="flex items-center gap-2"><Icon name="layers" className="h-4 w-4 text-accent" />What We Do</span>

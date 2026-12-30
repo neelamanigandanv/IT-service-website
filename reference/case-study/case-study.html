@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study detail layout</title>
+<meta name="claude:search" content="A two page case study brochure layout on a web page. Page one has a photo band with a teal title block and an overview. Page two has numbered challenge and solution lists, a results box and a contact footer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--teal:#0d8a8f;--dark:#3a3f40;--grey:#a5aaab;--ink:#23282a;--soft:#6d7375;--paper:#f8f9f9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e4e5e6;color:var(--ink);font:400 12.5px/1.62 "Fira Sans",system-ui,sans-serif;padding:40px 12px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{line-height:1.2}
+h2{font-size:34px;font-weight:600}
+p{color:var(--soft)}
+p+p{margin-top:12px}
+.sheet{width:100%;max-width:804px;margin:0 auto 40px;background:var(--paper);box-shadow:0 8px 34px rgb(0 0 0/.16);display:flex;flex-direction:column}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:0 68px}
+
+/* page 1 */
+.one{min-height:1060px}
+.head{height:136px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 68px}
+.logo{display:flex;align-items:center;gap:12px;font-size:32px;font-weight:700;line-height:.9;letter-spacing:-.02em}
+.logo b{width:48px;height:48px;border-radius:10px;background:#14e8c4;color:#0f3d38;display:grid;place-items:center;font-size:23px}
+.logo i{font-style:normal;color:var(--teal)}
+.logo small{display:flex;justify-content:space-between;font-size:8.5px;line-height:1;font-weight:600;letter-spacing:0;margin-top:7px;color:var(--soft)}
+.url{font-size:15px;font-weight:600;line-height:1}
+.hero{position:relative;height:468px}
+.hero figure{position:absolute;left:0;right:0;top:34px;height:400px}
+.frame{position:absolute;left:68px;right:380px;top:10px;bottom:10px;border:2px solid var(--ink);border-right:0}
+.block{position:absolute;right:68px;top:0;bottom:0;width:312px;background:rgb(13 126 133/.88);color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center}
+.block h1::after{content:"";display:block;width:56px;height:4px;background:#14e8c4;margin-top:20px}
+.block h1{font-size:36px;font-weight:600;text-transform:uppercase}
+.block p{color:#fff;margin-top:24px;font-size:14.5px}
+.over{padding-top:52px;padding-bottom:56px}
+.over h2{margin-bottom:22px}
+.over figure{height:150px;margin-top:24px}
+
+/* page 2 */
+.two{min-height:1040px}
+.two .cols{padding-top:56px;padding-bottom:30px;flex:1}
+.two h2{margin-bottom:10px}
+ol{list-style:none;margin-top:18px}
+li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #d5d8d9}
+li:last-child{border:0}
+.n{flex:none;width:44px;height:80px;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:28px;font-weight:600}
+li:nth-child(2) .n{background:var(--dark)}
+li:nth-child(3) .n{background:var(--grey)}
+li h3{color:var(--teal);font-size:18px;font-weight:600;margin-bottom:4px}
+li p{font-size:11.5px;line-height:1.55}
+.results{background:var(--teal);padding:28px 24px;margin-top:18px}
+.results h2{color:#fff}
+.results p{color:#fff}
+.stat{display:flex;align-items:center;gap:16px;margin-top:22px;color:#fff}
+.stat svg{width:48px;height:48px;border:2px solid #fff;padding:8px}
+.stat b{display:block;font-size:38px;line-height:1;font-weight:700}
+.stat span{font-weight:500}
+.shot{height:164px;margin-bottom:32px}
+.sol ol{margin:14px 0}
+footer{margin-top:auto;background:#d6d8d9;display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:26px 68px 34px;align-items:center}
+footer p{color:var(--ink)}
+footer .call{font-size:18px;font-weight:600}
+footer .call b{display:block;color:var(--teal);font-size:24px;line-height:1.2}
+.note{max-width:804px;margin:0 auto;text-align:center;font-size:12px}
+
+@media(max-width:760px){
+  body{padding:0;font-size:14px}
+  .sheet{margin-bottom:16px}
+  .one,.two{min-height:0}
+  .head{height:auto;padding:24px 20px;flex-wrap:wrap}
+  .hero{height:auto}
+  .hero figure{position:static;height:220px}
+  .frame{display:none}
+  .block{position:static;width:auto;padding:30px 20px}
+  .block p{margin-top:18px;font-size:14px}
+  .cols,footer{grid-template-columns:1fr;padding-left:20px;padding-right:20px;gap:28px}
+  li p{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<main>
+  <article class="sheet one" aria-label="Page 1">
+    <header class="head">
+      <div class="logo"><b>n/</b><div>nexora<i>.</i><small aria-label="Growth systems"><span aria-hidden="true">G</span><span aria-hidden="true">R</span><span aria-hidden="true">O</span><span aria-hidden="true">W</span><span aria-hidden="true">T</span><span aria-hidden="true">H</span><span aria-hidden="true">&nbsp;</span><span aria-hidden="true">S</span><span aria-hidden="true">Y</span><span aria-hidden="true">S</span><span aria-hidden="true">T</span><span aria-hidden="true">E</span><span aria-hidden="true">M</span><span aria-hidden="true">S</span></small></div></div>
+      <span class="url">www.yourdomain.com</span>
+    </header>
+    <div class="hero">
+      <figure><img src="img/hero.jpg" alt="Laptop and glass screen showing growth charts"></figure>
+      <div class="frame"></div>
+      <div class="block">
+        <h1>ShopPulse<br>Case Study</h1>
+        <p>Conversion rate and revenue scaling for a B2B and B2C e-commerce brand. We rebuilt the path from paid traffic to qualified purchases and gave the team data they can trust.</p>
+      </div>
+    </div>
+    <section class="over">
+      <div class="cols">
+        <div>
+          <h2>Overview</h2>
+          <p>ShopPulse had strong brand traffic but weak revenue efficiency. Paid spend was rising, conversion paths were fragmented across devices, and the team lacked a reliable view of which channels and messages actually drove qualified purchases.</p>
+          <p>The brand did not need more visitors first. It needed to understand what visitors did after they arrived, where they left, and which spend was bringing buyers rather than clicks.</p>
+          <p>Our work covered ads, landing pages, product flows, checkout and analytics, so that each stage of the journey could be measured and improved together.</p>
+        </div>
+        <div style="padding-top:64px">
+          <p>We ran a full-funnel audit across ads, landing pages, checkout and analytics. Using session replay, cohort analysis and attribution modeling, we identified drop-off points and misaligned spend.</p>
+          <p>We then prioritized experiments by revenue impact and implementation effort, so the changes most likely to matter went live first.</p>
+          <figure><img src="img/laptop.jpg" alt="Analytics dashboard on a laptop"></figure>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <article class="sheet two" aria-label="Page 2">
+    <div class="cols">
+      <div>
+        <h2>Challenge</h2>
+        <p>Traffic was not the problem. Turning it into revenue was. Three issues were holding growth back and making each budget decision harder than it needed to be.</p>
+        <ol>
+          <li><span class="n">1</span><div><h3>Rising paid spend</h3><p>Costs kept going up while revenue efficiency stayed weak, so extra budget did not bring matching returns.</p></div></li>
+          <li><span class="n">2</span><div><h3>Fragmented journeys</h3><p>Conversion paths broke apart across devices, and buyers dropped off between discovery and checkout.</p></div></li>
+          <li><span class="n">3</span><div><h3>Unclear attribution</h3><p>The team had no reliable view of which channels and messages drove qualified purchases.</p></div></li>
+        </ol>
+        <section class="results">
+          <h2>Results</h2>
+          <p>ShopPulse increased conversion rate by 3.2x, lowered cost per acquisition by 35% and grew qualified pipeline by 220% year over year.</p>
+          <p>The new growth system attributed $14M in Q1 revenue and gave the team a repeatable playbook for scaling.</p>
+          <div class="stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v5M8 20h8"/></svg>
+            <div><b>3.2x</b><span>Conversion Rate Increase</span></div>
+          </div>
+        </section>
+      </div>
+      <div class="sol">
+        <figure class="shot"><img src="img/screen.jpg" alt="Glass screen with rising line charts"></figure>
+        <h2>Solution</h2>
+        <p>A connected growth system from first click to revenue, combining better pages, structured testing and clean measurement.</p>
+        <ol>
+          <li><span class="n">1</span><div><h3>Performance-focused UX</h3><p>We rebuilt key landing and product flows to make the next step clear on every device.</p></div></li>
+          <li><span class="n">2</span><div><h3>CRO experimentation</h3><p>We introduced a testing program, ranked by revenue impact and effort, to learn from real visitor behaviour.</p></div></li>
+          <li><span class="n">3</span><div><h3>Campaigns &amp; attribution</h3><p>We restructured paid campaigns around high-intent audiences and connected ad spend to pipeline and revenue.</p></div></li>
+        </ol>
+        <p>A clean analytics and attribution setup meant that decisions were based on trusted data rather than separate reports that did not agree.</p>
+        <p>Tools used: Next.js, TypeScript, GA4, Google Tag Manager, BigQuery, Looker Studio, HubSpot, Google Ads and Meta Ads.</p>
+      </div>
+    </div>
+    <footer>
+      <p>Global Delivery: US · UK · Europe · APAC<br>hello@yourdomain.com</p>
+      <p class="call">Call Us<b>+00 000 000 0000</b></p>
+    </footer>
+  </article>
+</main>
+<p class="note">Added text is draft copy. Domain, email and phone number are placeholders.</p>
+</body>
+</html>

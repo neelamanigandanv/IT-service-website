@@ -305,6 +305,40 @@ export const caseStudies: CaseStudy[] = [
       author: 'Elena Rodriguez',
       role: 'VP of Marketing, ShopPulse',
     },
+    detailHeroImage: `${import.meta.env.BASE_URL}images/case-study/shoppulse-hero.jpg`,
+    detailHeroImageAlt: 'Laptop and glass screen showing growth charts',
+    detailIntro:
+      'Conversion rate and revenue scaling for a B2B and B2C e-commerce brand. We rebuilt the path from paid traffic to qualified purchases and gave the team data they can trust.',
+    overviewParagraphs: [
+      'ShopPulse had strong brand traffic but weak revenue efficiency. Paid spend was rising, conversion paths were fragmented across devices, and the team lacked a reliable view of which channels and messages actually drove qualified purchases.',
+      'The brand did not need more visitors first. It needed to understand what visitors did after they arrived, where they left, and which spend was bringing buyers rather than clicks.',
+      'Our work covered ads, landing pages, product flows, checkout and analytics, so that each stage of the journey could be measured and improved together.',
+    ],
+    overviewSideParagraphs: [
+      'We ran a full-funnel audit across ads, landing pages, checkout and analytics. Using session replay, cohort analysis and attribution modeling, we identified drop-off points and misaligned spend.',
+      'We then prioritized experiments by revenue impact and implementation effort, so the changes most likely to matter went live first.',
+    ],
+    overviewImage: `${import.meta.env.BASE_URL}images/case-study/shoppulse-laptop.jpg`,
+    overviewImageAlt: 'Analytics dashboard on a laptop',
+    challengeIntro:
+      'Traffic was not the problem. Turning it into revenue was. Three issues were holding growth back and making each budget decision harder than it needed to be.',
+    challengePoints: [
+      { title: 'Rising paid spend', text: 'Costs kept going up while revenue efficiency stayed weak, so extra budget did not bring matching returns.' },
+      { title: 'Fragmented journeys', text: 'Conversion paths broke apart across devices, and buyers dropped off between discovery and checkout.' },
+      { title: 'Unclear attribution', text: 'The team had no reliable view of which channels and messages drove qualified purchases.' },
+    ],
+    solutionIntro:
+      'A connected growth system from first click to revenue, combining better pages, structured testing and clean measurement.',
+    solutionSteps: [
+      { title: 'Performance-focused UX', text: 'We rebuilt key landing and product flows to make the next step clear on every device.' },
+      { title: 'CRO experimentation', text: 'We introduced a testing program, ranked by revenue impact and effort, to learn from real visitor behaviour.' },
+      { title: 'Campaigns & attribution', text: 'We restructured paid campaigns around high-intent audiences and connected ad spend to pipeline and revenue.' },
+    ],
+    solutionExtra: [
+      'A clean analytics and attribution setup meant that decisions were based on trusted data rather than separate reports that did not agree.',
+    ],
+    solutionImage: `${import.meta.env.BASE_URL}images/case-study/shoppulse-screen.jpg`,
+    solutionImageAlt: 'Glass screen with rising line charts',
   },
   {
     id: 'vanguard-consulting',

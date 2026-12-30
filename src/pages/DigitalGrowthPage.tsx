@@ -447,16 +447,16 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================================
           01 — HERO SECTION
           ========================================================================= */}
-      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#06241F] text-white pt-[96px] pb-10 lg:h-[100svh] lg:min-h-[640px] lg:max-h-[820px] lg:pt-[96px] lg:pb-10">
+      <section className="relative isolate flex min-h-[100svh] items-stretch overflow-hidden bg-[#06241F] text-white pt-[96px] pb-8 lg:min-h-[min(100svh,780px)] lg:h-auto lg:items-center lg:pt-[96px] lg:pb-10">
         {/* Background gradient matching the hero visual palette */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_75%_65%_at_18%_28%,rgba(22,86,72,0.55)_0%,rgba(6,36,31,0)_70%),linear-gradient(125deg,#0C312A_0%,#082620_48%,#051A17_100%)]"
         />
 
-        {/* Desktop right-aligned full-bleed hero growth visual */}
+        {/* Hero background growth visual (mobile & desktop) */}
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[62%] overflow-hidden lg:block"
+          className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full overflow-hidden lg:w-[62%]"
           style={{
             WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 16%, rgba(0,0,0,0.85) 34%, #000 50%)',
             maskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 16%, rgba(0,0,0,0.85) 34%, #000 50%)',
@@ -468,16 +468,21 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
             aria-hidden="true"
             className="h-full w-full object-cover object-right"
           />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[#06241F]/65 lg:hidden"
+          />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-          <div className="max-w-[660px]">
+          <div className="flex min-h-[calc(100svh-128px)] flex-col justify-between max-w-[660px] lg:block lg:min-h-0">
+            <div>
             <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand">
               <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
               DIGITAL GROWTH &amp; EXPERIENCE
             </p>
 
-            <h1 className="mt-5 font-heading text-[34px] font-medium leading-[1.18] tracking-[-0.025em] text-white sm:text-[44px] lg:text-[48px] xl:text-[52px]">
+            <h1 className="mt-5 font-heading text-[34px] font-medium leading-[1.18] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[44px] xl:text-[50px]">
               <span className="block lg:whitespace-nowrap">Turn high-intent traffic</span>
               <span className="block lg:whitespace-nowrap">
                 into{' '}
@@ -494,24 +499,16 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
             <p className="mt-6 max-w-[540px] text-[16px] font-normal leading-[1.75] text-[#C5DBD6] sm:text-[17px]">
               Convert more search and paid visitors into qualified leads through focused conversion optimization and connected analytics.
             </p>
+            </div>
 
-            <div className="mt-9">
+            <div className="mt-auto pt-8 lg:mt-9 lg:pt-0">
               <button
                 onClick={onBookCall}
-                className="inline-flex min-h-[52px] items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F]"
+                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F] sm:w-auto"
               >
                 Start a Conversation
               </button>
             </div>
-          </div>
-
-          {/* Mobile hero growth visual stacked cleanly below copy */}
-          <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.4)] lg:hidden">
-            <img
-              src={`${import.meta.env.BASE_URL}images/digital-growth-hero.jpg`}
-              alt="Digital growth analytics chart showing upward performance"
-              className="aspect-[16/10] w-full object-cover object-center"
-            />
           </div>
         </div>
       </section>
@@ -840,9 +837,19 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
           06. CLIENT TESTIMONIALS
          ========================================================= */}
       <section className="scroll-mt-24 overflow-hidden bg-[#f8f5ed] px-6 py-20 lg:px-[5.7vw] lg:py-28">
-        <div className="mx-auto grid max-w-[1720px] items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+        <div className="mx-auto grid max-w-[1720px] items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-x-20 lg:gap-y-6">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:self-end">
+            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#00807a]">
+              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#00807a]" />
+              CLIENT STORIES
+            </p>
+            <h2 className="mt-4 max-w-[600px] font-heading text-[36px] font-bold leading-[1.12] tracking-[-0.02em] text-[#173b38] md:text-[46px]">
+              Real growth outcomes, <span className="text-[#00807a]">measured together.</span>
+            </h2>
+          </div>
+
           {/* Left column: Cutout portrait + floating metric & star badges */}
-          <div className="relative mx-auto flex w-full max-w-[500px] items-center justify-center">
+          <div className="relative mx-auto flex w-full max-w-[500px] items-center justify-center lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
             <img
               src={`${import.meta.env.BASE_URL}images/dg-testimonial-person.png?v=2`}
               alt={activeTestimonialItem.imageAlt}
@@ -879,16 +886,8 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
           </div>
 
           {/* Right column: Borderless editorial typography + controls */}
-          <div className="min-w-0">
-            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#00807a]">
-              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#00807a]" />
-              CLIENT STORIES
-            </p>
-            <h2 className="mt-4 max-w-[600px] font-heading text-[36px] font-bold leading-[1.12] tracking-[-0.02em] text-[#173b38] md:text-[46px]">
-              Real growth outcomes, <span className="text-[#00807a]">measured together.</span>
-            </h2>
-
-            <p className="mt-7 max-w-[580px] font-heading text-[21px] font-semibold leading-[1.35] text-[#173b38] sm:text-[23px]">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-2 lg:self-start">
+            <p className="max-w-[580px] font-heading text-[21px] font-semibold leading-[1.35] text-[#173b38] sm:text-[23px] lg:mt-1">
               {activeTestimonialItem.heading}
             </p>
 
@@ -935,7 +934,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
 .why-choose-us .wcu-photo{width:100%;height:auto;display:block;mix-blend-mode:multiply}
 @media (min-width:768px) and (max-width:1199px){
  .why-choose-us .wcu-grid{grid-template-columns:1fr 1fr;gap:24px}
- .why-choose-us .wcu-photo-wrap{grid-column:1 / -1;order:-1}
+ .why-choose-us .wcu-photo-wrap{grid-column:1 / -1;order:-1;max-width:520px;margin:0 auto}
  .why-choose-us .wcu-stack{display:contents}
  .why-choose-us .wcu-card:nth-of-type(1){order:1}
  .why-choose-us .wcu-card:nth-of-type(2){order:2}
@@ -1067,7 +1066,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
         </div>
       </section>
 
-{/* =========================================================================
+      {/* =========================================================================
           09 — FINAL CTA
           ========================================================================= */}
       <section
@@ -1206,7 +1205,7 @@ export function DigitalGrowthPage({ onNavigate, onBookCall }: PageProps) {
                 Thanks. Your request was saved in this browser demo. Connect this form to your CRM or email workflow to receive submissions.
               </p>
             )}
-              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
+            <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
           </form>
         </div>
       </section>

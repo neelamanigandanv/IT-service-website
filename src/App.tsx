@@ -55,7 +55,7 @@ const pillarIcons = [
 
   ({ serviceIndex, className }: { serviceIndex: number; className?: string }) => {
 
-    const icons = ['code','globe','chart'] as const;
+    const icons = ['code', 'globe', 'chart'] as const;
 
     return <Icon name={icons[serviceIndex] || 'code'} className={className} />;
 
@@ -63,7 +63,7 @@ const pillarIcons = [
 
   ({ serviceIndex, className }: { serviceIndex: number; className?: string }) => {
 
-    const icons = ['spark','code','chart'] as const;
+    const icons = ['spark', 'code', 'chart'] as const;
 
     return <Icon name={icons[serviceIndex] || 'spark'} className={className} />;
 
@@ -71,7 +71,7 @@ const pillarIcons = [
 
   ({ serviceIndex, className }: { serviceIndex: number; className?: string }) => {
 
-    const icons = ['chart','globe','compass'] as const;
+    const icons = ['chart', 'globe', 'compass'] as const;
 
     return <Icon name={icons[serviceIndex] || 'chart'} className={className} />;
 
@@ -79,7 +79,7 @@ const pillarIcons = [
 
   ({ serviceIndex, className }: { serviceIndex: number; className?: string }) => {
 
-    const icons = ['compass','search','chart'] as const;
+    const icons = ['compass', 'search', 'chart'] as const;
 
     return <Icon name={icons[serviceIndex] || 'compass'} className={className} />;
 
@@ -490,9 +490,9 @@ const field =
 
   'mt-2 min-h-12 w-full rounded-xl border border-[#d4dace] bg-ivory px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/15';
 
-  const heading =
+const heading =
 
-    'font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] md:text-[42px]';
+  'font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] md:text-[42px]';
 
 
 
@@ -779,6 +779,8 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
   }, [items.length]);
 
+  const [mobileProgress, setMobileProgress] = useState(0);
+
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -786,6 +788,13 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
     let frame = 0;
     const updateDepth = () => {
       frame = 0;
+      const rect = section.getBoundingClientRect();
+      if (window.innerWidth < 640) {
+        const scrollable = Math.max(1, rect.height - window.innerHeight);
+        const p = Math.max(0, Math.min(1, -rect.top / scrollable));
+        setMobileProgress(p);
+        return;
+      }
       const viewportHeight = window.innerHeight;
       cardRefs.current.forEach((wrapper) => {
         const card = wrapper?.querySelector<HTMLElement>('.priority-tilt-card');
@@ -815,13 +824,70 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
     };
   }, [items.length]);
 
+  const renderPriorityCard = (p: (typeof items)[number]) => (
+    <article
+      onClick={() => onNavigate(p.pageId)}
+      onPointerMove={(event) => {
+        if (event.pointerType === 'touch') return;
+        const card = event.currentTarget;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        card.style.setProperty('--card-tilt-x', `${(0.5 - y) * 10}deg`);
+        card.style.setProperty('--card-tilt-y', `${(x - 0.5) * 12}deg`);
+        card.style.setProperty('--card-pointer-x', `${x * 100}%`);
+        card.style.setProperty('--card-pointer-y', `${y * 100}%`);
+      }}
+      onPointerLeave={(event) => {
+        const card = event.currentTarget;
+        card.style.setProperty('--card-tilt-x', '0deg');
+        card.style.setProperty('--card-tilt-y', '0deg');
+        card.style.setProperty('--card-pointer-x', '50%');
+        card.style.setProperty('--card-pointer-y', '50%');
+      }}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate(p.pageId); } }}
+      role="link"
+      tabIndex={0}
+      className={`priority-tilt-card group flex h-full min-h-[440px] min-[640px]:min-h-[480px] cursor-pointer flex-col rounded-[8px] border border-[#DCE7DE] bg-[#F1F5EF] p-[18px] motion-safe:transition-[transform,border-color,background-color] motion-safe:duration-[250ms] motion-safe:ease-[ease] motion-safe:hover:-translate-y-1 motion-safe:hover:border-accent motion-safe:hover:bg-accent ${focus}`}
+    >
+      <div className="relative aspect-[4/3] min-[640px]:aspect-square w-full overflow-hidden rounded-[8px]">
+        <img
+          src={p.id === 'ai' ? publicAsset('/images/ai%20operation.jpg') : p.image}
+          alt={p.id === 'ai' ? 'AI automation and operations visual' : p.title}
+          loading="lazy"
+          className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-[400ms] motion-safe:ease-[ease] motion-safe:group-hover:scale-[1.04]"
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col px-1">
+        <h3
+          className={`${p.id === 'ai' ? 'mt-6 min-[640px]:mt-8' : 'mt-5 min-[640px]:mt-6'} font-heading text-[20px] font-medium leading-[1.3] tracking-[-0.01em] text-[#111111] transition-colors group-hover:text-white`}
+        >
+          {p.title}
+        </h3>
+        <p className="mt-2 min-h-[45px] text-[15px] font-normal leading-[1.5] text-[#6B6B6B] transition-colors group-hover:text-white/90">
+          {p.description}
+        </p>
+        <span className="mt-auto inline-flex items-center gap-2 pt-5 min-[640px]:pt-6 text-[16px] font-medium text-accent transition-colors group-hover:text-white">
+          Explore {p.short}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-[250ms] motion-safe:ease-[ease] motion-safe:group-hover:translate-x-1" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </span>
+      </div>
+    </article>
+  );
+
+  const mobileActiveStep = mobileProgress < 0.25 ? 1 : mobileProgress < 0.55 ? 2 : mobileProgress < 0.85 ? 3 : 4;
+
   return (
 
-    <section ref={sectionRef} id="priorities" className="scroll-mt-24 bg-white py-20 lg:py-25">
+    <section ref={sectionRef} id="priorities" className="scroll-mt-24 bg-white max-[639px]:h-[280vh] max-[639px]:py-0 py-20 lg:py-25">
 
-      <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
+      <div className="mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw] max-[639px]:sticky max-[639px]:top-0 max-[639px]:flex max-[639px]:min-h-[100svh] max-[639px]:flex-col max-[639px]:justify-center max-[639px]:overflow-hidden max-[639px]:py-12">
 
-        <div className="max-w-[640px]" style={{ marginBottom: '40px' }}>
+        <div className="max-w-[640px] mb-6 min-[640px]:mb-10">
 
           <p className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.13em] text-accent">
 
@@ -831,7 +897,7 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
           </p>
 
-          <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+          <h2 className="mt-4 font-heading text-[30px] min-[640px]:text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
 
             Start With Your Most Pressing <span className="text-accent">Priority Today</span>
 
@@ -839,9 +905,34 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
         </div>
 
+        {/* Mobile-only scroll-from-right stacked 4-card deck */}
+        <div className="relative h-[455px] w-full min-[640px]:hidden">
+          {items.map((p, i) => {
+            const start = i === 0 ? 0 : (i - 1) * 0.3 + 0.05;
+            const end = i === 0 ? 0 : start + 0.26;
+            const localProgress = i === 0 ? 1 : Math.max(0, Math.min(1, (mobileProgress - start) / (end - start)));
+            const translateX = i === 0 ? 0 : (1 - localProgress) * 108;
+            return (
+              <div
+                key={p.id}
+                className="absolute inset-0 will-change-transform"
+                style={{
+                  transform: `translate3d(${translateX}%, 0, 0)`,
+                  zIndex: i + 1,
+                }}
+              >
+                {renderPriorityCard(p)}
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-4 flex items-center justify-between text-xs font-semibold text-muted min-[640px]:hidden">
+          <span>Scroll to reveal all priorities</span>
+          <span className="font-mono text-accent">0{mobileActiveStep} / 04</span>
+        </div>
 
-
-        <div className="flex gap-3 overflow-x-auto [scroll-snap-type:x_mandatory] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden min-[640px]:grid min-[640px]:grid-cols-2 min-[640px]:gap-4 min-[640px]:overflow-visible lg:grid-cols-4">
+        {/* Tablet & Desktop Grid (unchanged) */}
+        <div className="hidden min-[640px]:grid min-[640px]:grid-cols-2 min-[640px]:gap-4 lg:grid-cols-4">
 
           {items.map((p, i) => (
 
@@ -853,7 +944,7 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
               data-index={i}
 
-              className="h-full min-w-0 flex-[0_0_82%] [scroll-snap-align:start] min-[640px]:flex-none"
+              className="h-full min-w-0"
 
               style={{
 
@@ -869,94 +960,7 @@ function SolutionsByPrioritySection({ onNavigate }: { onNavigate: (page: PageId)
 
             >
 
-              <article
-
-                onClick={() => onNavigate(p.pageId)}
-
-                onPointerMove={(event) => {
-                  if (event.pointerType === 'touch') return;
-                  const card = event.currentTarget;
-                  const rect = card.getBoundingClientRect();
-                  const x = (event.clientX - rect.left) / rect.width;
-                  const y = (event.clientY - rect.top) / rect.height;
-
-                  card.style.setProperty('--card-tilt-x', `${(0.5 - y) * 10}deg`);
-                  card.style.setProperty('--card-tilt-y', `${(x - 0.5) * 12}deg`);
-                  card.style.setProperty('--card-pointer-x', `${x * 100}%`);
-                  card.style.setProperty('--card-pointer-y', `${y * 100}%`);
-                }}
-
-                onPointerLeave={(event) => {
-                  const card = event.currentTarget;
-                  card.style.setProperty('--card-tilt-x', '0deg');
-                  card.style.setProperty('--card-tilt-y', '0deg');
-                  card.style.setProperty('--card-pointer-x', '50%');
-                  card.style.setProperty('--card-pointer-y', '50%');
-                }}
-
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate(p.pageId); } }}
-
-                role="link"
-
-                tabIndex={0}
-
-                className={`priority-tilt-card group flex h-full min-h-[480px] cursor-pointer flex-col rounded-[8px] border border-[#DCE7DE] bg-[#F1F5EF] p-[18px] motion-safe:transition-[transform,border-color,background-color] motion-safe:duration-[250ms] motion-safe:ease-[ease] motion-safe:hover:-translate-y-1 motion-safe:hover:border-accent motion-safe:hover:bg-accent ${focus}`}
-
-              >
-
-                <div className="relative aspect-square w-full overflow-hidden rounded-[8px]">
-
-                  <img
-
-                    src={p.id === 'ai' ? publicAsset('/images/ai%20operation.jpg') : p.image}
-
-                    alt={
-                      p.id === 'ai'
-                        ? 'AI automation and operations visual'
-                        : p.title
-                    }
-
-                    loading="lazy"
-
-                    className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-[400ms] motion-safe:ease-[ease] motion-safe:group-hover:scale-[1.04]"
-
-                  />
-
-                </div>
-
-
-
-                <div className="flex flex-1 flex-col px-1">
-
-                  <h3
-                    className={`${p.id === 'ai' ? 'mt-8' : 'mt-6'} font-heading text-[20px] font-medium leading-[1.3] tracking-[-0.01em] text-[#111111] transition-colors group-hover:text-white`}
-                  >
-
-                    {p.title}
-
-                  </h3>
-
-                  <p className="mt-2 min-h-[45px] text-[15px] font-normal leading-[1.5] text-[#6B6B6B] transition-colors group-hover:text-white/90">
-
-                    {p.description}
-
-                  </p>
-
-                  <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[16px] font-medium text-accent transition-colors group-hover:text-white">
-
-                    Explore {p.short}
-
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-[250ms] motion-safe:ease-[ease] motion-safe:group-hover:translate-x-1" aria-hidden="true">
-
-                      <path d="m9 18 6-6-6-6" />
-
-                    </svg>
-
-                  </span>
-
-                </div>
-
-              </article>
+              {renderPriorityCard(p)}
 
             </div>
 
@@ -1378,7 +1382,7 @@ function EngagementModelsSection({
 
                               <line x1="88" y1="105" x2="232" y2="105" stroke="rgba(0,128,128,0.12)" />
 
-                              {[[130,70],[160,58],[190,72],[210,100],[196,138],[160,152],[124,136],[108,100],[145,92],[178,92],[160,118],[145,126],[176,126]].map(([cx,cy],idx) => (
+                              {[[130, 70], [160, 58], [190, 72], [210, 100], [196, 138], [160, 152], [124, 136], [108, 100], [145, 92], [178, 92], [160, 118], [145, 126], [176, 126]].map(([cx, cy], idx) => (
 
                                 <circle key={idx} cx={cx} cy={cy} r={idx % 3 === 0 ? 2.2 : 1.5} fill="url(#globeFadeEngLight)" opacity={0.8 - (idx % 4) * 0.08} />
 
@@ -1877,7 +1881,7 @@ export function App() {
           <>
 
             {/* HERO */}
-            <section className="relative isolate flex min-h-[min(100svh,820px)] items-center overflow-hidden bg-[#031516] text-white pt-[96px] pb-10 lg:h-[100svh] lg:min-h-[640px] lg:max-h-[860px] lg:pt-[96px] lg:pb-10">
+            <section className="relative isolate flex min-h-[min(100svh,820px)] items-center overflow-hidden bg-[#031516] text-white pt-[96px] pb-10 lg:min-h-[min(100svh,860px)] lg:h-auto lg:pt-[104px] lg:pb-12">
               <img
                 src={publicAsset('/images/home-hero-vision.jpg')}
                 alt=""
@@ -1892,8 +1896,13 @@ export function App() {
                     'linear-gradient(90deg, rgba(3,21,22,0.58) 0%, rgba(3,21,22,0.22) 45%, rgba(3,21,22,0) 72%)',
                 }}
               />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-[#031516]/65 lg:bg-transparent"
+              />
               <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw]">
-                <div className="max-w-[820px] xl:max-w-[880px]">
+                <div className="flex min-h-[calc(100svh-128px)] flex-col justify-between max-w-[820px] lg:block lg:min-h-0 xl:max-w-[880px]">
+                  <div>
                   <p className="hero-reveal flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand" style={{ animationDelay: '0ms' }}>
                     <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
                     <span>STRATEGY · ENGINEERING · AUTOMATION · GROWTH</span>
@@ -1909,10 +1918,11 @@ export function App() {
                       To Accelerate Execution.
                     </span>
                   </h1>
-                  <p className="hero-reveal mt-7 max-w-[640px] text-[16px] font-normal leading-[1.8] text-[#C5DBD6]/90 sm:text-[17px]" style={{ animationDelay: '400ms' }}>
+                  <p className="hero-reveal mt-7 hidden max-w-[640px] text-[16px] font-normal leading-[1.8] text-[#C5DBD6]/90 sm:text-[17px] lg:block" style={{ animationDelay: '400ms' }}>
                     Bridge strategic direction with hands-on build execution, stronger demand capture, and dependable systems engineered to grow alongside your business.
                   </p>
-                  <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                  </div>
+                  <div className="mt-auto pt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:mt-10 lg:pt-0">
                     <button
                       onClick={handleBookCall}
                       className="hero-reveal group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[8px] bg-sand px-7 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#031516] sm:w-auto"
@@ -1934,7 +1944,7 @@ export function App() {
                       </svg>
                     </button>
                   </div>
-                  <div className="mt-9 grid max-w-[760px] gap-4 sm:grid-cols-[max-content_max-content_max-content] sm:gap-x-6 lg:gap-x-8 sm:gap-y-4">
+                  <div className="mt-9 hidden max-w-[820px] gap-4 sm:grid-cols-3 sm:gap-x-6 lg:grid lg:gap-x-8 sm:gap-y-4">
                     {[
                       { icon: 'code' as const, title: 'Zero Technical Debt', sub: '99.99% uptime, sub-second speed' },
                       { icon: 'spark' as const, title: 'AI-First Operations', sub: 'Custom agents & workflows' },
@@ -1949,8 +1959,8 @@ export function App() {
                           <Icon name={item.icon} className="h-5 w-5" />
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-[15px] font-medium leading-[1.25] text-white sm:whitespace-nowrap">{item.title}</span>
-                          <span className="mt-0.5 block text-[12.5px] font-normal leading-[1.45] text-[#C5DBD6]/85 sm:whitespace-nowrap">{item.sub}</span>
+                          <span className="block text-[15px] font-medium leading-[1.25] text-white">{item.title}</span>
+                          <span className="mt-0.5 block text-[12.5px] font-normal leading-[1.45] text-[#C5DBD6]/85">{item.sub}</span>
                         </span>
                       </div>
                     ))}
@@ -1959,7 +1969,7 @@ export function App() {
               </div>
             </section>
 
-<SolutionsByPrioritySection onNavigate={handleNavigate} />
+            <SolutionsByPrioritySection onNavigate={handleNavigate} />
 
 
 
@@ -2015,7 +2025,7 @@ export function App() {
 
                     }}
 
-                    className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden [scroll-snap-type:x_mandatory] lg:flex lg:h-full lg:w-[320px] lg:flex-col lg:gap-1 lg:self-stretch lg:overflow-visible lg:pb-0"
+                    className="hidden lg:flex lg:h-full lg:w-[320px] lg:flex-col lg:gap-1 lg:self-stretch lg:overflow-visible lg:pb-0"
 
                   >
 
@@ -2089,7 +2099,11 @@ export function App() {
 
                       return (
 
-                        <div key={current.id} className="group relative h-full min-h-[440px] overflow-hidden rounded-[8px] bg-[#163632] shadow-[0_24px_70px_rgba(18,38,36,0.18)] md:min-h-[500px] lg:min-h-[560px]">
+                        <div
+                          key={current.id}
+                          onClick={() => { if (window.innerWidth < 1024) handleNavigate(current.pageId); }}
+                          className="group relative h-full min-h-[440px] cursor-pointer overflow-hidden rounded-[8px] bg-[#163632] shadow-[0_24px_70px_rgba(18,38,36,0.18)] md:min-h-[500px] lg:min-h-[560px] lg:cursor-default"
+                        >
 
                           <div className="absolute inset-0">
 
@@ -2107,7 +2121,7 @@ export function App() {
 
                           </div>
 
-                          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,24,22,0.06)_0%,rgba(8,24,22,0.22)_46%,rgba(8,24,22,0.86)_100%)]" />
+                          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,24,22,0.22)_0%,rgba(8,24,22,0.52)_46%,rgba(8,24,22,0.94)_100%)] lg:bg-[linear-gradient(180deg,rgba(8,24,22,0.06)_0%,rgba(8,24,22,0.22)_46%,rgba(8,24,22,0.86)_100%)]" />
 
                           <div className="absolute inset-0 rounded-[8px] ring-1 ring-inset ring-white/10" />
 
@@ -2154,7 +2168,7 @@ export function App() {
                               <button
                                 type="button"
                                 onClick={() => handleNavigate(current.pageId)}
-                                className={`mt-5 inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(0,128,128,0.28)] transition-colors hover:bg-[#006a6a] ${focus}`}
+                                className={`mt-5 max-lg:hidden inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(0,128,128,0.28)] transition-colors hover:bg-[#006a6a] ${focus}`}
                                 style={reduce ? undefined : { animation: 'coreFadeUp 450ms ease-out both', animationDelay: '240ms' }}
                               >
                                 Explore {current.link}
@@ -2169,7 +2183,7 @@ export function App() {
 
                                   <button
                                     key={p.id}
-                                    onClick={() => { setActivePillar(i); }}
+                                    onClick={(e) => { e.stopPropagation(); setActivePillar(i); }}
                                     aria-label={`Show ${p.name}`}
                                     className="group/seg relative h-[3px] flex-1 overflow-hidden rounded-[2px] bg-white/60"
                                   >
@@ -2228,10 +2242,10 @@ export function App() {
                   <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-accent">
                     {sectionCopy.process.eyebrow}
                   </p>
-                <h2 className="mt-4 max-w-[460px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
-                  A Clear Path From{' '}
-                  <span className="text-accent">Requirements to Launch</span>
-                </h2>
+                  <h2 className="mt-4 max-w-[460px] font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
+                    A Clear Path From{' '}
+                    <span className="text-accent">Requirements to Launch</span>
+                  </h2>
                   <p className="mt-4 max-w-[430px] text-sm leading-6 text-muted">
                     {sectionCopy.process.subtitle}
                   </p>
@@ -2435,15 +2449,14 @@ export function App() {
                   <div
                     key={card.id}
                     aria-hidden="true"
-                    className={`absolute top-1/2 z-10 hidden -translate-y-1/2 overflow-hidden border-[9px] border-white bg-white shadow-[0_16px_38px_rgba(35,38,38,0.14)] min-[1440px]:block ${
-                      card.side === 'left'
-                        ? card.size === 'small'
-                          ? 'left-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
-                          : 'left-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
-                        : card.size === 'small'
-                          ? 'right-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
-                          : 'right-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
-                    }`}
+                    className={`absolute top-1/2 z-10 hidden -translate-y-1/2 overflow-hidden border-[9px] border-white bg-white shadow-[0_16px_38px_rgba(35,38,38,0.14)] min-[1440px]:block ${card.side === 'left'
+                      ? card.size === 'small'
+                        ? 'left-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                        : 'left-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+                      : card.size === 'small'
+                        ? 'right-[1.2%] h-[40%] w-[6.1%] rounded-[8px]'
+                        : 'right-[8.1%] h-[66%] w-[8.1%] rounded-[8px]'
+                      }`}
                   >
                     <img
                       src={storyImages[(activeStoryIndex + card.imageOffset) % storyImages.length].image}
@@ -2455,7 +2468,7 @@ export function App() {
                   </div>
                 ))}
                 <article className="relative z-20 grid w-full max-w-[900px] overflow-hidden rounded-[8px] bg-white p-3 shadow-[0_24px_70px_rgba(35,38,38,0.14)] sm:p-4 lg:min-h-[440px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-2">
-                  <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-7 lg:py-5">
+                  <div className="order-2 flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:order-1 lg:px-7 lg:py-5">
                     <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-accent">
                       {activeStory.category}
                     </p>
@@ -2501,7 +2514,7 @@ export function App() {
                       </div>
                     </div>
                   </div>
-                  <div className="relative min-h-[300px] overflow-hidden rounded-[8px] bg-sage sm:min-h-[390px] lg:min-h-[408px]">
+                  <div className="order-1 relative min-h-[300px] overflow-hidden rounded-[8px] bg-sage sm:min-h-[390px] lg:order-2 lg:min-h-[408px]">
                     <img
                       src={activeStory.image}
                       alt={activeStory.imageAlt}
@@ -2623,7 +2636,7 @@ export function App() {
 
                     }
 
-                    className={`${primary} mt-8`}
+                    className={`${primary} mt-8 max-lg:hidden`}
 
                   >
 
@@ -2844,30 +2857,17 @@ export function App() {
 
             {/* CAREERS */}
             <section id="careers" className="overflow-hidden border-y border-line bg-[#f7f5ef] py-14 lg:py-20">
-              <div className={`${container} grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16`}>
-                <div className="max-w-xl">
+              <div className={`${container} grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-x-16 lg:gap-y-6`}>
+                <div className="max-w-xl lg:col-start-1 lg:row-start-1 lg:self-end">
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
                     JOIN OUR TEAM
                   </p>
                   <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.16] tracking-[-1.2px] text-ink md:text-[42px]">
                     Build your <span className="text-accent">career</span>. Make work that matters.
                   </h2>
-                  <p className="mt-5 max-w-[480px] text-sm leading-7 text-muted sm:text-base">
-                    Work alongside thoughtful engineers, AI specialists, and growth strategists to
-                    solve meaningful challenges for ambitious businesses-with room to learn and
-                    take ownership.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => handleNavigate('careers')}
-                    className={`${primary} mt-7 rounded-[10px]`}
-                  >
-                    Explore Careers
-                    <Icon name="arrow" className="h-4 w-4 -rotate-45" />
-                  </button>
                 </div>
 
-                <div className="relative mx-auto w-full max-w-[620px] pb-5 pl-5">
+                <div className="relative mx-auto w-full max-w-[620px] pb-5 pl-5 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
                   <div
                     aria-hidden="true"
                     className="absolute -right-3 top-2 h-[82%] w-[58%] rotate-6 rounded-full border border-dashed border-accent/25"
@@ -2908,6 +2908,22 @@ export function App() {
                     <p className="text-xs font-semibold text-ink">Bring your perspective</p>
                     <p className="mt-1 text-[11px] text-muted">Engineering · AI · Growth</p>
                   </div>
+                </div>
+
+                <div className="max-w-xl lg:col-start-1 lg:row-start-2 lg:self-start">
+                  <p className="max-w-[480px] text-sm leading-7 text-muted sm:text-base">
+                    Work alongside thoughtful engineers, AI specialists, and growth strategists to
+                    solve meaningful challenges for ambitious businesses-with room to learn and
+                    take ownership.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('careers')}
+                    className={`${primary} mt-6 rounded-[10px]`}
+                  >
+                    Explore Careers
+                    <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+                  </button>
                 </div>
               </div>
             </section>

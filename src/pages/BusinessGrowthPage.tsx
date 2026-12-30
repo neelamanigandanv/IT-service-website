@@ -260,14 +260,14 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================
           01. SERVICE HERO
          ========================================================= */}
-      <section className="relative isolate flex min-h-[min(100svh,840px)] items-center overflow-hidden bg-[#06241F] text-white pt-[112px] pb-12 lg:pt-[118px] lg:pb-14">
+      <section className="relative isolate flex min-h-[100svh] items-stretch overflow-hidden bg-[#06241F] text-white pt-[96px] pb-8 lg:min-h-[min(100svh,780px)] lg:items-center lg:pt-[96px] lg:pb-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_75%_65%_at_18%_28%,rgba(22,86,72,0.55)_0%,rgba(6,36,31,0)_70%),linear-gradient(125deg,#0C312A_0%,#082620_48%,#051A17_100%)]"
         />
 
-        {/* Desktop right-aligned full-bleed hero visual */}
-        <div className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden lg:block">
+        {/* Hero background visual (mobile & desktop) */}
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <img
             src={`${import.meta.env.BASE_URL}images/${encodeURIComponent('Neon Green Digital Wave Grid.png')}`}
             alt=""
@@ -276,12 +276,17 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
           />
           <div
             aria-hidden="true"
+            className="absolute inset-0 bg-[#06241F]/60 lg:hidden"
+          />
+          <div
+            aria-hidden="true"
             className="absolute inset-0 bg-[linear-gradient(90deg,#082822_0%,rgba(8,40,34,0.92)_38%,rgba(8,40,34,0.55)_62%,rgba(8,40,34,0.22)_100%)]"
           />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 lg:px-[5.7vw] lg:py-20">
-          <div className="max-w-[660px]">
+          <div className="flex min-h-[calc(100svh-128px)] flex-col justify-between max-w-[660px] lg:block lg:min-h-0">
+            <div>
             <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-sand">
               <span aria-hidden="true" className="inline-block h-[2px] w-6 rounded-full bg-sand" />
               BUSINESS GROWTH &amp; CONSULTING
@@ -300,24 +305,16 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
             <p className="mt-6 max-w-[580px] text-[16px] leading-[1.7] text-[#C5DBD6] sm:text-[17px]">
               Identify new possibilities, navigate complex business challenges, and discover smarter ways to grow. Build stronger strategies, improve performance, and create a clear path toward long-term business success.
             </p>
+            </div>
 
-            <div className="mt-9">
+            <div className="mt-auto pt-8 lg:mt-9 lg:pt-0">
               <button
                 onClick={onBookCall}
-                className="inline-flex min-h-[52px] items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#082822]"
+                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#082822] sm:w-auto"
               >
                 Start a Conversation
               </button>
             </div>
-          </div>
-
-          {/* Mobile hero visual stacked cleanly below copy */}
-          <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.4)] lg:hidden">
-            <img
-              src={`${import.meta.env.BASE_URL}images/${encodeURIComponent('Neon Green Digital Wave Grid.png')}`}
-              alt="Business growth strategy digital wave grid"
-              className="aspect-[16/10] w-full object-cover object-center"
-            />
           </div>
         </div>
       </section>
@@ -582,9 +579,19 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
           06. CLIENT TESTIMONIALS
          ========================================================= */}
       <section className="scroll-mt-24 overflow-hidden bg-[#f8f5ed] px-6 py-20 lg:px-[5.7vw] lg:py-28">
-        <div className="mx-auto grid max-w-[1720px] items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+        <div className="mx-auto grid max-w-[1720px] items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-x-20 lg:gap-y-6">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:self-end">
+            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#00807a]">
+              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#00807a]" />
+              CLIENT STORIES
+            </p>
+            <h2 className="mt-4 max-w-[600px] font-heading text-[36px] font-bold leading-[1.12] tracking-[-0.02em] text-[#173b38] md:text-[46px]">
+              Real strategic outcomes, <span className="text-[#00807a]">built together.</span>
+            </h2>
+          </div>
+
           {/* Left column: Cutout portrait + floating metric & star badges */}
-          <div className="relative mx-auto flex w-full max-w-[500px] items-center justify-center">
+          <div className="relative mx-auto flex w-full max-w-[500px] items-center justify-center lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
             <img
               src={featuredStory.image}
               alt={featuredStory.imageAlt}
@@ -621,16 +628,8 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
           </div>
 
           {/* Right column: Borderless editorial typography */}
-          <div className="min-w-0">
-            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#00807a]">
-              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#00807a]" />
-              CLIENT STORIES
-            </p>
-            <h2 className="mt-4 max-w-[600px] font-heading text-[36px] font-bold leading-[1.12] tracking-[-0.02em] text-[#173b38] md:text-[46px]">
-              Real strategic outcomes, <span className="text-[#00807a]">built together.</span>
-            </h2>
-
-            <p className="mt-7 max-w-[580px] font-heading text-[21px] font-semibold leading-[1.35] text-[#173b38] sm:text-[23px]">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-2 lg:self-start">
+            <p className="max-w-[580px] font-heading text-[21px] font-semibold leading-[1.35] text-[#173b38] sm:text-[23px] lg:mt-1">
               {featuredStory.heading}
             </p>
 
@@ -677,7 +676,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
 .why-choose-us .wcu-photo{width:100%;height:auto;display:block;mix-blend-mode:multiply}
 @media (min-width:768px) and (max-width:1199px){
  .why-choose-us .wcu-grid{grid-template-columns:1fr 1fr;gap:24px}
- .why-choose-us .wcu-photo-wrap{grid-column:1 / -1;order:-1}
+ .why-choose-us .wcu-photo-wrap{grid-column:1 / -1;order:-1;max-width:520px;margin:0 auto}
  .why-choose-us .wcu-stack{display:contents}
  .why-choose-us .wcu-card:nth-of-type(1){order:1}
  .why-choose-us .wcu-card:nth-of-type(2){order:2}
@@ -949,7 +948,7 @@ export function BusinessGrowthPage({ onNavigate, onBookCall }: PageProps) {
             <p className="mt-3 text-center text-[11px] text-[#7a8785]">
               No obligation è·¯ 30-minute discovery call with our managing partners.
             </p>
-              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
+            <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
           </form>
         </div>
       </section>

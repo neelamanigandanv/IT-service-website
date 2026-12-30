@@ -149,43 +149,43 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
     image: string;
     points: string[];
   }> = [
-    {
-      icon: 'compass',
-      title: 'Business Growth & Consulting',
-      desc: 'Strategy, offer packaging, unit economics, and execution roadmaps for teams ready to scale.',
-      page: 'business-growth-consulting',
-      image:
-        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
-      points: ['Strategy & roadmaps', 'Unit economics', 'Execution planning'],
-    },
-    {
-      icon: 'code',
-      title: 'Tech & Engineering',
-      desc: 'Web apps, portals, eCommerce platforms, CRM engineering, API integrations, and cloud infrastructure.',
-      page: 'tech-engineering',
-      image:
-        'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
-      points: ['Web apps & platforms', 'API integrations', 'Cloud infrastructure'],
-    },
-    {
-      icon: 'spark',
-      title: 'AI Automation & Intelligent Solutions',
-      desc: 'Workflow automation, AI agents, document processing, and internal knowledge-search copilots.',
-      page: 'ai-automation',
-      image:
-        'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&w=1200&q=80',
-      points: ['Workflow automation', 'AI agents', 'Knowledge copilots'],
-    },
-    {
-      icon: 'chart',
-      title: 'Digital Growth & Experience',
-      desc: 'SEO, performance marketing, CRO, analytics, attribution, and conversion copywriting.',
-      page: 'digital-growth',
-      image:
-        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-      points: ['SEO & performance', 'CRO & analytics', 'Conversion copy'],
-    },
-  ];
+      {
+        icon: 'compass',
+        title: 'Business Growth & Consulting',
+        desc: 'Strategy, offer packaging, unit economics, and execution roadmaps for teams ready to scale.',
+        page: 'business-growth-consulting',
+        image:
+          'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
+        points: ['Strategy & roadmaps', 'Unit economics', 'Execution planning'],
+      },
+      {
+        icon: 'code',
+        title: 'Tech & Engineering',
+        desc: 'Web apps, portals, eCommerce platforms, CRM engineering, API integrations, and cloud infrastructure.',
+        page: 'tech-engineering',
+        image:
+          'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
+        points: ['Web apps & platforms', 'API integrations', 'Cloud infrastructure'],
+      },
+      {
+        icon: 'spark',
+        title: 'AI Automation & Intelligent Solutions',
+        desc: 'Workflow automation, AI agents, document processing, and internal knowledge-search copilots.',
+        page: 'ai-automation',
+        image:
+          'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&w=1200&q=80',
+        points: ['Workflow automation', 'AI agents', 'Knowledge copilots'],
+      },
+      {
+        icon: 'chart',
+        title: 'Digital Growth & Experience',
+        desc: 'SEO, performance marketing, CRO, analytics, attribution, and conversion copywriting.',
+        page: 'digital-growth',
+        image:
+          'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+        points: ['SEO & performance', 'CRO & analytics', 'Conversion copy'],
+      },
+    ];
 
   const discoverCards: Array<{
     label: string;
@@ -196,34 +196,34 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
     cta: string;
     icon: 'compass' | 'star' | 'file-text';
   }> = [
-    {
-      label: 'Our Services',
-      title: 'What We Do',
-      description: 'Strategy, software, automation, and growth under one accountable team.',
-      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Build Systems That Outlast Any Leader — Practical OD Moves.jpg')}`,
-      action: 'what-we-do-overview',
-      cta: 'Explore Services',
-      icon: 'compass',
-    },
-    {
-      label: 'Case Studies',
-      title: 'Work',
-      description: 'Real projects, real results, and client outcomes across every practice.',
-      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Case studies_ The complete breakdown.jpg')}`,
-      action: 'case-studies',
-      cta: 'View Case Studies',
-      icon: 'star',
-    },
-    {
-      label: 'Perspectives',
-      title: 'Insights',
-      description: 'Playbooks on AI engineering, modernization, growth strategy, and digital transformation.',
-      image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('The Importance of Sharing Ideas -___.jpg')}`,
-      action: 'blog',
-      cta: 'Read Insights',
-      icon: 'file-text',
-    },
-  ];
+      {
+        label: 'Our Services',
+        title: 'What We Do',
+        description: 'Strategy, software, automation, and growth under one accountable team.',
+        image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Build Systems That Outlast Any Leader — Practical OD Moves.jpg')}`,
+        action: 'what-we-do-overview',
+        cta: 'Explore Services',
+        icon: 'compass',
+      },
+      {
+        label: 'Case Studies',
+        title: 'Work',
+        description: 'Real projects, real results, and client outcomes across every practice.',
+        image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('Case studies_ The complete breakdown.jpg')}`,
+        action: 'case-studies',
+        cta: 'View Case Studies',
+        icon: 'star',
+      },
+      {
+        label: 'Perspectives',
+        title: 'Insights',
+        description: 'Playbooks on AI engineering, modernization, growth strategy, and digital transformation.',
+        image: `${import.meta.env.BASE_URL}images/${encodeURIComponent('The Importance of Sharing Ideas -___.jpg')}`,
+        action: 'blog',
+        cta: 'Read Insights',
+        icon: 'file-text',
+      },
+    ];
 
 
   function PrincipleIllustration({
@@ -570,7 +570,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
       {/* =========================================================
           01 - HERO
           ========================================================= */}
-      <section className="about-hero relative isolate flex items-center overflow-hidden bg-[#07434D] text-white lg:h-[100svh] lg:min-h-[640px] lg:max-h-[860px]">
+      <section className="about-hero relative isolate flex flex-col overflow-hidden bg-[#07434D] text-white min-[900px]:flex-row min-[900px]:items-center lg:min-h-[min(100svh,860px)] lg:h-auto">
         <div className="about-hero__photo" aria-hidden="true">
           <img
             src={heroImage}
@@ -582,35 +582,35 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
         </div>
         <div className="about-hero__overlay" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 min-[900px]:px-[104px]">
-          <div className="about-hero__content max-w-[700px] pb-12 pt-[104px] min-[900px]:py-10 min-[900px]:pt-[96px]">
-            <p className="about-hero__reveal flex items-center gap-4 text-[14px] font-bold uppercase tracking-[0.3em] text-white" style={{ animationDelay: '120ms' }}>
+        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-5 min-[900px]:px-[5.7vw]">
+          <div className="about-hero__content w-full pb-6 pt-[96px] min-[900px]:w-[50%] min-[900px]:max-w-[600px] min-[900px]:py-10 min-[900px]:pt-[96px]">
+            <p className="about-hero__reveal flex items-center gap-4 text-[13px] font-bold uppercase tracking-[0.28em] text-white sm:text-[14px]" style={{ animationDelay: '120ms' }}>
               <span aria-hidden="true" className="h-px w-10 bg-white/85" />
               WHO WE ARE
               <span aria-hidden="true" className="h-px w-10 bg-white/85" />
             </p>
 
-            <h1 className="about-hero__reveal mt-5 max-w-[700px] font-heading text-[36px] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[46px] min-[900px]:text-[52px] xl:text-[58px]" style={{ animationDelay: '220ms' }}>
-              <span className="block">A technology partner</span>
-              <span className="block">that understands the business</span>
-              <span className="block text-[#ffc9b5]">behind the brief.</span>
+            <h1 className="about-hero__reveal mt-5 font-heading text-[clamp(30px,4.5vw,56px)] font-bold leading-[1.12] tracking-[-0.03em] text-white min-[900px]:max-w-[700px] min-[900px]:text-[clamp(36px,3.3vw,56px)]" style={{ animationDelay: '220ms' }}>
+              <span className="inline min-[900px]:block">A technology partner </span>
+              <span className="inline min-[900px]:block">that understands the business </span>
+              <span className="inline text-[#ffc9b5] min-[900px]:block">behind the brief.</span>
             </h1>
 
-            <p className="about-hero__reveal mt-5 max-w-[600px] text-[16px] leading-[1.68] text-white/90 sm:text-[17px] min-[900px]:text-[18px]" style={{ animationDelay: '340ms' }}>
+            <p className="about-hero__reveal mt-5 text-[16px] leading-[1.68] text-white/90 sm:text-[17px] min-[900px]:max-w-[600px] min-[900px]:text-[18px]" style={{ animationDelay: '340ms' }}>
               Nexora brings senior strategists, software engineers, AI specialists, and growth experts together as one accountable team &mdash; no siloed agencies, no junior hand-offs.
             </p>
 
-            <div className="about-hero__reveal mt-8 flex flex-wrap gap-4" style={{ animationDelay: '460ms' }}>
+            <div className="about-hero__reveal mt-7 hidden flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 min-[900px]:flex" style={{ animationDelay: '460ms' }}>
               <button
                 onClick={onBookCall}
-                className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-[10px] bg-[#fdfcf7] px-7 py-3.5 text-[15px] font-semibold text-[#07434D] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(21,18,15,0.16)] motion-reduce:transform-none motion-reduce:transition-none"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[10px] bg-[#fdfcf7] px-7 py-3.5 text-[15px] font-semibold text-[#07434D] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(21,18,15,0.16)] motion-reduce:transform-none motion-reduce:transition-none sm:w-auto"
               >
                 Start a Conversation
                 <Icon name="arrow" className="h-4 w-4 -rotate-45" />
               </button>
               <button
                 onClick={() => onNavigate('case-studies')}
-                className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-[10px] border border-white/85 bg-transparent px-7 py-3.5 text-[15px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 motion-reduce:transform-none motion-reduce:transition-none"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[10px] border border-white/85 bg-transparent px-7 py-3.5 text-[15px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 motion-reduce:transform-none motion-reduce:transition-none sm:w-auto"
               >
                 Explore Our Work
                 <Icon name="arrow" className="h-4 w-4" />
@@ -619,14 +619,33 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
           </div>
         </div>
 
-        <div className="about-hero__photo-mobile" aria-hidden="true">
+        <div className="about-hero__photo-mobile px-5" aria-hidden="true">
           <img
             src={heroImage}
             alt=""
-            className="about-hero__photo-mobile-img"
+            className="about-hero__photo-mobile-img rounded-2xl border border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.35)]"
             loading="eager"
             decoding="async"
           />
+        </div>
+
+        <div className="relative z-10 mx-auto w-full px-5 pb-10 pt-6 min-[900px]:hidden">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <button
+              onClick={onBookCall}
+              className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[10px] bg-[#fdfcf7] px-7 py-3.5 text-[15px] font-semibold text-[#07434D] transition duration-300 sm:w-auto"
+            >
+              Start a Conversation
+              <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+            </button>
+            <button
+              onClick={() => onNavigate('case-studies')}
+              className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[10px] border border-white/85 bg-transparent px-7 py-3.5 text-[15px] font-semibold text-white transition duration-300 sm:w-auto"
+            >
+              Explore Our Work
+              <Icon name="arrow" className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1029,7 +1048,7 @@ export function AboutUsPage({ onNavigate, onBookCall }: PageProps) {
                 Start a Conversation
               </button>
             </div>
-              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
+            <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
           </form>
         </div>
       </section>

@@ -20,9 +20,8 @@ const scrollToId = (id: string) => {
 function Eyebrow({ children, light = false }: { children: string; light?: boolean }) {
   return (
     <p
-      className={`flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.12em] ${
-        light ? 'text-[#7FD6CB]' : 'text-[#0F7B73]'
-      }`}
+      className={`flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.12em] ${light ? 'text-[#7FD6CB]' : 'text-[#0F7B73]'
+        }`}
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       <span className={`inline-block h-[3px] w-6 rounded-full ${light ? 'bg-[#7FD6CB]' : 'bg-[#0F7B73]'}`} />
@@ -93,9 +92,8 @@ function OutcomesSection() {
 
         {/* Two-Column Visual Collage (Left) + Cross-Teal 2x2 Grid (Right) */}
         <div
-          className={`mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10 xl:gap-12 transition-all duration-500 ${
-            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
+          className={`mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10 xl:gap-12 transition-all duration-500 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
         >
           {/* Left Collage: Tall Photo + Top-Right Photo + Bottom-Right Arch Graphic */}
           <div className="grid min-h-[380px] grid-cols-2 grid-rows-[200px_180px] gap-3.5 lg:col-span-5 lg:min-h-[430px] lg:grid-rows-[1.15fr_1fr]">
@@ -159,11 +157,10 @@ function OutcomesSection() {
                 return (
                   <div
                     key={item.track}
-                    className={`flex flex-col justify-between p-7 sm:p-8 transition-colors duration-200 ${
-                      isPrimaryDiag
-                        ? 'bg-[#0F665E] hover:bg-[#127067]'
-                        : 'bg-[#0A4D47] hover:bg-[#0D5750]'
-                    }`}
+                    className={`flex flex-col justify-between p-7 sm:p-8 transition-colors duration-200 ${isPrimaryDiag
+                      ? 'bg-[#0F665E] hover:bg-[#127067]'
+                      : 'bg-[#0A4D47] hover:bg-[#0D5750]'
+                      }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">
@@ -461,36 +458,35 @@ function TrackTabsSection() {
                 const isActive = i === active;
                 const tabId = `track-tab-${tab.id}`;
                 const panelId = `track-panel-${tab.id}`;
-                  return (
-                    <button
-                      key={tab.id}
-                      ref={(el) => { desktopTabRefs.current[i] = el; }}
-                      id={tabId}
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-controls={panelId}
-                      tabIndex={isActive ? 0 : -1}
-                      onClick={() => activate(i)}
-                      className={`group relative flex min-w-0 flex-1 items-start gap-4 border-l-[3px] py-4 pl-6 pr-2 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2 ${
-                        isActive ? 'border-[#0F7B73]' : 'border-transparent'
+                return (
+                  <button
+                    key={tab.id}
+                    ref={(el) => { desktopTabRefs.current[i] = el; }}
+                    id={tabId}
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls={panelId}
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => activate(i)}
+                    className={`group relative flex min-w-0 flex-1 items-start gap-4 border-l-[3px] py-4 pl-6 pr-2 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2 ${isActive ? 'border-[#0F7B73]' : 'border-transparent'
                       }`}
-                    >
-                      <span className="min-w-0 flex-1">
-                        <span className={`block text-[10.5px] font-semibold uppercase tracking-[0.14em] ${isActive ? 'text-[#0F7B73]' : 'text-[#5F6F6C]'}`} style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                          {tab.number} / {tab.short}
-                        </span>
-                        <span className={`mt-0.5 block text-[15px] font-semibold leading-[1.3] ${isActive ? 'text-[#0F7B73]' : 'text-[#12332F]/75 group-hover:text-[#12332F]'}`} style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                          {tab.name}
-                        </span>
-                        <span className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#5F6F6C]" style={{ fontFamily: 'Inter, sans-serif' }}>
-                          {tab.description}
-                        </span>
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className={`block text-[10.5px] font-semibold uppercase tracking-[0.14em] ${isActive ? 'text-[#0F7B73]' : 'text-[#5F6F6C]'}`} style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                        {tab.number} / {tab.short}
                       </span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`mt-1 h-4 w-4 shrink-0 transition-transform duration-200 ${isActive ? 'text-[#0F7B73]' : 'text-[#5F6F6C] group-hover:translate-x-[2px] group-hover:text-[#0F7B73]'}`} aria-hidden="true">
-                        <path d="m9 18 6-6-6-6" />
-                      </svg>
-                    </button>
-                  );
+                      <span className={`mt-0.5 block text-[15px] font-semibold leading-[1.3] ${isActive ? 'text-[#0F7B73]' : 'text-[#12332F]/75 group-hover:text-[#12332F]'}`} style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                        {tab.name}
+                      </span>
+                      <span className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#5F6F6C]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                        {tab.description}
+                      </span>
+                    </span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`mt-1 h-4 w-4 shrink-0 transition-transform duration-200 ${isActive ? 'text-[#0F7B73]' : 'text-[#5F6F6C] group-hover:translate-x-[2px] group-hover:text-[#0F7B73]'}`} aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                );
               })}
             </div>
 
@@ -509,9 +505,8 @@ function TrackTabsSection() {
                       aria-controls={`track-panel-m-${tab.id}`}
                       tabIndex={isActive ? 0 : -1}
                       onClick={() => activate(i)}
-                      className={`shrink-0 [scroll-snap-align:start] rounded-full px-4 py-2.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2 ${
-                        isActive ? 'bg-[#0F7B73] text-white' : 'bg-[#EEF2F1] text-[#3d4a47]'
-                      }`}
+                      className={`shrink-0 [scroll-snap-align:start] rounded-full px-4 py-2.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B73] focus-visible:ring-offset-2 ${isActive ? 'bg-[#0F7B73] text-white' : 'bg-[#EEF2F1] text-[#3d4a47]'
+                        }`}
                       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                     >
                       {tab.short}
@@ -538,9 +533,8 @@ function TrackTabsSection() {
                   key={tab.id}
                   role="tabpanel"
                   aria-labelledby={mobile ? `track-tab-m-${tab.id}` : `track-tab-${tab.id}`}
-                  className={`absolute inset-0 transition-opacity duration-300 ease-out motion-reduce:transition-none ${
-                    isActive ? 'opacity-100' : 'pointer-events-none opacity-0'
-                  }`}
+                  className={`absolute inset-0 transition-opacity duration-300 ease-out motion-reduce:transition-none ${isActive ? 'opacity-100' : 'pointer-events-none opacity-0'
+                    }`}
                   style={{ visibility: isActive || wasPrev ? 'visible' : 'hidden', zIndex: isActive ? 2 : 1 }}
                   aria-hidden={!isActive}
                   hidden={!isActive && !wasPrev}
@@ -615,39 +609,39 @@ function BetterTogetherSection() {
     icon: 'compass' | 'code' | 'spark' | 'chart';
     href: string;
   }> = [
-    {
-      number: '01',
-      title: 'Strategy',
-      description:
-        'Define clear growth priorities, validate unit economics, and map a practical 90-day execution roadmap.',
-      icon: 'compass',
-      href: '#track-04',
-    },
-    {
-      number: '02',
-      title: 'Engineering',
-      description:
-        'Build scalable web platforms, APIs, and internal business systems engineered for speed and long-term reliability.',
-      icon: 'code',
-      href: '#track-01',
-    },
-    {
-      number: '03',
-      title: 'Automation',
-      description:
-        'Eliminate manual data entry and repetitive handoffs with audited AI workflows, copilots, and smart alerts.',
-      icon: 'spark',
-      href: '#track-02',
-    },
-    {
-      number: '04',
-      title: 'Growth',
-      description:
-        'Turn qualified traffic into measurable pipeline through technical SEO, conversion optimization, and CRM attribution.',
-      icon: 'chart',
-      href: '#track-03',
-    },
-  ];
+      {
+        number: '01',
+        title: 'Strategy',
+        description:
+          'Define clear growth priorities, validate unit economics, and map a practical 90-day execution roadmap.',
+        icon: 'compass',
+        href: '#track-04',
+      },
+      {
+        number: '02',
+        title: 'Engineering',
+        description:
+          'Build scalable web platforms, APIs, and internal business systems engineered for speed and long-term reliability.',
+        icon: 'code',
+        href: '#track-01',
+      },
+      {
+        number: '03',
+        title: 'Automation',
+        description:
+          'Eliminate manual data entry and repetitive handoffs with audited AI workflows, copilots, and smart alerts.',
+        icon: 'spark',
+        href: '#track-02',
+      },
+      {
+        number: '04',
+        title: 'Growth',
+        description:
+          'Turn qualified traffic into measurable pipeline through technical SEO, conversion optimization, and CRM attribution.',
+        icon: 'chart',
+        href: '#track-03',
+      },
+    ];
 
   return (
     <section className="bg-white" aria-labelledby="better-together-heading">
@@ -837,9 +831,8 @@ function FaqSection() {
                         viewBox="0 0 20 20"
                         fill="none"
                         aria-hidden="true"
-                        className={`h-4 w-4 shrink-0 text-[#5F6F6C] transition-transform duration-200 motion-reduce:transition-none ${
-                          open ? 'rotate-180' : 'rotate-0'
-                        }`}
+                        className={`h-4 w-4 shrink-0 text-[#5F6F6C] transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : 'rotate-0'
+                          }`}
                       >
                         <path
                           d="M5 7.5 10 12.5 15 7.5"
@@ -904,7 +897,7 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
   return (
     <div className="bg-[#FBF8F1] text-[#12332F]">
       {/* 2. Hero (Full-Bleed Dark Teal + Frosted-Glass Background) */}
-      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#042423] pt-[96px] pb-10 text-white lg:h-[100svh] lg:min-h-[640px] lg:max-h-[860px] lg:pt-[96px] lg:pb-10">
+      <section className="relative isolate flex min-h-[min(100svh,860px)] items-center overflow-hidden bg-[#042423] pt-[96px] pb-10 text-white lg:h-auto lg:pt-[104px] lg:pb-12">
         {/* Full-bleed background image on desktop */}
         <img
           src={`${import.meta.env.BASE_URL}images/solutions-hero-bg.jpg`}
@@ -926,7 +919,7 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
               SOLUTIONS
             </p>
 
-            <h1 className="font-heading text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[50px] xl:text-[56px]">
+            <h1 className="font-heading text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[42px] lg:text-[44px] xl:text-[52px] 2xl:text-[56px]">
               Four Solution Tracks, Built to Remove{' '}
               <span className="text-[#4FE3C1]">What Is Holding Your Business Back.</span>
             </h1>
@@ -935,7 +928,7 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
               Custom engineering, AI automation, digital growth and strategy. Each track has clear deliverables, a typical start and a way to scope it.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 hidden flex-wrap items-center gap-4 lg:flex">
               <button
                 onClick={onBookCall}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[8px] bg-[#F7E6CD] px-6 py-3 text-[14px] font-semibold text-[#0F3D39] shadow-[0_10px_24px_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FE3C1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#042423]"
@@ -960,6 +953,23 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
               alt="Woman working on a laptop behind frosted glass strips"
               className="aspect-[16/9] w-full object-cover object-right"
             />
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:hidden">
+            <button
+              onClick={onBookCall}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[8px] bg-[#F7E6CD] px-6 py-3 text-[14px] font-semibold text-[#0F3D39] shadow-[0_10px_24px_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 hover:bg-white sm:w-auto"
+            >
+              <span>Start a Conversation</span>
+              <Icon name="arrow" className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => scrollToId('track-01')}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[8px] border border-white/60 bg-transparent px-6 py-3 text-[14px] font-medium text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 sm:w-auto"
+            >
+              <span>Explore the Tracks</span>
+              <Icon name="arrow" className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </section>
@@ -1033,7 +1043,7 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
 
             <div className="mt-10 flex items-center gap-3 border-t border-[#c9b99e] pt-6">
               <span className="flex h-5 w-5 items-center justify-center text-[#7ed9cb]" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5"><circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.5"/><path d="M3 12h18M12 4c2.5 2.2 4 4.9 4 8s-1.5 5.8-4 8c-2.5-2.2-4-4.9-4-8s1.5-5.8 4-8Z" stroke="currentColor" strokeWidth="1.5"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5"><circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.5" /><path d="M3 12h18M12 4c2.5 2.2 4 4.9 4 8s-1.5 5.8-4 8c-2.5-2.2-4-4.9-4-8s1.5-5.8 4-8Z" stroke="currentColor" strokeWidth="1.5" /></svg>
               </span>
               <p className="text-xs leading-5 text-white/70">
                 Built for businesses that think beyond borders.
@@ -1071,7 +1081,7 @@ export function SolutionsPage({ onNavigate, onBookCall }: PageProps) {
                 Book a strategy call
               </button>
             </div>
-              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
+            <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
           </form>
         </div>
       </section>

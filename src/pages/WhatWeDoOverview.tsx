@@ -72,14 +72,14 @@ export function WhatWeDoOverview({ onNavigate, onBookCall }: OverviewPageProps) 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [errors, setErrors] = useState<{name?: string; email?: string}>({});
+  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
   const [submitted, setSubmitted] = useState(false);
 
   const selectedOption = practiceOptions.find((p) => p.key === selected)!;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const next: {name?: string; email?: string} = {};
+    const next: { name?: string; email?: string } = {};
     if (!name.trim()) next.name = 'Name is required.';
     if (!email.trim()) next.email = 'Work email is required.';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'Enter a valid email address.';
@@ -117,7 +117,7 @@ export function WhatWeDoOverview({ onNavigate, onBookCall }: OverviewPageProps) 
 
 function Hero({ onBookCall }: { onBookCall: () => void }) {
   return (
-    <section className="relative isolate flex min-h-[min(100svh,820px)] w-full items-center overflow-hidden bg-[#06241F] pt-[96px] pb-10 lg:h-[100svh] lg:min-h-[640px] lg:max-h-[860px] lg:pt-[96px] lg:pb-10">
+    <section className="relative isolate flex min-h-[min(100svh,820px)] w-full items-center overflow-hidden bg-[#06241F] pt-[96px] pb-10 lg:min-h-[min(100svh,860px)] lg:h-auto lg:pt-[104px] lg:pb-12">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_75%_65%_at_18%_28%,rgba(22,86,72,0.55)_0%,rgba(6,36,31,0)_70%),linear-gradient(125deg,#0C312A_0%,#082620_48%,#051A17_100%)]"
@@ -131,7 +131,7 @@ function Hero({ onBookCall }: { onBookCall: () => void }) {
             SERVICES OVERVIEW
           </p>
 
-          <h1 className="mt-5 max-w-[700px] font-heading text-[36px] font-bold leading-[1.1] tracking-[-0.03em] text-white min-[600px]:text-[46px] min-[1024px]:text-[58px]">
+          <h1 className="mt-5 max-w-[700px] font-heading text-[36px] font-bold leading-[1.1] tracking-[-0.03em] text-white min-[600px]:text-[44px] min-[1024px]:text-[46px] xl:text-[52px] 2xl:text-[58px]">
             Software, AI and growth, run by{' '}
             <span
               className="font-normal italic tracking-[-0.01em] text-[#F7EAD2]"
@@ -146,7 +146,7 @@ function Hero({ onBookCall }: { onBookCall: () => void }) {
             Software engineering, AI automation, digital growth and strategy, planned, built and measured together, so a fix in one place doesn&apos;t create a bottleneck in another.
           </p>
 
-          <div className="mt-8 flex flex-col gap-4 min-[600px]:flex-row min-[600px]:items-center min-[600px]:gap-4">
+          <div className="mt-8 hidden flex-col gap-4 min-[600px]:flex-row min-[600px]:items-center min-[600px]:gap-4 min-[1024px]:flex">
             <button
               onClick={onBookCall}
               className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[8px] bg-sand px-7 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F] min-[600px]:w-auto"
@@ -166,6 +166,23 @@ function Hero({ onBookCall }: { onBookCall: () => void }) {
 
         <div className="flex w-full items-center justify-center min-[1024px]:justify-end">
           <ServicesHeroArt />
+        </div>
+
+        <div className="flex flex-col gap-3.5 min-[600px]:flex-row min-[600px]:items-center min-[600px]:gap-4 min-[1024px]:hidden">
+          <button
+            onClick={onBookCall}
+            className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[8px] bg-sand px-7 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F] min-[600px]:w-auto"
+          >
+            <span>Book a strategy call</span>
+            <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none" />
+          </button>
+          <button
+            onClick={() => scrollToId('explore-services')}
+            className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[8px] border border-white/35 bg-transparent px-7 py-3.5 text-[15px] font-semibold text-white transition duration-200 hover:border-white/65 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F] min-[600px]:w-auto"
+          >
+            <span>Explore the practices</span>
+            <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none" />
+          </button>
         </div>
       </div>
     </section>
@@ -212,11 +229,10 @@ function Explore({ onNavigate }: { selected: PracticeKey; onNavigate: (p: PageId
                 id={card.id}
                 type="button"
                 onClick={() => onNavigate(card.page)}
-                className={`about-service-card group relative flex h-[430px] w-full min-w-0 flex-col overflow-hidden rounded-[14px] border border-[#d6dede] text-left transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-[#fbf9f4] ${
-                  isFeatured
-                    ? 'shadow-[0_26px_44px_rgba(10,38,36,0.22)] hover:shadow-[0_34px_56px_rgba(10,38,36,0.28)]'
-                    : 'shadow-[0_8px_20px_rgba(10,38,36,0.06)] hover:shadow-[0_24px_44px_rgba(10,38,36,0.18)]'
-                }`}
+                className={`about-service-card group relative flex h-[430px] w-full min-w-0 flex-col overflow-hidden rounded-[14px] border border-[#d6dede] text-left transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-[#fbf9f4] ${isFeatured
+                  ? 'shadow-[0_26px_44px_rgba(10,38,36,0.22)] hover:shadow-[0_34px_56px_rgba(10,38,36,0.28)]'
+                  : 'shadow-[0_8px_20px_rgba(10,38,36,0.06)] hover:shadow-[0_24px_44px_rgba(10,38,36,0.18)]'
+                  }`}
               >
                 {bgImage ? (
                   <>
@@ -464,14 +480,14 @@ function Industries() {
       const vw = window.innerWidth;
       const leftOffset = vw >= 1024 ? 96 : 24;
       const rightPad = vw >= 1024 ? 96 : 24;
-      const gap = vw >= 1024 ? 36 : 20;
+      const gap = vw >= 1024 ? 36 : 24;
       const w = vw >= 1024
         ? Math.max(220, (vw - leftOffset - gap * 3 - 110) / 3.75)
-        : Math.max(240, (vw - 48 - gap) / 1.15);
-      const availableH = vw >= 1024 ? Math.max(420, window.innerHeight - 270) : Math.min(w * 1.55, 480);
+        : Math.max(240, vw - 48);
+      const availableH = vw >= 1024 ? Math.max(420, window.innerHeight - 270) : Math.min(w * 1.25, Math.max(340, window.innerHeight - 260));
       const h = vw >= 1024
         ? Math.min(w * 1.85, availableH)
-        : Math.min(w * 1.55, 480);
+        : Math.min(w * 1.25, availableH);
       setCardW(w);
       setCardH(h);
       const applyDistance = () => {
@@ -480,7 +496,7 @@ function Industries() {
         const realDistance = Math.max(0, track.scrollWidth - viewportW);
         const d = Math.max(realDistance, Math.max(0, totalWidth - viewportW));
         setMaxX(d);
-        setScrollHeight(desktop && !reduceMotion ? window.innerHeight + d : undefined);
+        setScrollHeight(!reduceMotion ? window.innerHeight + d : undefined);
       };
       applyDistance();
       requestAnimationFrame(applyDistance);
@@ -494,7 +510,7 @@ function Industries() {
   }, [desktop, reduceMotion]);
 
   useEffect(() => {
-    if (!desktop || reduceMotion) { setX(0); return; }
+    if (reduceMotion) { setX(0); return; }
     const onScroll = () => {
       if (rafRef.current != null) return;
       rafRef.current = window.requestAnimationFrame(() => {
@@ -504,7 +520,12 @@ function Industries() {
         const rect = section.getBoundingClientRect();
         const total = Math.max(1, section.offsetHeight - window.innerHeight);
         const progressed = Math.min(Math.max(-rect.top, 0), total);
-        setX((progressed / total) * maxX);
+        const nextX = (progressed / total) * maxX;
+        setX(nextX);
+        if (!desktop) {
+          const step = Math.max(1, cardW + 24);
+          setActiveCard(Math.min(industries.length - 1, Math.max(0, Math.round(nextX / step))));
+        }
       });
     };
     onScroll();
@@ -516,10 +537,10 @@ function Industries() {
       if (rafRef.current != null) window.cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     };
-  }, [desktop, reduceMotion, maxX]);
+  }, [desktop, reduceMotion, maxX, cardW]);
 
   useEffect(() => {
-    if (desktop && !reduceMotion) return;
+    if (!reduceMotion) return;
     const track = trackRef.current;
     if (!track) return;
     let raf = 0;
@@ -569,7 +590,7 @@ function Industries() {
     window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
-  const pinned = desktop && !reduceMotion;
+  const pinned = !reduceMotion;
   const trackStyle: React.CSSProperties | undefined = pinned
     ? { transform: `translate3d(${-x}px,0,0)`, willChange: 'transform' }
     : undefined;
@@ -590,7 +611,7 @@ function Industries() {
             className={pinned
               ? 'flex w-max items-stretch gap-6 lg:gap-10'
               : 'flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-10'}
-            style={{ paddingLeft: pinned ? '6rem' : '1.5rem', paddingRight: '6rem', ...(trackStyle || {}) }}
+            style={{ paddingLeft: desktop ? '6rem' : '24px', paddingRight: desktop ? '6rem' : '24px', ...(trackStyle || {}) }}
           >
             {industries.map((ind, index) => {
               const highlighted = !pinned && activeCard === index;
@@ -737,10 +758,10 @@ function Results({ onNavigate }: { onNavigate: (p: PageId) => void }) {
         <div className="mt-6">
           <div className="mb-4 flex items-center justify-end gap-2">
             <button type="button" aria-label="Previous case study" onClick={() => selectIndex((activeIndex - 1 + items.length) % items.length)} className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#071B1A]/20 bg-white text-[#071B1A] transition-colors hover:bg-[#071B1A]/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65]">
-              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true"><path d="M19 12H5m6-5-6 5 6 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true"><path d="M19 12H5m6-5-6 5 6 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
             <button type="button" aria-label="Next case study" onClick={() => selectIndex((activeIndex + 1) % items.length)} className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#071B1A]/20 bg-white text-[#071B1A] transition-colors hover:bg-[#071B1A]/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#096D65]">
-              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true"><path d="M5 12h14m-6-5 6 5-6 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true"><path d="M5 12h14m-6-5 6 5-6 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -851,9 +872,8 @@ function Faq({ openFaq, setOpenFaq }: { openFaq: number; setOpenFaq: (n: number)
                         viewBox="0 0 20 20"
                         fill="none"
                         aria-hidden="true"
-                        className={`h-4 w-4 shrink-0 text-[#5F6F6C] transition-transform duration-200 motion-reduce:transition-none ${
-                          open ? 'rotate-180' : 'rotate-0'
-                        }`}
+                        className={`h-4 w-4 shrink-0 text-[#5F6F6C] transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : 'rotate-0'
+                          }`}
                       >
                         <path
                           d="M5 7.5 10 12.5 15 7.5"
@@ -896,7 +916,7 @@ function NextStep({
   name: string; setName: (v: string) => void;
   email: string; setEmail: (v: string) => void;
   message: string; setMessage: (v: string) => void;
-  errors: {name?: string; email?: string};
+  errors: { name?: string; email?: string };
   submitted: boolean;
   onSubmit: (e: FormEvent) => void;
   onNavigate: (page: PageId) => void;
@@ -920,7 +940,7 @@ function NextStep({
 
           <div className="mt-10 flex items-center gap-3 border-t border-[#c9b99e] pt-6">
             <span className="flex h-5 w-5 items-center justify-center text-[#7ed9cb]" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5"><circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.5"/><path d="M3 12h18M12 4c2.5 2.2 4 4.9 4 8s-1.5 5.8-4 8c-2.5-2.2-4-4.9-4-8s1.5-5.8 4-8Z" stroke="currentColor" strokeWidth="1.5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5"><circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.5" /><path d="M3 12h18M12 4c2.5 2.2 4 4.9 4 8s-1.5 5.8-4 8c-2.5-2.2-4-4.9-4-8s1.5-5.8 4-8Z" stroke="currentColor" strokeWidth="1.5" /></svg>
             </span>
             <p className="text-xs leading-5 text-white/70">
               Built for businesses that think beyond borders.
@@ -995,7 +1015,7 @@ function NextStep({
               </p>
             )}
           </div>
-              <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
+          <p className="mt-4 text-center font-sans text-[12px] leading-[1.7] text-muted">By submitting, you agree to our <button type="button" onClick={() => onNavigate('terms')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Terms &amp; Conditions</button> and <button type="button" onClick={() => onNavigate('privacy')} className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">Privacy Policy</button>.</p>
         </form>
       </div>
     </section>

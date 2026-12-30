@@ -706,7 +706,7 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
               Custom assistants, predictive tools, and automated workflows that reduce errors and speed up decisions across your business.
             </p>
 
-            <div className="mt-9">
+            <div className="mt-9 hidden lg:block">
               <button
                 onClick={onBookCall}
                 className="inline-flex min-h-[52px] items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-[#06241F]"
@@ -717,12 +717,21 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
           </div>
 
           {/* Mobile robot image stacked cleanly below copy */}
-          <div className="relative mt-10 overflow-hidden rounded-2xl border border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.4)] lg:hidden">
+          <div className="relative mt-8 overflow-hidden rounded-2xl border border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.4)] lg:hidden">
             <img
               src={`${import.meta.env.BASE_URL}images/ai-auto-banner-iamge.png`}
               alt="AI automation robot hand flow"
               className="aspect-[16/10] w-full object-cover object-right-bottom"
             />
+          </div>
+
+          <div className="mt-6 lg:hidden">
+            <button
+              onClick={onBookCall}
+              className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[8px] bg-sand px-8 py-3.5 text-[15px] font-semibold text-[#082523] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white sm:w-auto"
+            >
+              Start a Conversation
+            </button>
           </div>
         </div>
       </section>
@@ -1131,9 +1140,19 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
           07. CLIENT TESTIMONIALS
          ========================================================= */}
       <section className="scroll-mt-24 overflow-hidden bg-[#f8f5ed] px-6 py-20 lg:px-[5.7vw] lg:py-28">
-        <div className="mx-auto grid max-w-[1720px] items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+        <div className="mx-auto grid max-w-[1720px] items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-x-20 lg:gap-y-6">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:self-end">
+            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#00807a]">
+              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#00807a]" />
+              CLIENT STORIES
+            </p>
+            <h2 className="mt-4 max-w-[600px] font-heading text-[36px] font-bold leading-[1.12] tracking-[-0.02em] text-[#173b38] md:text-[46px]">
+              Real automation outcomes, <span className="text-[#00807a]">built together.</span>
+            </h2>
+          </div>
+
           {/* Left column: Cutout portrait + floating metric & star badges */}
-          <div className="relative mx-auto flex w-full max-w-[500px] items-center justify-center">
+          <div className="relative mx-auto flex w-full max-w-[500px] items-center justify-center lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
             <img
               src={featuredStory.image}
               alt={featuredStory.imageAlt}
@@ -1170,16 +1189,8 @@ export function AiAutomationPage({ onNavigate, onBookCall }: PageProps) {
           </div>
 
           {/* Right column: Borderless editorial typography */}
-          <div className="min-w-0">
-            <p className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#00807a]">
-              <span aria-hidden="true" className="inline-block h-1.5 w-5 rounded-full bg-[#00807a]" />
-              CLIENT STORIES
-            </p>
-            <h2 className="mt-4 max-w-[600px] font-heading text-[36px] font-bold leading-[1.12] tracking-[-0.02em] text-[#173b38] md:text-[46px]">
-              Real automation outcomes, <span className="text-[#00807a]">built together.</span>
-            </h2>
-
-            <p className="mt-7 max-w-[580px] font-heading text-[21px] font-semibold leading-[1.35] text-[#173b38] sm:text-[23px]">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-2 lg:self-start">
+            <p className="max-w-[580px] font-heading text-[21px] font-semibold leading-[1.35] text-[#173b38] sm:text-[23px] lg:mt-1">
               {featuredStory.heading}
             </p>
 

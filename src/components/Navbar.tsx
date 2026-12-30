@@ -162,34 +162,34 @@ export function Navbar({ currentPage, onNavigate, onBookCall, hasDarkHero = fals
         <nav aria-label="Mobile navigation" className="max-h-[85vh] overflow-y-auto border-t border-line bg-ivory px-6 pb-6 pt-3 lg:hidden">
           <div className="space-y-1">
             <div className="border-b border-line py-2">
-              <button onClick={() => setMobileWhatWeDoOpen(!mobileWhatWeDoOpen)} className="flex min-h-11 w-full items-center justify-between text-sm font-semibold text-ink">
-                <span className="flex items-center gap-2"><Icon name="layers" className="h-4 w-4 text-accent" />What We Do</span>
+              <button onClick={() => setMobileWhatWeDoOpen(!mobileWhatWeDoOpen)} className="flex min-h-11 w-full items-center justify-between text-[15px] font-bold text-ink">
+                <span>What We Do</span>
                 <Icon name="chevron-down" className={`h-4 w-4 transition-transform ${mobileWhatWeDoOpen ? 'rotate-180' : ''}`} />
               </button>
               {mobileWhatWeDoOpen && (
                 <div className="mt-1 space-y-1 border-l-2 border-accent/20 pl-4">
-                  <button onClick={() => handleLinkClick('what-we-do-overview')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'what-we-do-overview' ? 'text-accent font-semibold' : 'text-muted'}`}>• View All Overview</button>
-                  <button onClick={() => handleLinkClick('business-growth-consulting')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'business-growth-consulting' ? 'text-accent font-semibold' : 'text-muted'}`}>• Business Growth & Consulting</button>
-                  <button onClick={() => handleLinkClick('tech-engineering')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'tech-engineering' ? 'text-accent font-semibold' : 'text-muted'}`}>• Tech & Engineering</button>
-                  <button onClick={() => handleLinkClick('ai-automation')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'ai-automation' ? 'text-accent font-semibold' : 'text-muted'}`}>• AI Automation & Intelligent Solutions</button>
-                  <button onClick={() => handleLinkClick('digital-growth')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'digital-growth' ? 'text-accent font-semibold' : 'text-muted'}`}>• Digital Growth & Experience</button>
+                  <button onClick={() => handleLinkClick('what-we-do-overview')} className={`flex min-h-10 w-full items-center text-left text-[13px] font-semibold ${currentPage === 'what-we-do-overview' ? 'text-accent' : 'text-ink/80'}`}>View All Overview</button>
+                  <button onClick={() => handleLinkClick('business-growth-consulting')} className={`flex min-h-10 w-full items-center text-left text-[13px] font-semibold ${currentPage === 'business-growth-consulting' ? 'text-accent' : 'text-ink/80'}`}>Business Growth & Consulting</button>
+                  <button onClick={() => handleLinkClick('tech-engineering')} className={`flex min-h-10 w-full items-center text-left text-[13px] font-semibold ${currentPage === 'tech-engineering' ? 'text-accent' : 'text-ink/80'}`}>Tech & Engineering</button>
+                  <button onClick={() => handleLinkClick('ai-automation')} className={`flex min-h-10 w-full items-center text-left text-[13px] font-semibold ${currentPage === 'ai-automation' ? 'text-accent' : 'text-ink/80'}`}>AI Automation & Intelligent Solutions</button>
+                  <button onClick={() => handleLinkClick('digital-growth')} className={`flex min-h-10 w-full items-center text-left text-[13px] font-semibold ${currentPage === 'digital-growth' ? 'text-accent' : 'text-ink/80'}`}>Digital Growth & Experience</button>
                 </div>
               )}
             </div>
-            <button onClick={() => handleLinkClick('solutions')} className={`flex min-h-12 w-full items-center justify-between border-b border-line text-sm font-medium ${currentPage === 'solutions' ? 'text-accent font-semibold' : 'text-ink'}`}><span>Solutions</span></button>
+            <button onClick={() => handleLinkClick('solutions')} className={`flex min-h-12 w-full items-center justify-between border-b border-line text-[15px] font-bold ${currentPage === 'solutions' ? 'text-accent' : 'text-ink'}`}><span>Solutions</span></button>
             <div className="border-b border-line py-2">
-              <button onClick={() => setMobileInsightsOpen(!mobileInsightsOpen)} className="flex min-h-11 w-full items-center justify-between text-sm font-semibold text-ink">
-                <span className="flex items-center gap-2"><Icon name="chart" className="h-4 w-4 text-accent" />Insights</span>
+              <button onClick={() => setMobileInsightsOpen(!mobileInsightsOpen)} className="flex min-h-11 w-full items-center justify-between text-[15px] font-bold text-ink">
+                <span>Insights</span>
                 <Icon name="chevron-down" className={`h-4 w-4 transition-transform ${mobileInsightsOpen ? 'rotate-180' : ''}`} />
               </button>
               {mobileInsightsOpen && (
                 <div className="mt-1 space-y-1 border-l-2 border-accent/20 pl-4">
-                  <button onClick={() => handleLinkClick('blog')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'blog' ? 'text-accent font-semibold' : 'text-muted'}`}> Blog</button>
-                  <button onClick={() => handleLinkClick('case-studies')} className={`flex min-h-10 w-full items-center text-left text-xs font-medium ${currentPage === 'case-studies' ? 'text-accent font-semibold' : 'text-muted'}`}> Case Studies</button>
+                  <button onClick={() => handleLinkClick('blog')} className={`flex min-h-10 w-full items-center text-left text-[13px] font-semibold ${currentPage === 'blog' ? 'text-accent' : 'text-ink/80'}`}> Blog</button>
+                  <button onClick={() => handleLinkClick('case-studies')} className={`flex min-h-10 w-full items-center text-left text-[13px] font-semibold ${currentPage === 'case-studies' ? 'text-accent' : 'text-ink/80'}`}> Case Studies</button>
                 </div>
               )}
             </div>
-            <button onClick={() => handleLinkClick('about-us')} className={`flex min-h-12 w-full items-center justify-between border-b border-line text-sm font-medium ${currentPage === 'about-us' ? 'text-accent font-semibold' : 'text-ink'}`}><span>About Us</span></button>
+            <button onClick={() => handleLinkClick('about-us')} className={`flex min-h-12 w-full items-center justify-between border-b border-line text-[15px] font-bold ${currentPage === 'about-us' ? 'text-accent' : 'text-ink'}`}><span>About Us</span></button>
             <div className="pt-5">
               <button onClick={() => { onBookCall(); setMobileOpen(false); }} className="btn-shine group relative inline-flex h-[52px] w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-[8px] bg-[#008080] px-8 font-sans text-[15px] font-medium tracking-[0.01em] text-white shadow-[0_10px_24px_rgba(0,128,128,0.2)] transition-[background-color,box-shadow] duration-300 hover:bg-[#006a6a] active:scale-[0.99]"><span className="relative z-10">Book a strategy call</span></button>
             </div>
